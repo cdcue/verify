@@ -78,6 +78,7 @@
   .fold[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
   .fold .body { padding: 4px 18px 20px; animation: unfold .28s ease; }
   @keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
+  .mine-tag { font-size: 12.5px; font-weight: 700; color: var(--gold); }
   .duo { display: grid; gap: 0 12px; align-items: start; }
   @media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
   .duo:not(:has(> .fold:not([open]))) { align-items: stretch; }  /* both open: the same height; one closed: it stays a line */
@@ -152,7 +153,7 @@ const T = {
        count: n => n === 1 ? 'شهادة واحدة' : n === 2 ? 'شهادتان' : n + ' شواهد', none: 'لا شواهد في حسابك بعد.',
        zip: 'تحميل الكل (ZIP)', zipping: 'جارٍ التجهيز...', zipFail: 'تعذر تجهيز الملف', zipPart: n => `في الملف أحدث ${n} شواهد؛ الباقي من روابطها.`,
        copyAll: 'نسخ كل الروابط', copied: 'نُسخت الروابط', share: 'مشاركة', listHead: n => 'شواهد ' + n + ':',
-       revoked: 'ملغاة', cert: 'شهادة', serial: 'رقم الشهادة', vcode: 'رمز التحقق', download: 'تحميل', verify: 'صفحة التحقق', addedB: 'أضفتَها برقمها',
+       revoked: 'ملغاة', cert: 'شهادة', upT: 'أضف شهادة من ملف', upEditT: 'تعديل معلومات الشهادة', upS: (u, n, mb) => `${u} من ${n} ملف · حتى ${mb} ميغابايت للملف`, upD: 'شهادة حصلتَ عليها خارج المنصة (مؤتمر، تكوين…): تُحفظ في حسابك لك وحدك، ولا تظهر في صفحة التحقق العامة.', upFile: 'الملف (PDF أو صورة أو وثيقة)', upTitle: 'عنوان النشاط أو المؤتمر', upIssuer: 'الجهة المانحة', upDate: 'التاريخ', upType: 'نوع الشهادة', upNote: 'ملاحظة (اختياري)', upGo: 'حفظ في حسابي', upSave: 'حفظ التعديل', upBusy: 'جارٍ الحفظ...', upDone: 'حُفظت الشهادة في حسابك', upEdited: 'حُفظ التعديل', upEdit: 'تعديل', upDel: 'حذف', upDelAsk: 'حذف هذه الشهادة وملفها من حسابك؟', upDeleted: 'حُذفت الشهادة', upMine: 'مرفوعة شخصياً', upPick: 'اختر الملف.', upNoTitle: 'اكتب عنوان النشاط أو المؤتمر.', upBig: mb => `الملف أكبر من ${mb} ميغابايت.`, upMany: 'بلغتَ الحد الأقصى لعدد الملفات.', upTypeErr: 'نوع الملف غير مقبول: PDF أو صورة أو وثيقة.', upClosed: 'رفع الشواهد غير مفعّل لحسابك.', serial: 'رقم الشهادة', vcode: 'رمز التحقق', download: 'تحميل', verify: 'صفحة التحقق', addedB: 'أضفتَها برقمها',
        addT: 'أضف شهادة باسمك', addD: 'شهادة صدرت دون بريد أو بغير بريدك؟ اكتب رقمها كما هو عليها: تُضاف إن كان الاسم عليها اسمك.',
        addPh: 'CDCUE-2026-P0012', add: 'إضافة', added: 'أُضيفت الشهادة إلى حسابك', vcodeL: 'رمز التحقق المطبوع على الشهادة (إن وُجد)',
        codeC: 'لهذه الشهادة رمز تحقق: اكتبه كما هو مطبوع عليها (بجانب رمز QR).',
@@ -192,7 +193,7 @@ const T = {
        count: n => n + (n > 1 ? ' attestations' : ' attestation'), none: 'Aucune attestation dans votre compte pour l’instant.',
        zip: 'Tout télécharger (ZIP)', zipping: 'Préparation...', zipFail: 'Préparation du fichier impossible', zipPart: n => `Le fichier contient les ${n} plus récentes ; les autres via leur lien.`,
        copyAll: 'Copier tous les liens', copied: 'Liens copiés', share: 'Partager', listHead: n => 'Attestations de ' + n + ' :',
-       revoked: 'Annulée', cert: 'Attestation', serial: 'Numéro', vcode: 'Code de vérification', download: 'Télécharger', verify: 'Page de vérification', addedB: 'Ajoutée par numéro',
+       revoked: 'Annulée', cert: 'Attestation', upT: 'Ajouter une attestation depuis un fichier', upEditT: 'Modifier les informations', upS: (u, n, mb) => `${u} sur ${n} fichiers · ${mb} Mo max. par fichier`, upD: 'Une attestation obtenue hors de la plateforme (colloque, formation…) : gardée dans votre compte pour vous seul, jamais sur la page de vérification publique.', upFile: 'Le fichier (PDF, image ou document)', upTitle: 'Titre de l’activité ou du colloque', upIssuer: 'Organisme', upDate: 'Date', upType: 'Type d’attestation', upNote: 'Note (facultatif)', upGo: 'Garder dans mon compte', upSave: 'Enregistrer', upBusy: 'Enregistrement...', upDone: 'Attestation gardée dans votre compte', upEdited: 'Modifications enregistrées', upEdit: 'Modifier', upDel: 'Supprimer', upDelAsk: 'Supprimer cette attestation et son fichier de votre compte ?', upDeleted: 'Attestation supprimée', upMine: 'Ajoutée par vous', upPick: 'Choisissez le fichier.', upNoTitle: 'Écrivez le titre de l’activité.', upBig: mb => `Le fichier dépasse ${mb} Mo.`, upMany: 'Nombre maximal de fichiers atteint.', upTypeErr: 'Type de fichier refusé : PDF, image ou document.', upClosed: 'L’ajout d’attestations n’est pas ouvert pour votre compte.', serial: 'Numéro', vcode: 'Code de vérification', download: 'Télécharger', verify: 'Page de vérification', addedB: 'Ajoutée par numéro',
        addT: 'Ajouter une attestation à votre nom', addD: 'Une attestation émise sans e-mail, ou avec un autre ? Saisissez son numéro tel qu’il y figure : elle est ajoutée si le nom est le vôtre.',
        addPh: 'CDCUE-2026-P0012', add: 'Ajouter', added: 'Attestation ajoutée à votre compte', vcodeL: 'Code de vérification imprimé (s’il y en a un)',
        codeC: 'Cette attestation a un code de vérification : saisissez-le tel qu’imprimé (près du code QR).',
@@ -232,7 +233,7 @@ const T = {
        count: n => n + (n === 1 ? ' certificate' : ' certificates'), none: 'No certificates in your account yet.',
        zip: 'Download all (ZIP)', zipping: 'Preparing...', zipFail: 'Could not prepare the file', zipPart: n => `The file holds the ${n} most recent; the others are in their links.`,
        copyAll: 'Copy all links', copied: 'Links copied', share: 'Share', listHead: n => 'Certificates of ' + n + ':',
-       revoked: 'Revoked', cert: 'Certificate', serial: 'Number', vcode: 'Verification code', download: 'Download', verify: 'Verification page', addedB: 'Added by number',
+       revoked: 'Revoked', cert: 'Certificate', upT: 'Add a certificate from a file', upEditT: 'Change its details', upS: (u, n, mb) => `${u} of ${n} files · up to ${mb} MB each`, upD: 'A certificate earned outside the platform (a conference, a training…): kept in your account for you alone, never on the public verification page.', upFile: 'The file (PDF, picture or document)', upTitle: 'Title of the activity or conference', upIssuer: 'Issued by', upDate: 'Date', upType: 'Certificate type', upNote: 'Note (optional)', upGo: 'Keep in my account', upSave: 'Save the changes', upBusy: 'Saving...', upDone: 'Certificate kept in your account', upEdited: 'Changes saved', upEdit: 'Edit', upDel: 'Delete', upDelAsk: 'Delete this certificate and its file from your account?', upDeleted: 'Certificate deleted', upMine: 'Added by you', upPick: 'Choose the file.', upNoTitle: 'Write the title of the activity.', upBig: mb => `The file is larger than ${mb} MB.`, upMany: 'You reached the maximum number of files.', upTypeErr: 'File type not accepted: PDF, picture or document.', upClosed: 'Adding certificates is not open for your account.', serial: 'Number', vcode: 'Verification code', download: 'Download', verify: 'Verification page', addedB: 'Added by number',
        addT: 'Add a certificate in your name', addD: 'A certificate issued without an email, or to another one? Type its number as printed on it: it is added if the name on it is yours.',
        addPh: 'CDCUE-2026-P0012', add: 'Add', added: 'Certificate added to your account', vcodeL: 'Verification code printed on it (if any)',
        codeC: 'This certificate has a verification code: type it as printed (next to the QR code).',
@@ -594,8 +595,90 @@ function draw(j) {
     c.revoked ? null : el('div', {className: 'btns'},
       /^https:\/\//.test(c.link) ? el('a', {className: 'btn sm', href: c.link, target: '_blank', rel: 'noopener', textContent: t('download')}) : null,
       el('a', {className: 'btn sm ghost', href: verifyUrl(c), target: '_blank', rel: 'noopener', textContent: t('verify')}))));
-  show(summary, j.card ? cardBox(j) : null, ...[certList(j.certs, cards)].flat(), el('div', {className: 'duo'}, addBox(), accountBox()));
+  // one's own certificates (when the administrator opened it): in the same list, its search and its years, marked as such
+  const mineF = (j.files || []).map(f => ({activity: f.title, org: f.issuer, dates: f.date, type: f.type, serial: '', code: '',
+    issued: new Date(f.at || Date.now()).toISOString().slice(0, 10), personal: f}));
+  show(summary, j.card ? cardBox(j) : null, j.uploads ? upBox(j) : null,
+    ...[certList(j.certs.concat(mineF), cards.concat(mineF.map(myCard)))].flat(), el('div', {className: 'duo'}, addBox(), accountBox()));
 }
+
+let editing = null;  // the own certificate whose details are being changed
+function myCard(c) {  // a certificate its holder keeps here: not issued by the platform, never on the verification page
+  const f = c.personal, size = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.ceil(f.size / 1024) + ' KB';
+  const get = btn('download', async () => {
+    const done = busy(get);
+    try {
+      const r = await call('mefile', {token, id: f.id});
+      if (r.status === 'ok') await keepPicture(new Blob([Uint8Array.from(atob(r.data), ch => ch.charCodeAt(0))], {type: r.mime}), r.name);
+      else if (r.status === 'login') return signOut();
+    } catch (e) { /* toast shown */ }
+    done();
+  });
+  get.classList.add('sm');
+  const edit = btn('upEdit', () => { editing = f; draw(data); setTimeout(() => document.getElementById('upBox').scrollIntoView({behavior: 'smooth'}), 50); }, true);
+  const del = btn('upDel', async () => {
+    if (!confirm(t('upDelAsk'))) return;
+    try {
+      const r = await call('mefiledel', {token, id: f.id});
+      if (r.status === 'ok') { UI.toast(t('upDeleted')); data = null; return mine(); }
+      if (r.status === 'login') return signOut();
+    } catch (e) { /* toast shown */ }
+  }, true);
+  edit.classList.add('sm'); del.classList.add('sm', 'danger');
+  return el('article', {className: 'card cert rise'},
+    el('div', {className: 'row'}, el('h3', {dir: 'auto', textContent: f.title}), el('span', {className: 'badge', dir: 'auto', textContent: f.type || t('cert')})),
+    el('div', {className: 'facts'},
+      [f.date, f.issuer].some(Boolean) ? el('span', {dir: 'auto', textContent: [f.date, f.issuer].filter(Boolean).join(' · ')}) : null,
+      el('span', {className: 'ltr', dir: 'auto', textContent: f.file + ' · ' + size}),
+      f.note ? el('span', {dir: 'auto', textContent: f.note}) : null,
+      el('span', {className: 'mine-tag', textContent: '⬆ ' + t('upMine')})),
+    el('div', {className: 'btns'}, get, edit, del));
+}
+
+function upBox(j) {  // «أضف شهادة من ملف»: the file and what it is; the same form changes the details of one kept already
+  const f = editing, lim = j.uploads, used = (j.files || []).length;
+  const [fb, file] = input('upFile', {type: 'file', accept: '.pdf,image/*,.doc,.docx,.odt,.rtf,.txt,.xls,.xlsx,.ods,.ppt,.pptx,.odp'});
+  const [tb, title] = input('upTitle', {dir: 'auto', maxLength: 200, value: f ? f.title : ''});
+  const [ib, issuer] = input('upIssuer', {dir: 'auto', maxLength: 200, value: f ? f.issuer : ''});
+  const [db, day] = input('upDate', {type: 'date', value: f ? f.date : ''});
+  const [yb, kind] = input('upType', {dir: 'auto', maxLength: 60, value: f ? f.type : ''});
+  kind.setAttribute('list', 'upKinds');
+  const [nb, note] = input('upNote', {dir: 'auto', maxLength: 500, value: f ? f.note : ''});
+  const kinds = el('datalist', {id: 'upKinds'}, ['حضور', 'مشاركة', 'تأطير', 'تنظيم', 'تكوين', 'Participation', 'Attestation de présence'].map(v => el('option', {value: v})));
+  const say = el('p', {className: 'say', role: 'alert'});
+  const go = el('button', {className: 'btn', type: 'submit', textContent: t(f ? 'upSave' : 'upGo')});
+  const back = f ? btn('back', () => { editing = null; draw(data); }, true) : null;
+  if (f) fb.hidden = true;
+  const form = el('form', {className: 'stack', noValidate: true}, el('p', {className: 'hint', textContent: t('upD')}), fb, tb, ib, db, yb, kinds, nb,
+    el('div', {className: 'btns'}, go, back), say);
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const pick = file.files[0], info = {title: title.value, issuer: issuer.value, date: day.value, type: kind.value, note: note.value};
+    if (!f && !pick) { say.textContent = t('upPick'); return file.focus(); }
+    if (!title.value.trim()) { say.textContent = t('upNoTitle'); return title.focus(); }
+    if (pick && pick.size > lim.mb * 1048576) { say.textContent = t('upBig')(lim.mb); return; }
+    const done = busy(go);
+    go.textContent = t('upBusy');
+    try {
+      let r;
+      if (f) r = await call('mefileedit', Object.assign({token, id: f.id}, info));
+      else {
+        const b64 = await new Promise((ok, bad) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1] || ''); fr.onerror = bad; fr.readAsDataURL(pick); });
+        r = await call('meupload', Object.assign({token, file: pick.name, mime: pick.type, data: b64}, info));
+      }
+      if (r.status === 'ok') { UI.toast(t(f ? 'upEdited' : 'upDone')); editing = null; data = null; return mine(); }
+      if (r.status === 'login') return signOut();
+      say.textContent = r.status === 'big' ? t('upBig')(r.mb) : t({many: 'upMany', type: 'upTypeErr', notitle: 'upNoTitle', closed: 'upClosed'}[r.status] || 'sendFail');
+    } catch (e2) { /* toast shown */ }
+    go.textContent = t(f ? 'upSave' : 'upGo');
+    done();
+  };
+  const box = fold('upBox', t(f ? 'upEditT' : 'upT'), t('upS')(used, lim.files, lim.mb), 'plus', form);
+  if (f) box.open = true;
+  return box;
+}
+
+
 
 let find = {q: '', type: '', year: ''};  // the list's search and filters, kept when the page is drawn again
 const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640\u0300-\u036f]/g, '')
@@ -690,7 +773,7 @@ function certList(certs, cards) {  // the certificates; from 4 of them, a search
 // A picture kept on the phone: the share sheet on an iPhone (its «Save Image»), a downloaded file elsewhere. A link to a data:
 // address, not in the page, did nothing on iPhones and in apps' own browsers.
 async function keepPicture(blob, name) {
-  const f = new File([blob], name, {type: 'image/png'});
+  const f = new File([blob], name, {type: blob.type || 'image/png'});
   if (/iPhone|iPad|iPod/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files: [f]})) {
     try { await navigator.share({files: [f]}); return; } catch (e) { if (e.name === 'AbortError') return; }
   }

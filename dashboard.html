@@ -275,7 +275,7 @@ const T = {
     partsD: 'كل من له شهادة صالحة ببريد صحيح يظهر هنا. في صفحة «شواهدي» يفتح حسابه مرة واحدة برقم هاتفه وبريده (يصله رمز تفعيل)، ثم يدخل برقم هاتفه وكلمة سره دون أي بريد، ويستطيع أن يضيف شهادة باسمه برقمها. القائمة تُحدَّث من المنصة على الحاسوب.',
     partsSearch: 'بحث بالاسم أو البريد أو الرقم أو رقم الشهادة...', certsN: n => n + ' شهادة: ', meLink: 'شواهدي', accT: n => `حسابات «شواهدي» (${n})`,
     accD: 'الحسابات المفعّلة برقم الهاتف. أغلق حساباً فُتح برقم هاتف شخص آخر، أو بطلب صاحبه: يتحرر الرقم ليُفتح به حساب جديد، والشواهد لا تتغير.',
-    accSearch: 'بحث بالاسم أو الهاتف أو البريد...', accAdded: n => n + ' مضافة برقمها', accSince: 'منذ', accSeen: 'آخر دخول', accClose: 'إغلاق الحساب',
+    accSearch: 'بحث بالاسم أو الهاتف أو البريد...', accAdded: n => n + ' مضافة برقمها', accSince: 'منذ', accSeen: 'آخر دخول', accClose: 'إغلاق الحساب', upNo: 'رفع الشواهد الشخصية: مغلق', upIs: (u, n, mb) => `رفع الشواهد الشخصية: مفتوح (${u} من ${n} ملف، حتى ${mb} ميغابايت للملف)`, upFiles: 'عدد الملفات', upMb: 'ميغابايت للملف', upOpen: 'السماح بالرفع', upSave: 'حفظ الحدود', upClose: 'إيقاف الرفع', upOn: 'فُتح الرفع لهذا الحساب', upOff: 'أُوقف الرفع لهذا الحساب', upBad: 'الحدود: من 1 إلى 500 ملف، ومن 1 إلى 25 ميغابايت',
     accCloseAsk: n => `إغلاق حساب «${n}»؟ يتحرر رقم هاتفه، وتبقى الشواهد كما هي.`, accClosed: 'أُغلق الحساب', accNone: 'لا حسابات مفعّلة بعد.',
     recT: n => `طلبات استرجاع حساب (${n})`,
     recD: 'صاحب حساب فقد بريده وكلمة سره معاً. تحقق من هويته أولاً (اتصل بالهاتف، قارن الاسم والشهادة)، ثم «اعتماد» يربط البريد الجديد بالحساب ليختار كلمة سر جديدة.',
@@ -454,7 +454,7 @@ const T = {
     accT: n => `Comptes « Mes attestations » (${n})`,
     accD: 'Comptes activés par numéro de téléphone. Fermez un compte ouvert avec le téléphone d’une autre personne, ou à la demande de son titulaire : le numéro est libéré, les attestations ne changent pas.',
     accSearch: 'Rechercher par nom, téléphone ou e-mail...', accAdded: n => n + ' ajoutée(s) par numéro', accSince: 'Depuis', accSeen: 'Dernière connexion',
-    accClose: 'Fermer le compte', accCloseAsk: n => `Fermer le compte « ${n} » ? Son numéro est libéré, les attestations restent.`, accClosed: 'Compte fermé',
+    accClose: 'Fermer le compte', upNo: 'Attestations personnelles : fermé', upIs: (u, n, mb) => `Attestations personnelles : ouvert (${u} sur ${n} fichiers, ${mb} Mo max. par fichier)`, upFiles: 'Fichiers', upMb: 'Mo par fichier', upOpen: 'Autoriser', upSave: 'Enregistrer', upClose: 'Fermer', upOn: 'Envoi ouvert pour ce compte', upOff: 'Envoi fermé pour ce compte', upBad: 'Limites : 1 à 500 fichiers, 1 à 25 Mo', accCloseAsk: n => `Fermer le compte « ${n} » ? Son numéro est libéré, les attestations restent.`, accClosed: 'Compte fermé',
     accNone: 'Aucun compte activé pour l’instant.', recT: n => `Demandes de récupération (${n})`,
     recD: 'Un titulaire a perdu son e-mail et son mot de passe. Vérifiez d’abord son identité (appelez le numéro, comparez le nom et l’attestation), puis « Valider » lie le nouvel e-mail au compte pour qu’il choisisse un nouveau mot de passe.',
     recNewEmail: 'Nouvel e-mail', recAcc: 'Compte actuel', recNoAcc: 'Aucun compte actif avec ce numéro', recApply: 'Valider le nouvel e-mail',
@@ -640,7 +640,7 @@ const T = {
     accT: n => `“My certificates” accounts (${n})`,
     accD: 'Accounts opened with a phone number. Close one opened with someone else’s phone, or at its holder’s request: the number is free again, the certificates do not change.',
     accSearch: 'Search by name, phone or email...', accAdded: n => n + ' added by number', accSince: 'Since', accSeen: 'Last sign-in',
-    accClose: 'Close the account', accCloseAsk: n => `Close the account “${n}”? Its phone number is freed; the certificates stay.`, accClosed: 'Account closed',
+    accClose: 'Close the account', upNo: 'Personal certificates: closed', upIs: (u, n, mb) => `Personal certificates: open (${u} of ${n} files, up to ${mb} MB each)`, upFiles: 'Files', upMb: 'MB per file', upOpen: 'Allow', upSave: 'Save the limits', upClose: 'Close', upOn: 'Uploads opened for this account', upOff: 'Uploads closed for this account', upBad: 'Limits: 1 to 500 files, 1 to 25 MB', accCloseAsk: n => `Close the account “${n}”? Its phone number is freed; the certificates stay.`, accClosed: 'Account closed',
     accNone: 'No accounts opened yet.', recT: n => `Account recovery requests (${n})`,
     recD: 'An account holder lost both their email and password. Check who they are first (call the number, compare the name and certificate), then “Approve” links the new email to the account so they can choose a new password.',
     recNewEmail: 'New email', recAcc: 'Current account', recNoAcc: 'No open account with this number', recApply: 'Approve the new email', recDismiss: 'Dismiss',
@@ -2609,6 +2609,20 @@ async function showParticipants() {
   draw();
 }
 
+function uploadsLine(a) {  // one's own certificates: opened by the general administrator for this account, with its limits
+  const n = el('input', {type: 'number', min: 1, max: 500, value: (a.uploads || {}).files || 50, style: 'width:80px', ariaLabel: t('upFiles')});
+  const mb = el('input', {type: 'number', min: 1, max: 25, value: (a.uploads || {}).mb || 10, style: 'width:70px', ariaLabel: t('upMb')});
+  const set = on => async () => {
+    const r = await call('account', {op: 'uploads', id: a.id, on: on ? 1 : 0, files: n.value, mb: mb.value}).catch(() => ({}));
+    toast(r.status === 'ok' ? t(on ? 'upOn' : 'upOff') : t(r.status === 'bad' ? 'upBad' : 'saveFail'));
+    if (r.status === 'ok') showParticipants();
+  };
+  return el('details', {className: 'menu-lite', style: 'margin-top:6px'},
+    el('summary', {style: 'cursor:pointer', className: 'hint'}, a.uploads ? t('upIs')(a.files, a.uploads.files, a.uploads.mb) : t('upNo')),
+    el('div', {className: 'bar', style: 'margin-top:6px;gap:6px;align-items:center'}, t('upFiles'), n, t('upMb'), mb,
+      btn(t(a.uploads ? 'upSave' : 'upOpen'), set(true), 'sec'), a.uploads ? btn(t('upClose'), set(false), 'ghost') : null));
+}
+
 async function accountsBox() {  // «شواهدي» accounts, for the administrator: who opened one, and closing one
   const j = await call('accounts').catch(() => ({}));
   if (j.status !== 'ok') return null;
@@ -2622,6 +2636,7 @@ async function accountsBox() {  // «شواهدي» accounts, for the administra
       el('div', {className: 'contact ltr', textContent: a.email}),
       el('div', {className: 'hint'}, [t('accSince') + ' ' + when(a.created), a.seen ? t('accSeen') + ' ' + when(a.seen) : '',
         a.claims.length ? t('accAdded')(a.claims.length) : ''].filter(Boolean).join(' · ')),
+      uploadsLine(a),
       el('div', {className: 'actions'}, btn(t('accClose'), async () => {
         if (!confirm(t('accCloseAsk')(a.name))) return;
         const r = await call('account', {op: 'close', id: a.id}).catch(() => ({}));
