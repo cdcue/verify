@@ -283,7 +283,12 @@ const T = {
     recApplyAsk: (n, e) => `هل تحققتَ من هوية «${n}»؟ يصبح ${e} بريد الحساب.`, recDone: 'تم', uName: 'الاسم', uRole: 'الدور', taken: 'اسم الدخول مستعمل',
     short: 'كلمة السر قصيرة', self: 'لا تعدّل حسابك من هنا', newPw: 'كلمة سر جديدة', signedAs: 'دخلتَ باسم', language: 'اللغة', theme: 'المظهر',
     thAuto: 'حسب الجهاز', thLight: 'فاتح', thDark: 'داكن', wrongPw: 'كلمة السر الحالية غير صحيحة', shortNew: 'كلمة السر الجديدة قصيرة', logout: 'خروج',
-    rSuper: 'مسؤول الدرجة الأولى', nHome: 'الرئيسية والأنشطة', nBundle: 'شواهد شخص في عدة أنشطة', nSearch: 'البحث عن مشارك', nStats: 'الإحصائيات',
+    rSuper: 'مسؤول الدرجة الأولى', nHome: 'الرئيسية والأنشطة', nSingle: 'الشواهد الفردية', sgT: 'الشواهد الفردية', sgD: 'شهادة لشخص بعينه (أستاذ مؤطر، طالب متدرب…) دون نشاط ولا استمارة: اكتب المعلومات، ضع التصميم، ثم أصدرها.',
+    sgNew: 'شهادة جديدة', sgEdit: 'تعديل معلومات الشهادة', sgSubject: 'موضوع الشهادة', sgSubjectPh: 'مثال: تأطير مادة القانون الإداري', sgDuration: 'المدة (اختياري)', sgFrom: 'التصميم', sgBlank: 'تصميم جديد أرفعه بعد الحفظ',
+    sgLike: x => 'نفس تصميم: ' + x, sgPerson: 'صاحب الشهادة', sgGo: 'حفظ ومتابعة إلى التصميم', sgNone: 'لا شواهد فردية بعد.', sgNobody: 'لم يُضف صاحبها بعد', sgAdd: 'إضافة شخص بنفس التصميم', sgIssue: 'إصدار', sgIssueMail: 'إصدار وإرسال بالبريد',
+    sgMail: 'إرسال بالبريد', sgDraft: 'لم تصدر بعد', sgIssued: 'صدرت', sgSent: 'أُرسلت', sgQueued: 'في طريقها بالبريد', sgBusy: 'جارٍ الإصدار...', sgDone: 'صدرت الشهادة', sgDoneMail: 'صدرت الشهادة، وتصل بالبريد خلال دقائق', sgMailOff: 'صدرت الشهادة، لكن تعذر وضعها في البريد',
+    sgNoFile: 'ارفع تصميم الشهادة أولاً', sgUnsaved: 'في التصميم تغييرات لم تُحفظ: اضغط «حفظ» فيه أولاً', sgNoQr: 'لا رمز QR في التصميم، فلن يمكن التحقق من الشهادة المطبوعة بمسحها. هل تصدرها هكذا؟', sgSure: n => 'إصدار شهادة «' + n + '» برقم نهائي؟',
+    sgRedraw: 'تحديث الملف بالتصميم الحالي', sgFail: 'تعذر الإصدار: ', nBundle: 'شواهد شخص في عدة أنشطة', nSearch: 'البحث عن مشارك', nStats: 'الإحصائيات',
     nSettings: 'الإعدادات', nOrg: 'الجهة', nPlat: 'المنصات المنشورة', nVerify: 'التحقق من الشواهد', nMeSite: 'شواهدي', menu: 'القائمة', online: 'نسخة الإنترنت',
     onPc: 'الحاسوب', onPcT: 'يُستعمل من المنصة على الحاسوب', siSub: 'لوحة المنظمين · نسخة الإنترنت', siF1: 'الأنشطة والمشاركون والحضور، من أي هاتف أو حاسوب',
     siF2: 'المسح بالهاتف، وروابطه ورموزه', siF3: 'إصدار الشواهد وإرسالها، طلباً تنفّذه المنصة على الحاسوب', siH: 'تسجيل الدخول',
@@ -462,7 +467,12 @@ const T = {
     uRole: 'Rôle', taken: 'Identifiant déjà utilisé', short: 'Mot de passe trop court', self: 'Ne modifiez pas votre propre compte ici',
     newPw: 'Nouveau mot de passe', signedAs: 'Connecté en tant que', language: 'Langue', theme: 'Thème', thAuto: 'Appareil', thLight: 'Clair', thDark: 'Sombre',
     wrongPw: 'Mot de passe actuel incorrect', shortNew: 'Nouveau mot de passe trop court', logout: 'Déconnexion', rSuper: 'Responsable de niveau 1',
-    nHome: 'Accueil et activités', nBundle: 'Attestations d’une personne', nSearch: 'Rechercher un participant', nStats: 'Statistiques',
+    nHome: 'Accueil et activités', nSingle: 'Attestations individuelles', sgT: 'Attestations individuelles', sgD: 'Une attestation pour une personne précise (enseignant, stagiaire…), sans activité ni formulaire : saisissez les informations, placez le design, puis émettez-la.',
+    sgNew: 'Nouvelle attestation', sgEdit: 'Modifier les informations', sgSubject: 'Objet de l’attestation', sgSubjectPh: 'Ex. : encadrement du cours de droit administratif', sgDuration: 'Durée (facultatif)', sgFrom: 'Design', sgBlank: 'Nouveau design, envoyé après l’enregistrement',
+    sgLike: x => 'Même design que : ' + x, sgPerson: 'Titulaire', sgGo: 'Enregistrer et passer au design', sgNone: 'Aucune attestation individuelle.', sgNobody: 'Titulaire non ajouté', sgAdd: 'Ajouter une personne (même design)', sgIssue: 'Émettre', sgIssueMail: 'Émettre et envoyer par e-mail',
+    sgMail: 'Envoyer par e-mail', sgDraft: 'Pas encore émise', sgIssued: 'Émise', sgSent: 'Envoyée', sgQueued: 'En cours d’envoi', sgBusy: 'Émission...', sgDone: 'Attestation émise', sgDoneMail: 'Attestation émise ; l’e-mail part dans quelques minutes', sgMailOff: 'Attestation émise, mais l’e-mail n’a pas pu être préparé',
+    sgNoFile: 'Envoyez d’abord le design', sgUnsaved: 'Le design a des changements non enregistrés : enregistrez-le d’abord', sgNoQr: 'Pas de code QR dans le design : l’attestation imprimée ne pourra pas être vérifiée en la scannant. L’émettre ainsi ?', sgSure: n => 'Émettre l’attestation de « ' + n + ' » avec un numéro définitif ?',
+    sgRedraw: 'Refaire le fichier avec le design actuel', sgFail: 'Émission impossible : ', nBundle: 'Attestations d’une personne', nSearch: 'Rechercher un participant', nStats: 'Statistiques',
     nSettings: 'Paramètres', nOrg: 'Organisme', nPlat: 'Pages publiées', nVerify: 'Vérifier une attestation', nMeSite: 'Mes attestations', menu: 'Menu',
     online: 'version en ligne', onPc: 'Ordinateur', onPcT: 'S’utilise depuis la plateforme sur l’ordinateur', siSub: 'Espace organisateurs · version en ligne',
     siF1: 'Activités, participants et présences, depuis tout téléphone ou ordinateur', siF2: 'Le scan au téléphone, ses liens et ses codes',
@@ -648,7 +658,12 @@ const T = {
     taken: 'Username already used', short: 'Password too short', self: 'Do not edit your own account here', newPw: 'New password', signedAs: 'Signed in as',
     language: 'Language', theme: 'Theme', thAuto: 'Device', thLight: 'Light', thDark: 'Dark', wrongPw: 'Current password is wrong',
     shortNew: 'The new password is too short', logout: 'Sign out', rSuper: 'Level 1 manager', nHome: 'Home and activities',
-    nBundle: 'One person’s certificates', nSearch: 'Find a participant', nStats: 'Statistics', nSettings: 'Settings', nOrg: 'Organizer',
+    nSingle: 'Single certificates', sgT: 'Single certificates', sgD: 'A certificate for one given person (a teacher, a trainee…), with no activity nor form: write the details, place the design, then issue it.',
+    sgNew: 'New certificate', sgEdit: 'Edit the details', sgSubject: 'Subject of the certificate', sgSubjectPh: 'E.g. teaching the administrative law course', sgDuration: 'Duration (optional)', sgFrom: 'Design', sgBlank: 'A new design, uploaded after saving',
+    sgLike: x => 'Same design as: ' + x, sgPerson: 'Holder', sgGo: 'Save and go to the design', sgNone: 'No single certificates yet.', sgNobody: 'Holder not added yet', sgAdd: 'Add a person (same design)', sgIssue: 'Issue', sgIssueMail: 'Issue and send by email',
+    sgMail: 'Send by email', sgDraft: 'Not issued yet', sgIssued: 'Issued', sgSent: 'Sent', sgQueued: 'On its way by email', sgBusy: 'Issuing...', sgDone: 'Certificate issued', sgDoneMail: 'Certificate issued; its email leaves within minutes', sgMailOff: 'Certificate issued, but its email could not be queued',
+    sgNoFile: 'Upload the certificate’s design first', sgUnsaved: 'The design has unsaved changes: save it first', sgNoQr: 'The design has no QR code: the printed certificate cannot be checked by scanning it. Issue it like this?', sgSure: n => 'Issue the certificate of “' + n + '” with a final number?',
+    sgRedraw: 'Redraw the file with the current design', sgFail: 'Could not issue: ', nBundle: 'One person’s certificates', nSearch: 'Find a participant', nStats: 'Statistics', nSettings: 'Settings', nOrg: 'Organizer',
     nPlat: 'Published pages', nVerify: 'Verify a certificate', nMeSite: 'My certificates', menu: 'Menu', online: 'online version', onPc: 'Computer',
     onPcT: 'Used from the platform on the computer', siSub: 'Organizers · online version',
     siF1: 'Activities, participants and attendance, from any phone or computer', siF2: 'Phone scanning, its links and codes',
@@ -796,7 +811,7 @@ async function call(action, extra) {
 
 let current = 'acts';  // the section shown, marked in the menu
 function navItems() {  // [id, address, text, icon]; a part only the computer has is shown locked
-  return [['acts', '#', 'nHome', 'home'], can('organizer') && ['bundle', '#bundle', 'nBundle', 'person'],
+  return [['acts', '#', 'nHome', 'home'], can('organizer') && ['single', '#single', 'nSingle', 'award'], can('organizer') && ['bundle', '#bundle', 'nBundle', 'person'],
     can('organizer') && ['search', '#search', 'nSearch', 'search'], can('admin') && ['stats', '#stats', 'nStats', 'chart'],
     can('admin') && ['org', '#org', can('super') ? 'nSettings' : 'nOrg', 'gear'], can('super') && ['parts', '#parts', 'nParts', 'award'],
     can('admin') ? ['users', '#users', 'nUsers', 'lock'] : ['me', '#me', 'nMe', 'lock']].filter(Boolean);
@@ -995,12 +1010,157 @@ function trashSheet() {  // the deleted activities and people, each with its way
   });
 }
 
+// ---------- certificates on their own: one given person (a teacher, a trainee), no activity, form nor attendance ----------
+// Each is a record of the kind SINGLE (Code.gs): its subject is its title, with its own design and its holder; more people may share it.
+const SINGLE = 'شهادة فردية';
+
+async function showSingles() {
+  mark('single'); bar(t('sgT')); loading();
+  const j = await call('activities');
+  const all = j.activities.filter(a => a.kind === SINGLE).sort((x, y) => Number(y.id) - Number(x.id));
+  const add = () => { const close = sheet(singleForm(j.choices, null, all, id => { close(); location.hash = '#a' + id; }, () => close())); };
+  const cards = all.map(a => {
+    const state = !a.issued ? ['', 'sgDraft'] : Number(a.emailed) >= Number(a.issued) ? ['ok', 'sgSent'] : ['gold', 'sgIssued'], names = (a.names || []).filter(Boolean).join('، ');
+    const c = el('a', {className: 'act rise', href: '#a' + a.id}, el('div', {className: 'bar', style: 'gap:6px'}, el('span', {className: 'badge ' + state[0], textContent: t(state[1])}),
+        el('span', {className: 'badge', dir: 'auto', textContent: a.cert_type})),
+      el('h3', {dir: 'auto', textContent: names || t('sgNobody')}), el('div', {dir: 'auto', textContent: a.title}),
+      el('div', {className: 'meta'}, a.dates ? el('span', {dir: 'auto'}, ic('calendar'), a.dates) : null, a.org ? el('span', {dir: 'auto'}, ic('people'), a.org) : null));
+    c.dataset.s = [names, a.title, a.dates].join(' ').toLowerCase();
+    return c;
+  });
+  const q = el('input', {type: 'search', placeholder: t('fSearch'), ariaLabel: t('fSearch'), oninput: () => {
+    const s = q.value.trim().toLowerCase();
+    cards.forEach(c => { c.hidden = !c.dataset.s.includes(s); });
+  }});
+  app.replaceChildren(el('section', {},
+    el('div', {className: 'sec-h'}, el('h2', {}, ic('award'), t('sgT') + ' (' + all.length + ')'), el('span', {className: 'sp'}),
+      el('button', {type: 'button', className: 'gold', onclick: add}, ic('plus'), t('sgNew'))),
+    el('p', {className: 'muted', textContent: t('sgD')}),
+    all.length > 6 ? el('div', {className: 'filters'}, q) : null,
+    all.length ? el('div', {className: 'acts'}, ...cards) : el('div', {className: 'card empty'}, el('p', {textContent: t('sgNone')}))));
+}
+
+function holderFields() {  // the holder's boxes; read() gives their details, or an error to show
+  const inputs = {}, fld = (k, label, props) => { const [l, i] = field(label, props); inputs[k] = i; return l; };
+  inputs.gender = select([['m', t('male')], ['f', t('female')]], 'm');
+  const node = el('div', {}, el('div', {className: 'grid2'}, fld('first_ar', t('firstAr')), fld('last_ar', t('lastAr')), fld('first_lat', t('firstLat'), {dir: 'ltr'}), fld('last_lat', t('lastLat'), {dir: 'ltr'})),
+    el('div', {className: 'grid2'}, labelled(t('gender'), inputs.gender), fld('email', t('email'), {type: 'email', dir: 'ltr'}), fld('phone', t('phone'), {type: 'tel', dir: 'ltr'})));
+  const read = () => {
+    const d = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value.trim()]).filter(([, v]) => v));
+    if (!(d.first_ar || d.last_ar || d.first_lat || d.last_lat)) return {error: t('noname')};
+    return d.email && !okEmail(d.email) ? {error: t('badEmail')} : {data: d};
+  };
+  return {node, read};
+}
+
+function singleForm(ch, a, all, done, close) {  // a new one (its holder with it, its design maybe an earlier one's), or its details changed
+  if (!ch) return activityForm(ch, null, done, close);
+  const v = a || {}, box = (k, label, props) => field(label, Object.assign({value: v[k] || '', dir: 'auto'}, props));
+  const [tl, title] = box('title', t('sgSubject'), {maxLength: 200, required: true, placeholder: t('sgSubjectPh')});
+  const [dl, dates] = box('dates', t('fDates'), {placeholder: t('datesPh')}), [hl, hours] = box('hours', t('sgDuration'));
+  const org = select(ch.orgs.map(o => [o.id, o.name]), (ch.orgs[0] || {}).id), type = select(ch.types.map(x => [x, x]), ch.types[0]);
+  const lang = select([['ar', t('langAr')], ['fr', t('langFr')], ['en', t('langEn')]], ch.lang);
+  const from = select([['', t('sgBlank')], ...all.map(x => [x.id, t('sgLike')([(x.names || [])[0], x.title].filter(Boolean).join(' — '))])], '');
+  from.onchange = () => { const x = all.find(y => y.id === from.value); if (x && ch.types.includes(x.cert_type)) type.value = x.cert_type; };
+  const who = a ? null : holderFields(), err = el('p', {className: 'err', role: 'alert'});
+  const save = el('button', {className: 'btn', type: 'submit', textContent: t(a ? 'askEdit' : 'sgGo')});
+  const form = el('form', {className: 'form', noValidate: true}, el('h2', {textContent: t(a ? 'sgEdit' : 'sgNew')}), tl,
+    a ? null : el('div', {className: 'grid2'}, labelled(t('fOrg'), org), labelled(t('certType'), type)),
+    el('div', {className: 'grid2'}, dl, hl),
+    a ? null : [el('div', {className: 'grid2'}, labelled(t('fLang'), lang), all.length ? labelled(t('sgFrom'), from) : null),
+      el('h2', {style: 'margin:6px 0 0', textContent: t('sgPerson')}), who.node],
+    el('div', {className: 'row'}, save, btn(t('cancel'), close, 'ghost')), err);
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (!title.value.trim()) { err.textContent = t('notitle'); return title.focus(); }
+    const w = who ? who.read() : {};
+    if (w.error) { err.textContent = w.error; return; }
+    save.disabled = true;
+    const data = {title: title.value, dates: dates.value, hours: hours.value};
+    const r = await call('actsave', a ? {id: a.id, data} : {single: true, from: from.value, data: Object.assign(data, {org_id: org.value, cert_type: type.value, lang: lang.value})}).catch(() => ({}));
+    if (r.status !== 'ok') { err.textContent = t({nochoices: 'noChoices', org: 'badOrg', bad: 'badVal'}[r.status] || 'saveFail'); save.disabled = false; return; }
+    if (who) {  // kept without its holder if this fails: they are added on its page
+      const b = await call('bundle', {data: Object.assign(w.data, {type: type.value, acts: [r.id]})}).catch(() => ({}));
+      if (b.status !== 'ok') toast(t('saveFail'));
+    }
+    done(r.id);
+  };
+  return form;
+}
+
+function showSingle(a, people) {  // its holder(s), its design, then the certificate issued (and sent)
+  mark('single'); bar(a.title, '#single');
+  a.types = [a.cert_type];  // one design, of its own type: no other to pick
+  const reload = () => showActivity(a.id), studio = designStudio(a, people, reload);
+  const mail = async p => { const m = await call('bundlemail', {people: [{id: a.id, uid: p.uid}]}).catch(() => ({})); return m.status === 'ok' && m.queued; };
+  const issue = async (p, send, b) => {
+    if (!((a.choices || {}).issue || {}).verify_url) return toast(t('wbRules'));
+    if (studio.unsaved()) return toast(t('sgUnsaved'));
+    b.disabled = true;
+    try {
+      const d = await withPictures(await call('designget', {id: a.id, type: p.type || a.cert_type}));
+      if (d.status !== 'ok' || !d.file) return toast(t('sgNoFile'));
+      if (!confirm(t('sgSure')(pname(p))) || (!d.layout.qr && !confirm(t('sgNoQr')))) return;
+      toast(t('sgBusy'));
+      await issueOne(a, p, {bytes: unb64(d.file), layout: d.layout});
+      toast(t(!send ? 'sgDone' : await mail(p) ? 'sgDoneMail' : 'sgMailOff'));
+      reload();
+    } catch (e) { toast(t('sgFail') + (e.message || '')); } finally { b.disabled = false; }
+  };
+  const act = (key, fn, cls) => { const b = btn(t(key), () => fn(b), cls); return b; };
+  const holder = p => {
+    const mailed = Number(p.emailed) === 1, queued = p.mail && p.mail.status === 'pending', done = p.serial && p.link, can_ = okEmail(p.email || '');
+    const state = p.revoked ? ['err', 'revoked'] : !done ? ['', 'sgDraft'] : mailed ? ['ok', 'sgSent'] : queued ? ['gold', 'sgQueued'] : ['gold', 'sgIssued'];
+    return el('div', {className: 'bar', style: 'border-top:1px solid var(--line);padding:12px 0;gap:8px'},
+      el('div', {style: 'flex:1;min-width:200px'}, el('b', {dir: 'auto', textContent: pname(p)}), ' ', el('span', {className: 'badge ' + state[0], textContent: t(state[1])}),
+        el('div', {className: 'muted ltr', style: 'font-size:13px', textContent: [p.serial, p.email].filter(Boolean).join(' · ')})),
+      p.revoked ? null : done ? [el('a', {className: 'btn sm', href: p.link, target: '_blank', rel: 'noopener', textContent: t('download')}),
+        can_ && !mailed && !queued ? act('sgMail', async b => { b.disabled = true; toast(t(await mail(p) ? 'sgDoneMail' : 'saveFail')); reload(); }, 'sec') : null,
+        act('sgRedraw', async b => {
+          if (studio.unsaved()) return toast(t('sgUnsaved'));
+          b.disabled = true;
+          toast(t(await redrawCert(a, p).catch(() => 'fail') === 'ok' ? 'redrawn' : 'redrawFail'));
+          b.disabled = false;
+        }, 'ghost')]
+        : [can_ ? act('sgIssueMail', b => issue(p, true, b)) : null, act('sgIssue', b => issue(p, false, b), can_ ? 'sec' : '')],
+      btn(t('edit'), () => { const close = sheet(personForm(a, p, () => { close(); reload(); }, () => close())); }, 'ghost'));
+  };
+  const addHolder = () => {
+    const who = holderFields(), err = el('p', {className: 'err', role: 'alert'}), save = el('button', {className: 'btn', type: 'submit', textContent: t('add')});
+    const form = el('form', {className: 'form', noValidate: true}, el('h2', {textContent: t('sgPerson')}), who.node, el('div', {className: 'row'}, save, btn(t('cancel'), () => close(), 'ghost')), err);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const w = who.read();
+      if (w.error) { err.textContent = w.error; return; }
+      save.disabled = true;
+      const r = await call('bundle', {data: Object.assign(w.data, {type: a.cert_type, acts: [a.id]})}).catch(() => ({}));
+      if (r.status === 'ok') { close(); return reload(); }
+      err.textContent = t('saveFail'); save.disabled = false;
+    };
+    const close = sheet(form);
+  };
+  app.replaceChildren(
+    el('header', {className: 'acthead rise'}, el('nav', {className: 'crumbs'}, el('a', {href: '#single'}, ic('award'), t('sgT'))),
+      el('div', {className: 'bar', style: 'align-items:flex-start'}, el('div', {style: 'flex:1;min-width:240px'}, el('h1', {dir: 'auto', textContent: a.title}),
+          el('div', {className: 'meta'}, el('span', {className: 'badge gold', dir: 'auto', textContent: a.cert_type}), a.org ? el('span', {dir: 'auto'}, ic('people'), a.org) : null,
+            a.dates ? el('span', {dir: 'auto'}, ic('calendar'), a.dates) : null, a.hours ? el('span', {dir: 'auto'}, ic('clock'), a.hours) : null)),
+        el('button', {type: 'button', className: 'sec', onclick: () => { const close = sheet(singleForm(a.choices, a, [], () => { close(); reload(); }, () => close())); }}, ic('edit'), t('edit')),
+        can('admin') ? btn(t('del'), async () => {
+          if (!confirm(t('daSure'))) return;
+          const r = await call('actdelete', {id: a.id}).catch(() => ({}));
+          if (r.status === 'ok') { toast(t('daDone')); location.hash = '#single'; } else toast(t(r.status === 'valid' ? 'daValid' : 'saveFail'));
+        }, 'ghost danger') : null)),
+    studio,
+    el('div', {className: 'card'}, el('div', {className: 'bar'}, el('h2', {className: 'ch', style: 'margin:0'}, ic('person'), t('sgPerson')), el('span', {className: 'sp'}), btn('+ ' + t('sgAdd'), addHolder, 'sec')),
+      people.length ? people.filter(p => !p.of).map(holder) : el('p', {className: 'muted', textContent: t('sgNobody')})));
+}
+
 let showArch = false;  // the archived activities instead of the current ones
 async function showList(then) {
   mark('acts'); bar(t('nHome')); loading();
   const j = await call('activities', showArch ? {archived: true} : {});
   home = j;
-  const acts = j.activities.sort((x, y) => Number(y.id) - Number(x.id));
+  const acts = j.activities = j.activities.filter(a => a.kind !== SINGLE).sort((x, y) => Number(y.id) - Number(x.id));
   const sum = k => acts.reduce((n, a) => n + (Number(a[k]) || 0), 0);
   const welcome = el('section', {className: 'welcome rise'},
     el('div', {className: 'txt'}, el('small', {textContent: UI.fmtDate(new Date(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'})}),
@@ -1211,6 +1371,7 @@ async function showActivity(id, tab) {
   const a = j.activity, people = j.people, org = can('organizer');
   a.people = people;  // the person's window lists the types they already have
   a.choices = j.choices;  // how certificates print (names' titles, the verification address...)
+  if (a.kind === SINGLE && org) return showSingle(a, people);
   bar(a.title, '#');
   // present now: recorded by the app (its sessions, or "present" for a one-session activity) or by a phone since
   const here = p => sessionsOf(p).includes(a.session) || (a.sessions === 1 && Number(p.present) === 1);
@@ -2484,6 +2645,7 @@ function designStudio(a, people, reload) {
     await paint();
   }
   load();
+  box.unsaved = () => dirty;
   return box;
 }
 
@@ -2957,7 +3119,7 @@ function route() {
   if (h === '#pw') { location.hash = '#me'; return; }  // the old address of the password page
   const go = m ? () => showActivity(m[1], m[2])
     : h.startsWith('#search') ? () => showSearch(decodeURIComponent(h.slice(8)))
-    : {'#users': showUsers, '#parts': showParticipants, '#me': showMe, '#stats': showStats, '#org': showOrg, '#bundle': () => showList(newBundle)}[h] || (() => showList());
+    : {'#users': showUsers, '#parts': showParticipants, '#me': showMe, '#stats': showStats, '#org': showOrg, '#single': showSingles, '#bundle': () => showList(newBundle)}[h] || (() => showList());
   scrollTo(0, 0);
   go().catch(e => { if (e.message === 'role') location.hash = '#'; });  // a page this role does not open: home, not a page left loading
 }
