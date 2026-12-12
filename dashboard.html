@@ -311,6 +311,7 @@ const T = {
     wbLeave: 'الإصدار جارٍ: إن أغلقت الصفحة يتوقف، ويُكمل لاحقاً بنفس الأرقام.', mqOk: n => n ? 'وُضعت ' + n + ' رسالة في الطابور: تُرسل خلال دقائق' : 'لا رسائل تنتظر الإرسال', wbRules: 'شغّل البرنامج على الحاسوب مرة بآخر إصدار: ينشر قواعد الطباعة (عنوان التحقق، السيد/السيدة)، ثم أعد تحميل الصفحة.', dzHowShort: 'الملف ومواضع المتغيرات', formOn: 'الاستمارة تقبل التسجيلات', formOff: 'الاستمارة موقوفة: لا تقبل تسجيلات', formStop: 'إيقاف التسجيل ومزامنة',
     formReopen: 'إعادة فتح الاستمارة', formStopSure: 'إيقاف استقبال التسجيلات الآن؟ تصل الردود الأخيرة مباشرة، ويمكن إعادة الفتح متى شئت.',
     formStopped: n => 'أُوقفت الاستمارة' + (n ? '، ووصل ' + n + ' تسجيلاً جديداً' : ''), formReopened: 'أُعيد فتح الاستمارة', formNoPerm: 'تعذر: أذن لـ Google Forms في Apps Script (autoriser)',
+    newData: 'وصلت تغييرات جديدة: أعد فتح الصفحة بعد أن تنتهي لرؤيتها',
     newRegs: n => 'وصل ' + n + ' تسجيلاً جديداً', unarchAct: 'إخراج من الأرشيف', archOk: 'أُرشف النشاط', unarchOk: 'عاد النشاط إلى القائمة',
     archList: 'الأرشيف', actList: 'الأنشطة الجارية', archT: 'الأنشطة المؤرشفة', teamT: 'فريق النشاط', teamD: 'حسابات جهتك التي تعمل على هذا النشاط (إضافة إلى من أنشأه).',
     teamNone: 'لا توجد حسابات أخرى في هذه الجهة', teamOk: 'حُفظ الفريق', saveB: 'حفظ', addTypeT: 'شهادة أخرى لهذا الشخص', addTypeB: 'إضافة',
@@ -497,6 +498,7 @@ const T = {
     wbLeave: 'Émission en cours : fermer la page l’arrête ; elle reprendra avec les mêmes numéros.', mqOk: n => n ? n + ' message(s) en file : envoyés dans quelques minutes' : 'Aucun message en attente', wbRules: 'Lancez une fois la plateforme à jour sur l’ordinateur (elle publie les règles d’impression), puis rechargez.', dzHowShort: 'Fichier et champs', formOn: 'Le formulaire accepte les inscriptions', formOff: 'Formulaire fermé : plus d’inscriptions', formStop: 'Fermer et synchroniser',
     formReopen: 'Rouvrir le formulaire', formStopSure: 'Fermer les inscriptions maintenant ? Les dernières réponses arrivent tout de suite ; vous pourrez rouvrir.',
     formStopped: n => 'Formulaire fermé' + (n ? ', ' + n + ' nouvelle(s) inscription(s)' : ''), formReopened: 'Formulaire rouvert', formNoPerm: 'Échec : autorisez Google Forms dans Apps Script (autoriser)',
+    newData: 'Du nouveau est arrivé : rouvrez la page une fois terminé pour le voir',
     newRegs: n => n + ' nouvelle(s) inscription(s)', unarchAct: 'Désarchiver', archOk: 'Activité archivée', unarchOk: 'Activité de retour dans la liste',
     archList: 'Archives', actList: 'Activités en cours', archT: 'Activités archivées', teamT: 'Équipe de l’activité', teamD: 'Les comptes de votre organisme qui travaillent sur cette activité (en plus de son créateur).',
     teamNone: 'Aucun autre compte dans cet organisme', teamOk: 'Équipe enregistrée', saveB: 'Enregistrer', addTypeT: 'Une autre attestation pour cette personne', addTypeB: 'Ajouter',
@@ -687,6 +689,7 @@ const T = {
     wbLeave: 'Issuing in progress: closing the page stops it; it resumes with the same numbers.', mqOk: n => n ? n + ' message(s) queued: sent within minutes' : 'No messages waiting', wbRules: 'Run the updated platform on the computer once (it publishes the printing rules), then reload.', dzHowShort: 'File and fields', formOn: 'The form accepts registrations', formOff: 'Form closed: no more registrations', formStop: 'Close and sync',
     formReopen: 'Reopen the form', formStopSure: 'Close registration now? The last answers come in at once; you can reopen any time.',
     formStopped: n => 'Form closed' + (n ? ', ' + n + ' new registration(s)' : ''), formReopened: 'Form reopened', formNoPerm: 'Failed: allow Google Forms in Apps Script (autoriser)',
+    newData: 'New changes arrived: reopen the page when you are done to see them',
     newRegs: n => n + ' new registration(s)', unarchAct: 'Unarchive', archOk: 'Activity archived', unarchOk: 'Activity back in the list',
     archList: 'Archive', actList: 'Current activities', archT: 'Archived activities', teamT: 'Activity team', teamD: 'Accounts of your organizer working on this activity (besides its creator).',
     teamNone: 'No other accounts in this organizer', teamOk: 'Team saved', saveB: 'Save', addTypeT: 'Another certificate for this person', addTypeB: 'Add',
@@ -795,17 +798,56 @@ const toast = msg => UI.toast(msg, 4000);
 const timesOf = p => [p.registered && t('regAt') + ' ' + when(p.registered), p.seen_at && t('seenAt') + ' ' + when(p.seen_at)].filter(Boolean).join(' · ');
 const when = s => { const d = new Date(s); return !s || isNaN(d) ? '' : UI.fmtDate(d, {dateStyle: 'medium', timeStyle: 'short'}); };
 
-async function call(action, extra) {
+async function call(action, extra, quiet) {
+  const key = action + JSON.stringify(extra || {});
+  if (news && news.has(key)) return JSON.parse(news.get(key));
   let j;
   try {
     const r = await fetch(EXEC, {method: 'POST', credentials: 'omit', body: JSON.stringify(Object.assign({action, session}, extra))});
     j = await r.json();
-  } catch (e) { toast(t('net')); throw e; }
+  } catch (e) { if (!quiet) toast(t('net')); throw e; }
   if (j.status === 'login') { remember(''); showLogin(); throw new Error('login'); }
   if (j.status === 'role') { toast(t('noRole')); throw new Error('role'); }
   if (j.user) setMe(j.user);
+  if (!quiet && PAGES.includes(action)) shown.set(key, {action, extra, text: JSON.stringify(j)});
   return j;
 }
+
+// What changed elsewhere (the computer, another organizer, a registration) shows by itself: the questions the open page
+// asked are asked again every 20 seconds, and at once on coming back to it; the page is drawn again only if an answer changed.
+const PAGES = ['activities', 'activity', 'participants', 'stats', 'settings', 'users'], shown = new Map();
+const lasting = text => JSON.stringify(JSON.parse(text, (k, v) => k === 'pc' ? undefined : v));  // «the computer is on», each minute: not news
+let news = null, typing = false, busy = 0, asked = 0;
+['input', 'change'].forEach(n => document.addEventListener(n, () => { typing = true; }, true));
+['pointerdown', 'keydown', 'wheel'].forEach(n => document.addEventListener(n, e => {
+  busy = Date.now();
+  if (n === 'pointerdown' && e.target.closest('.stage')) typing = true;  // moving a design's fields
+}, {capture: true, passive: true}));
+async function freshen(wait) {
+  const free = () => !document.hidden && me && shown.size && !news && !document.querySelector('dialog[open]');
+  if (!free() || Date.now() - asked < wait) return;
+  asked = Date.now();
+  const was = new Map(shown), got = new Map();
+  for (const [key, q] of was) {
+    const j = await call(q.action, q.extra, true).catch(() => null);
+    if (!j || j.status !== 'ok') return;
+    got.set(key, JSON.stringify(j));
+  }
+  const same = [...was].every(([key, q]) => shown.get(key) === q);  // the page was not left or drawn again meanwhile
+  if (Date.now() - busy < 3000) asked -= 15e3;  // someone is pressing things: looked at again in a moment
+  if (!same || !free() || Date.now() - busy < 3000 || [...was].every(([key, q]) => lasting(q.text) === lasting(got.get(key)))) return;
+  if (typing) {  // said once for each change, never drawn over what is being written
+    got.forEach((text, key) => { shown.get(key).text = text; });
+    return toast(t('newData'));
+  }
+  const y = scrollY;
+  news = got;
+  try { await route(); } finally { news = null; }
+  got.forEach((text, key) => shown.set(key, {...was.get(key), text}));
+  scrollTo(0, y);
+}
+setInterval(() => freshen(20e3), 5000);
+['focus', 'visibilitychange'].forEach(n => addEventListener(n, () => freshen(3000)));
 
 // ---------- frame: the platform's side menu (a drawer on narrow screens) and top bar ----------
 
@@ -868,8 +910,8 @@ async function signOut() {
   try { await call('logout'); } catch (e) { /* signed out here anyway */ }
   remember(''); location.hash = ''; showLogin();
 }
-const loading = () => app.replaceChildren(el('div', {className: 'card', ariaBusy: 'true'},
-  el('div', {className: 'skeleton'}, el('i', {style: 'width:40%'}), el('i', {style: 'width:80%'}), el('span', {className: 'hint', textContent: t('loading')}))));
+const loading = () => { typing = false; app.replaceChildren(el('div', {className: 'card', ariaBusy: 'true'},
+  el('div', {className: 'skeleton'}, el('i', {style: 'width:40%'}), el('i', {style: 'width:80%'}), el('span', {className: 'hint', textContent: t('loading')})))); };
 
 // ---------- small pieces ----------
 
@@ -2587,7 +2629,7 @@ function designStudio(a, people, reload) {
     await lib('pdfjs');
     const doc = await pdfjsLib.getDocument({data: pdfBytes.slice()}).promise, pg = await doc.getPage(1), vp = pg.getViewport({scale: 1});
     page = [vp.width, vp.height];
-    const stage = el('div', {style: 'position:relative;width:100%;touch-action:none;user-select:none;border:1px solid var(--line);border-radius:8px;overflow:hidden'});
+    const stage = el('div', {className: 'stage', style: 'position:relative;width:100%;touch-action:none;user-select:none;border:1px solid var(--line);border-radius:8px;overflow:hidden'});
     const bg = el('canvas', {style: 'display:block;width:100%'}), fg = el('canvas', {style: 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'});
     stage.append(bg, fg);
     const props = el('div', {className: 'card flat', style: 'margin:0'});
@@ -3147,7 +3189,8 @@ function route() {
     : h.startsWith('#search') ? () => showSearch(decodeURIComponent(h.slice(8)))
     : {'#users': showUsers, '#parts': showParticipants, '#me': showMe, '#stats': showStats, '#org': showOrg, '#single': showSingles, '#bundle': () => showList(newBundle)}[h] || (() => showList());
   scrollTo(0, 0);
-  go().catch(e => { if (e.message === 'role') location.hash = '#'; });  // a page this role does not open: home, not a page left loading
+  shown.clear();
+  return go().catch(e => { if (e.message === 'role') location.hash = '#'; });  // a page this role does not open: home, not a page left loading
 }
 UI.init({page: 'dashboard', name: 'dash', shell: false, T, onLang: () => { if (me) { frame(); route(); } else if (!session) showLogin(); }});
 addEventListener('hashchange', route);
