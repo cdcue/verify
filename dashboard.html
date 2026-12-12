@@ -283,7 +283,7 @@ const T = {
     recApplyAsk: (n, e) => `هل تحققتَ من هوية «${n}»؟ يصبح ${e} بريد الحساب.`, recDone: 'تم', uName: 'الاسم', uRole: 'الدور', taken: 'اسم الدخول مستعمل',
     short: 'كلمة السر قصيرة', self: 'لا تعدّل حسابك من هنا', newPw: 'كلمة سر جديدة', signedAs: 'دخلتَ باسم', language: 'اللغة', theme: 'المظهر',
     thAuto: 'حسب الجهاز', thLight: 'فاتح', thDark: 'داكن', wrongPw: 'كلمة السر الحالية غير صحيحة', shortNew: 'كلمة السر الجديدة قصيرة', logout: 'خروج',
-    rSuper: 'مسؤول الدرجة الأولى', nHome: 'الرئيسية والأنشطة', nSingle: 'الشواهد الفردية', sgT: 'الشواهد الفردية', sgD: 'شهادة لشخص بعينه (أستاذ مؤطر، طالب متدرب…) دون نشاط ولا استمارة: اكتب المعلومات، ضع التصميم، ثم أصدرها.',
+    rSuper: 'مسؤول الدرجة الأولى', nHome: 'الرئيسية والأنشطة', tyNew: '+ نوع جديد…', tyT: 'نوع شهادة جديد', tyAr: 'اسم النوع', tyPh: 'مثال: تدريب', tyFr: 'بالفرنسية (اختياري)', tyEn: 'بالإنجليزية (اختياري)', tyD: 'يُحفظ في قائمة الأنواع ويبقى متاحاً بعدها. الترجمة تُطبع على الشواهد غير العربية.', tyMany: 'بلغت الأنواع حدها (30): احذف واحداً من الإعدادات أولاً', nSingle: 'الشواهد الفردية', sgT: 'الشواهد الفردية', sgD: 'شهادة لشخص بعينه (أستاذ مؤطر، طالب متدرب…) دون نشاط ولا استمارة: اكتب المعلومات، ضع التصميم، ثم أصدرها.',
     sgNew: 'شهادة جديدة', sgEdit: 'تعديل معلومات الشهادة', sgSubject: 'موضوع الشهادة', sgSubjectPh: 'مثال: تأطير مادة القانون الإداري', sgDuration: 'المدة (اختياري)', sgFrom: 'التصميم', sgBlank: 'تصميم جديد أرفعه بعد الحفظ',
     sgLike: x => 'نفس تصميم: ' + x, sgPerson: 'صاحب الشهادة', sgGo: 'حفظ ومتابعة إلى التصميم', sgNone: 'لا شواهد فردية بعد.', sgNobody: 'لم يُضف صاحبها بعد', sgAdd: 'إضافة شخص بنفس التصميم', sgIssue: 'إصدار', sgIssueMail: 'إصدار وإرسال بالبريد',
     sgMail: 'إرسال بالبريد', sgDraft: 'لم تصدر بعد', sgIssued: 'صدرت', sgSent: 'أُرسلت', sgQueued: 'في طريقها بالبريد', sgBusy: 'جارٍ الإصدار...', sgDone: 'صدرت الشهادة', sgDoneMail: 'صدرت الشهادة، وتصل بالبريد خلال دقائق', sgMailOff: 'صدرت الشهادة، لكن تعذر وضعها في البريد',
@@ -467,7 +467,7 @@ const T = {
     uRole: 'Rôle', taken: 'Identifiant déjà utilisé', short: 'Mot de passe trop court', self: 'Ne modifiez pas votre propre compte ici',
     newPw: 'Nouveau mot de passe', signedAs: 'Connecté en tant que', language: 'Langue', theme: 'Thème', thAuto: 'Appareil', thLight: 'Clair', thDark: 'Sombre',
     wrongPw: 'Mot de passe actuel incorrect', shortNew: 'Nouveau mot de passe trop court', logout: 'Déconnexion', rSuper: 'Responsable de niveau 1',
-    nHome: 'Accueil et activités', nSingle: 'Attestations individuelles', sgT: 'Attestations individuelles', sgD: 'Une attestation pour une personne précise (enseignant, stagiaire…), sans activité ni formulaire : saisissez les informations, placez le design, puis émettez-la.',
+    nHome: 'Accueil et activités', tyNew: '+ Nouveau type…', tyT: 'Nouveau type d’attestation', tyAr: 'Nom du type', tyPh: 'Ex. : تدريب', tyFr: 'En français (facultatif)', tyEn: 'En anglais (facultatif)', tyD: 'Gardé dans la liste des types et disponible ensuite. La traduction est imprimée sur les attestations non arabes.', tyMany: 'La liste est pleine (30 types) : supprimez-en un dans les réglages', nSingle: 'Attestations individuelles', sgT: 'Attestations individuelles', sgD: 'Une attestation pour une personne précise (enseignant, stagiaire…), sans activité ni formulaire : saisissez les informations, placez le design, puis émettez-la.',
     sgNew: 'Nouvelle attestation', sgEdit: 'Modifier les informations', sgSubject: 'Objet de l’attestation', sgSubjectPh: 'Ex. : encadrement du cours de droit administratif', sgDuration: 'Durée (facultatif)', sgFrom: 'Design', sgBlank: 'Nouveau design, envoyé après l’enregistrement',
     sgLike: x => 'Même design que : ' + x, sgPerson: 'Titulaire', sgGo: 'Enregistrer et passer au design', sgNone: 'Aucune attestation individuelle.', sgNobody: 'Titulaire non ajouté', sgAdd: 'Ajouter une personne (même design)', sgIssue: 'Émettre', sgIssueMail: 'Émettre et envoyer par e-mail',
     sgMail: 'Envoyer par e-mail', sgDraft: 'Pas encore émise', sgIssued: 'Émise', sgSent: 'Envoyée', sgQueued: 'En cours d’envoi', sgBusy: 'Émission...', sgDone: 'Attestation émise', sgDoneMail: 'Attestation émise ; l’e-mail part dans quelques minutes', sgMailOff: 'Attestation émise, mais l’e-mail n’a pas pu être préparé',
@@ -658,7 +658,7 @@ const T = {
     taken: 'Username already used', short: 'Password too short', self: 'Do not edit your own account here', newPw: 'New password', signedAs: 'Signed in as',
     language: 'Language', theme: 'Theme', thAuto: 'Device', thLight: 'Light', thDark: 'Dark', wrongPw: 'Current password is wrong',
     shortNew: 'The new password is too short', logout: 'Sign out', rSuper: 'Level 1 manager', nHome: 'Home and activities',
-    nSingle: 'Single certificates', sgT: 'Single certificates', sgD: 'A certificate for one given person (a teacher, a trainee…), with no activity nor form: write the details, place the design, then issue it.',
+    tyNew: '+ New type…', tyT: 'New certificate type', tyAr: 'Name of the type', tyPh: 'E.g. تدريب', tyFr: 'In French (optional)', tyEn: 'In English (optional)', tyD: 'Kept in the list of types, available from now on. The translation is printed on certificates that are not in Arabic.', tyMany: 'The list is full (30 types): delete one in the settings first', nSingle: 'Single certificates', sgT: 'Single certificates', sgD: 'A certificate for one given person (a teacher, a trainee…), with no activity nor form: write the details, place the design, then issue it.',
     sgNew: 'New certificate', sgEdit: 'Edit the details', sgSubject: 'Subject of the certificate', sgSubjectPh: 'E.g. teaching the administrative law course', sgDuration: 'Duration (optional)', sgFrom: 'Design', sgBlank: 'A new design, uploaded after saving',
     sgLike: x => 'Same design as: ' + x, sgPerson: 'Holder', sgGo: 'Save and go to the design', sgNone: 'No single certificates yet.', sgNobody: 'Holder not added yet', sgAdd: 'Add a person (same design)', sgIssue: 'Issue', sgIssueMail: 'Issue and send by email',
     sgMail: 'Send by email', sgDraft: 'Not issued yet', sgIssued: 'Issued', sgSent: 'Sent', sgQueued: 'On its way by email', sgBusy: 'Issuing...', sgDone: 'Certificate issued', sgDoneMail: 'Certificate issued; its email leaves within minutes', sgMailOff: 'Certificate issued, but its email could not be queued',
@@ -1040,10 +1040,35 @@ async function showSingles() {
     all.length ? el('div', {className: 'acts'}, ...cards) : el('div', {className: 'card empty'}, el('p', {textContent: t('sgNone')}))));
 }
 
+function typePicker(ch) {  // the certificate types; an administrator adds a missing one here, without leaving the form
+  const pick = select([...ch.types.map(x => [x, x]), ...(can('admin') ? [['+', t('tyNew')]] : [])], ch.types[0]);
+  let last = pick.value;
+  pick.addEventListener('change', () => {
+    if (pick.value !== '+') { last = pick.value; return; }
+    pick.value = last;
+    const [al, ar] = field(t('tyAr'), {dir: 'auto', maxLength: 60, placeholder: t('tyPh')}), [fl, fr] = field(t('tyFr'), {dir: 'ltr', maxLength: 60}), [nl, en] = field(t('tyEn'), {dir: 'ltr', maxLength: 60});
+    const err = el('p', {className: 'err', role: 'alert'}), save = el('button', {className: 'btn', type: 'submit', textContent: t('add')});
+    const form = el('form', {className: 'form', noValidate: true}, el('h2', {textContent: t('tyT')}), al, el('div', {className: 'grid2'}, fl, nl), el('p', {className: 'hint', textContent: t('tyD')}),
+      el('div', {className: 'row'}, save, btn(t('cancel'), () => close(), 'ghost')), err);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      if (!ar.value.trim()) return ar.focus();
+      save.disabled = true;
+      const r = await call('typeadd', {ar: ar.value, fr: fr.value, en: en.value}).catch(() => ({}));
+      if (r.status !== 'ok') { err.textContent = t(r.status === 'many' ? 'tyMany' : 'saveFail'); save.disabled = false; return; }
+      if (!ch.types.includes(r.type)) { ch.types.push(r.type); pick.insertBefore(el('option', {value: r.type, textContent: r.type}), pick.lastChild); }
+      pick.value = last = r.type;
+      close();
+    };
+    const close = sheet(form);
+  });
+  return pick;
+}
+
 function holderFields() {  // the holder's boxes; read() gives their details, or an error to show
   const inputs = {}, fld = (k, label, props) => { const [l, i] = field(label, props); inputs[k] = i; return l; };
   inputs.gender = select([['m', t('male')], ['f', t('female')]], 'm');
-  const node = el('div', {}, el('div', {className: 'grid2'}, fld('first_ar', t('firstAr')), fld('last_ar', t('lastAr')), fld('first_lat', t('firstLat'), {dir: 'ltr'}), fld('last_lat', t('lastLat'), {dir: 'ltr'})),
+  const node = el('div', {}, personLookup(inputs), el('div', {className: 'grid2'}, fld('first_ar', t('firstAr')), fld('last_ar', t('lastAr')), fld('first_lat', t('firstLat'), {dir: 'ltr'}), fld('last_lat', t('lastLat'), {dir: 'ltr'})),
     el('div', {className: 'grid2'}, labelled(t('gender'), inputs.gender), fld('email', t('email'), {type: 'email', dir: 'ltr'}), fld('phone', t('phone'), {type: 'tel', dir: 'ltr'})));
   const read = () => {
     const d = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value.trim()]).filter(([, v]) => v));
@@ -1058,7 +1083,7 @@ function singleForm(ch, a, all, done, close) {  // a new one (its holder with it
   const v = a || {}, box = (k, label, props) => field(label, Object.assign({value: v[k] || '', dir: 'auto'}, props));
   const [tl, title] = box('title', t('sgSubject'), {maxLength: 200, required: true, placeholder: t('sgSubjectPh')});
   const [dl, dates] = box('dates', t('fDates'), {placeholder: t('datesPh')}), [hl, hours] = box('hours', t('sgDuration'));
-  const org = select(ch.orgs.map(o => [o.id, o.name]), (ch.orgs[0] || {}).id), type = select(ch.types.map(x => [x, x]), ch.types[0]);
+  const org = select(ch.orgs.map(o => [o.id, o.name]), (ch.orgs[0] || {}).id), type = typePicker(ch);
   const lang = select([['ar', t('langAr')], ['fr', t('langFr')], ['en', t('langEn')]], ch.lang);
   const from = select([['', t('sgBlank')], ...all.map(x => [x.id, t('sgLike')([(x.names || [])[0], x.title].filter(Boolean).join(' — '))])], '');
   from.onchange = () => { const x = all.find(y => y.id === from.value); if (x && ch.types.includes(x.cert_type)) type.value = x.cert_type; };
@@ -1235,7 +1260,7 @@ function activityForm(ch, a, done, close) {
     f('title', t('fTitle'), {required: true, maxLength: 200}),
     el('div', {className: 'grid2'}, s('kind', t('fKind'), kinds), a ? null : s('org_id', t('fOrg'), ch.orgs.map(o => [o.id, o.name]))),
     a ? null : el('div', {className: 'grid2'}, s('lang', t('fLang'), [['ar', t('langAr')], ['fr', t('langFr')], ['en', t('langEn')]]),
-      s('cert_type', t('fType'), ch.types.map(x => [x, x]))),
+      labelled(t('fType'), inputs.cert_type = typePicker(ch))),
     el('div', {className: 'grid2'}, f('dates', t('fDates'), {placeholder: t('datesPh')}), f('hours', t('fHours'))),
     f('place', t('fPlace')),
     el('div', {className: 'grid2'}, f('sessions', t('fSessions'), {type: 'number', min: 1, max: 60}),
@@ -1299,7 +1324,7 @@ function bundleForm(ch, acts, done, close) {
   const star = (f, l) => { labels[f] = el('span', {className: 'star'}); l.firstChild.append(labels[f]); return l; };
   const err = el('p', {className: 'err', role: 'alert'});
   const save = el('button', {className: 'btn', type: 'submit', textContent: t('bSave')});
-  const form = el('form', {className: 'form', noValidate: true}, el('div', {}, el('h2', {textContent: t('bT')}), el('p', {className: 'hint', textContent: t('bD')})),
+  const form = el('form', {className: 'form', noValidate: true}, el('div', {}, el('h2', {textContent: t('bT')}), el('p', {className: 'hint', textContent: t('bD')})), personLookup(inputs),
     el('div', {className: 'grid2'}, star('first_ar', fld('first_ar', t('firstAr'))), fld('last_ar', t('lastAr')),
       star('first_lat', fld('first_lat', t('firstLat'), {dir: 'ltr'})), fld('last_lat', t('lastLat'), {dir: 'ltr'})),
     el('div', {className: 'grid2'}, labelled(t('gender'), inputs.gender), labelled(t('certType'), inputs.type)),
@@ -2649,6 +2674,29 @@ function designStudio(a, people, reload) {
   return box;
 }
 
+function personLookup(inputs) {  // someone we have already (any activity or certificate): typed, chosen, their details fill the form's boxes
+  const q = el('input', {type: 'search', placeholder: t('lkPh'), autocomplete: 'off', ariaLabel: t('lkT')}), list = el('div', {style: 'display:grid;gap:4px;margin-top:6px;max-height:220px;overflow-y:auto'});
+  let timer = 0, seq = 0;
+  q.oninput = () => {
+    clearTimeout(timer);
+    const s = q.value.trim();
+    if (s.length < 2) return list.replaceChildren();
+    timer = setTimeout(async () => {
+      const mine = ++seq, r = await call('search', {q: s}).catch(() => ({}));
+      if (mine !== seq) return;  // a newer search answered meanwhile
+      const seen = new Set(), rows = (r.rows || []).filter(x => { const k = (x.email || '').toLowerCase() || x.name; return !seen.has(k) && seen.add(k); }).slice(0, 12);
+      list.replaceChildren(...(rows.length ? rows.map(x => el('button', {type: 'button', className: 'ghost', style: 'display:grid;gap:2px;justify-content:start;justify-items:start;text-align:start', onclick: () => {
+        ['first_ar', 'last_ar', 'first_lat', 'last_lat', 'email', 'phone'].forEach(k => { inputs[k].value = x[k] || ''; });
+        if (['m', 'f'].includes(x.gender)) inputs.gender.value = x.gender;
+        list.replaceChildren();
+        q.value = x.name;
+      }}, el('b', {dir: 'auto', textContent: x.name}), el('small', {className: 'muted', dir: 'auto', textContent: [x.email, x.phone, x.title].filter(Boolean).join(' · ')})))
+        : [el('p', {className: 'hint', textContent: t('lkNone')})]));
+    }, 300);
+  };
+  return el('div', {className: 'card flat', style: 'margin:0 0 12px;padding:10px 12px'}, labelled(t('lkT'), q), list);
+}
+
 // add (p null) or correct a person; the app applies it at its next sync, like the same action on the computer
 function personForm(a, p, done, close) {
   const v = p || {}, inputs = {};
@@ -2659,30 +2707,8 @@ function personForm(a, p, done, close) {
   inputs.type.disabled = !!v.serial;
   const err = el('p', {className: 'err', role: 'alert'});
   const save = el('button', {className: 'btn', type: 'submit', textContent: t(p ? 'saveFix' : 'add')});
-  const lookup = p ? null : (() => {  // someone from an earlier activity: chosen, their details fill the form
-    const q = el('input', {type: 'search', placeholder: t('lkPh'), autocomplete: 'off', ariaLabel: t('lkT')}), list = el('div', {style: 'display:grid;gap:4px;margin-top:6px;max-height:220px;overflow-y:auto'});
-    let timer = 0, seq = 0;
-    q.oninput = () => {
-      clearTimeout(timer);
-      const s = q.value.trim();
-      if (s.length < 2) return list.replaceChildren();
-      timer = setTimeout(async () => {
-        const mine = ++seq, r = await call('search', {q: s}).catch(() => ({}));
-        if (mine !== seq) return;  // a newer search answered meanwhile
-        const seen = new Set(), rows = (r.rows || []).filter(x => { const k = (x.email || '').toLowerCase() || x.name; return !seen.has(k) && seen.add(k); }).slice(0, 12);
-        list.replaceChildren(...(rows.length ? rows.map(x => el('button', {type: 'button', className: 'ghost', style: 'display:grid;gap:2px;justify-items:start;text-align:start', onclick: () => {
-          ['first_ar', 'last_ar', 'first_lat', 'last_lat', 'email', 'phone'].forEach(k => { inputs[k].value = x[k] || ''; });
-          if (['m', 'f'].includes(x.gender)) inputs.gender.value = x.gender;
-          list.replaceChildren();
-          q.value = x.name;
-        }}, el('b', {dir: 'auto', textContent: x.name}), el('small', {className: 'muted', dir: 'auto', textContent: [x.email, x.phone, x.title].filter(Boolean).join(' · ')})))
-          : [el('p', {className: 'hint', textContent: t('lkNone')})]));
-      }, 300);
-    };
-    return el('div', {className: 'card flat', style: 'margin:0 0 12px;padding:10px 12px'}, labelled(t('lkT'), q), list);
-  })();
   const form = el('form', {className: 'form', noValidate: true}, el('h2', {dir: 'auto', textContent: p ? t('fixT')(v.name || v.name_ar || v.name_lat) : t('newPersonT')}),
-    lookup,
+    p ? null : personLookup(inputs),
     el('div', {className: 'grid2'}, fld('first_ar', t('firstAr')), fld('last_ar', t('lastAr')), fld('first_lat', t('firstLat'), {dir: 'ltr'}), fld('last_lat', t('lastLat'), {dir: 'ltr'})),
     el('div', {className: 'grid2'}, labelled(t('gender'), inputs.gender), labelled(t('certType'), inputs.type)),
     el('div', {className: 'grid2'}, fld('email', t('email'), {type: 'email', dir: 'ltr'}), fld('phone', t('phone'), {type: 'tel', dir: 'ltr'})),
