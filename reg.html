@@ -241,8 +241,8 @@ async function showTicket(r) {
       st, el('p', {className: 'hint', textContent: t('show')}),
       el('div', {className: 'btns'}, el('button', {className: 'btn', type: 'button', textContent: t('saveImg'), onclick: () => picture(r, img, saved)}),
         el('button', {className: 'btn ghost', type: 'button', textContent: t('another'), onclick: () => form()})), saved,
-      IOS && !kept ? el('div', {className: 'ioskeep'}, el('p', {className: 'hint', textContent: t('ios')}),
-        el('a', {className: 'btn', href: toSafari(), textContent: t('safari')}), el('p', {className: 'hint', textContent: t('lost')})) : null)));
+      el('div', {className: 'ioskeep'}, IOS && !kept ? [el('p', {className: 'hint', textContent: t('ios')}),
+        el('a', {className: 'btn', href: toSafari(), textContent: t('safari')})] : [], el('p', {className: 'hint', textContent: t('lost')})))));
   if (!drawn) img.src = await qrUrl(r).catch(() => '');
 }
 
