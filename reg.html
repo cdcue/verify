@@ -45,6 +45,8 @@
   @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .here .tick { animation: none; } }
   .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+  .opts .other { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; } .opts .other input[name^="xo_"] { flex: 1; min-width: 0; }
+  .opts input:disabled + span { opacity: .5; }
   .ioskeep { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); }
   .saved img { max-width: 100%; border-radius: 12px; margin-top: 10px; border: 1px solid var(--line); }
   .others { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
@@ -75,6 +77,8 @@ const T = {
        saveImg: 'حفظ كصورة في الهاتف', longPress: 'إن لم تُحفظ الصورة تلقائياً: اضغط عليها مطولاً واختر «حفظ الصورة».', another: 'تسجيل شخص آخر من هذا الهاتف',
        ios: 'على الآيفون: إن فتحت هذه الصفحة من «ماسح الرموز» فسيضيع رمزك عند إغلاقها. افتحها في Safari ليبقى محفوظاً.', safari: 'افتح رمزي في Safari',
        lost: 'ضاع رمزك؟ امسح الملصق من جديد واختر «استرجع رمزك».',
+       other: 'أخرى:', otherPh: 'اكتب جوابك', otherEmpty: 'اكتب جوابك في خانة «أخرى»', full: 'مكتمل', left: 'بقي {n}',
+       fullNow: 'امتلأت المقاعد في «{c}» قبل تأكيد تسجيلك. اختر غيره ثم سجّل.',
        already: 'سجّلت من قبل في هذا النشاط؟ استرجع رمزك', onPhone: 'الرموز المسجّلة من هذا الهاتف:', findT: 'استرجاع رمز الحضور', findPhone: 'رقم الهاتف الذي سجّلت به', findFirst: 'اسمك الشخصي',
        find: 'استرجاع', notFound: 'لم نجد تسجيلاً بهذا الهاتف والاسم في هذا النشاط.', busy: 'طلبات كثيرة الآن، أعد المحاولة بعد قليل.', back: 'رجوع',
        mine: 'التسجيلات من هذا الهاتف:', here: 'تم تأكيد حضورك', hereIn: 'تم تأكيد حضورك في الحصة {n} من {m}', hereThanks: 'شكراً لحضورك. تصلك شهادتك على بريدك الإلكتروني عند صدورها.', hereNext: 'يظهر رمزك هنا من جديد في الحصة القادمة.', showMine: 'إظهار رمزي', nameMissing: 'اكتب الاسم على الأقل'},
@@ -88,6 +92,8 @@ const T = {
        saveImg: 'Enregistrer en image', longPress: 'Si l’image ne s’enregistre pas : appuyez longuement dessus, puis « Enregistrer l’image ».', another: 'Inscrire une autre personne depuis ce téléphone',
        ios: 'Sur iPhone : si cette page s’est ouverte depuis le « Scanner de code », votre code disparaît à sa fermeture. Ouvrez-la dans Safari pour le garder.', safari: 'Ouvrir mon code dans Safari',
        lost: 'Code perdu ? Scannez à nouveau l’affiche et choisissez « Retrouvez votre code ».',
+       other: 'Autre :', otherPh: 'Votre réponse', otherEmpty: 'Écrivez votre réponse dans « Autre »', full: 'complet', left: '{n} places',
+       fullNow: '« {c} » est complet depuis votre inscription. Choisissez autre chose, puis inscrivez-vous.',
        already: 'Déjà inscrit à cette activité ? Retrouvez votre code', onPhone: 'Codes inscrits depuis ce téléphone :', findT: 'Retrouver le code de présence', findPhone: 'Le téléphone de l’inscription', findFirst: 'Votre prénom',
        find: 'Retrouver', notFound: 'Aucune inscription avec ce téléphone et ce prénom dans cette activité.', busy: 'Trop de demandes, réessayez dans un instant.', back: 'Retour',
        mine: 'Inscriptions depuis ce téléphone :', here: 'Présence confirmée', hereIn: 'Présence confirmée : séance {n} sur {m}', hereThanks: 'Merci de votre présence. Votre attestation vous parviendra par e-mail dès son émission.', hereNext: 'Votre code réapparaît ici à la prochaine séance.', showMine: 'Afficher mon code', nameMissing: 'Écrivez au moins le nom'},
@@ -101,6 +107,8 @@ const T = {
        saveImg: 'Save as a picture', longPress: 'If the picture is not saved: press and hold it, then “Save image”.', another: 'Register someone else from this phone',
        ios: 'On iPhone: if this page opened from the “Code Scanner”, your code is lost when it closes. Open it in Safari to keep it.', safari: 'Open my code in Safari',
        lost: 'Lost your code? Scan the poster again and choose “Get your code back”.',
+       other: 'Other:', otherPh: 'Your answer', otherEmpty: 'Write your answer in “Other”', full: 'full', left: '{n} left',
+       fullNow: '“{c}” filled up before your registration was confirmed. Choose another, then register.',
        already: 'Registered already? Get your code back', onPhone: 'Codes registered from this phone:', findT: 'Get your attendance code back', findPhone: 'The phone you registered with', findFirst: 'Your first name',
        find: 'Find', notFound: 'No registration with this phone and first name in this activity.', busy: 'Too many requests, try again shortly.', back: 'Back',
        mine: 'Registrations from this phone:', here: 'Attendance confirmed', hereIn: 'Attendance confirmed: session {n} of {m}', hereThanks: 'Thank you for attending. Your certificate will reach your email once issued.', hereNext: 'Your code shows here again at the next session.', showMine: 'Show my code', nameMissing: 'Write the name at least'},
@@ -169,6 +177,13 @@ async function sendPending() {
         Object.assign(r, {ok: true, ticket: j.ticket});  // its own name kept (the activity's language): the code drawn stays the same
         delete r.data;
         changed = true;
+      } else if (j.status === 'full') {  // its seats went while it was on the way: chosen again, nothing typed lost
+        regs = regs.filter(x => x !== r);
+        save(STORE, regs);
+        const q = info && info.questions.find(x => x.key === j.key), i = q ? q.options.indexOf(j.choice) : -1;
+        if (i >= 0) ((info.taken = info.taken || {})[j.key] = info.taken[j.key] || {})[j.choice] = q.limits[i];
+        form(r.data, t('fullNow').replace('{c}', j.choice));
+        app.querySelector('.err').scrollIntoView({block: 'center'});  // the choice to change is just above it
       } else if (['bad', 'noname', 'email', 'closed', 'missing_answer'].includes(j.status)) {  // 'missing': a new activity not yet online, tried again
         Object.assign(r, {ok: false, refused: j.status});  // kept on the phone: its code still shows
         changed = true;
@@ -286,10 +301,17 @@ const tw = x => { const y = info && info.tr && info.tr[UI.lang] && info.tr[UI.la
 const FIXED = ['gender', 'first_ar', 'last_ar', 'first_lat', 'last_lat', 'phone', 'email'];
 const early = () => ({status: 'ok', early: true, lang: UI.lang, questions: [], male: t('male'), female: t('female'),
   labels: Object.fromEntries(FIXED.map(k => [k, t('q_' + k)]))});
-function form() {
+// a partner's own link (?p=q1.2): that question's second choice already picked
+const [PICK_Q, PICK_N] = (new URLSearchParams(location.search).get('p') || '').split('.');
+function form(fill, say) {  // fill: a registration's answers put back in (its choice was full), with what to say
   current = null;
   view = form;
   const typed = [...(app.querySelector('form.reg') || {elements: []}).elements].filter(x => x.name).map(x => [x.name, x.type, x.value, x.checked]);
+  if (fill) {
+    FIXED.forEach(k => typed.push(k === 'gender' ? ['gender', 'radio', fill.gender, true] : [k, 'text', fill[k] || '', false]));
+    Object.entries(fill.x || {}).forEach(([k, v]) => [].concat(v).forEach(x => { typed.push(['x_' + k, 'radio', x, true], ['x_' + k, 'text', x, false]); }));
+    (fill.other || []).forEach(([k, v]) => { typed.push(['x_' + k, 'radio', '__other', true], ['xo_' + k, 'text', v, false]); });
+  }
   const focus = (document.activeElement || {}).name;
   const I = info || early();  // the activity's form, or the fixed questions until it comes
   if (I.status === 'closed') return show(card(el('p', {textContent: t('closed')})), regs.length ? card(el('button', {className: 'btn', type: 'button', textContent: t('yourCode'), onclick: () => showTicket(regs[0])})) : null);
@@ -297,12 +319,20 @@ function form() {
   const fld = (k, props, req) => { const i = el('input', Object.assign({name: k}, props)); inputs[k] = i;
     return el('label', {className: 'fld'}, el('span', {dir: 'auto'}, tw(L[k]), req ? el('span', {className: 'req', textContent: ' *'}) : null), i); };
   const gender = el('div', {className: 'opts'}, ...[['m', I.male], ['f', I.female]].map(([v, x]) => el('label', {}, el('input', {type: 'radio', name: 'gender', value: v}), tw(x))));
+  const left = (q, o) => { const i = q.options.indexOf(o), cap = (q.limits || [])[i]; return cap ? cap - (((I.taken || {})[q.key] || {})[o] || 0) : Infinity; };
+  const mark = (q, o) => { const n = left(q, o); return n <= 0 ? ' — ' + t('full') : n <= 10 ? ' — ' + t('left').replace('{n}', n) : ''; };
   const qs = I.questions.map(q => {
     let box;
-    if (['choice', 'checkbox'].includes(q.type)) box = el('div', {className: 'opts'}, ...q.options.map(o => el('label', {}, el('input', {type: q.type === 'choice' ? 'radio' : 'checkbox', name: 'x_' + q.key, value: o}), el('span', {dir: 'auto', textContent: tw(o)}))));
-    else if (q.type === 'dropdown') box = el('select', {name: 'x_' + q.key}, el('option', {value: '', textContent: '—'}), ...q.options.map(o => el('option', {value: o, textContent: tw(o)})));
+    if (['choice', 'checkbox'].includes(q.type)) {
+      const kind = q.type === 'choice' ? 'radio' : 'checkbox';
+      box = el('div', {className: 'opts'}, ...q.options.map(o => el('label', {}, el('input', {type: kind, name: 'x_' + q.key, value: o, disabled: left(q, o) <= 0}),
+        el('span', {dir: 'auto', textContent: tw(o) + mark(q, o)}))),
+        q.other ? el('label', {className: 'other'}, el('input', {type: kind, name: 'x_' + q.key, value: '__other'}), el('span', {textContent: t('other')}),
+          el('input', {name: 'xo_' + q.key, dir: 'auto', placeholder: t('otherPh'), oninput: e => { e.target.parentNode.firstChild.checked = !!e.target.value.trim(); }})) : null);
+    } else if (q.type === 'dropdown') box = el('select', {name: 'x_' + q.key}, el('option', {value: '', textContent: '—'}),
+      ...q.options.map(o => el('option', {value: o, textContent: tw(o) + mark(q, o), disabled: left(q, o) <= 0})));
     else box = el(q.type === 'paragraph' ? 'textarea' : 'input', {name: 'x_' + q.key, type: q.type === 'date' ? 'date' : 'text', rows: 3, dir: 'auto'});
-    return el('div', {className: 'fld'}, el('span', {dir: 'auto'}, tw(q.title), q.required ? el('span', {className: 'req', textContent: ' *'}) : null), q.help ? el('small', {dir: 'auto', textContent: tw(q.help)}) : null, box);
+    return el('div', {className: 'fld', dataset: {key: q.key}}, el('span', {dir: 'auto'}, tw(q.title), q.required ? el('span', {className: 'req', textContent: ' *'}) : null), q.help ? el('small', {dir: 'auto', textContent: tw(q.help)}) : null, box);
   });
   const hp = el('input', {name: 'website', tabIndex: -1, autocomplete: 'off', ariaHidden: 'true'});
   const go = el('button', {className: 'btn', type: 'submit', textContent: I.early ? t('moreQs') : t('send'), style: 'width:100%', disabled: !!I.early});
@@ -311,18 +341,33 @@ function form() {
     el('div', {className: 'fld'}, el('span', {dir: 'auto'}, tw(L.gender), el('span', {className: 'req', textContent: ' *'})), gender),
     fld('phone', {type: 'tel', dir: 'ltr', inputMode: 'tel', autocomplete: 'tel'}, 1), fld('email', {type: 'email', dir: 'ltr', autocomplete: 'email'}, 1),
     ...qs, I.early ? el('p', {className: 'hint', textContent: t('moreQs')}) : null, el('div', {className: 'hp', ariaHidden: 'true'}, hp), go, err);
+  const answered = n => typed.some(([m, ty, v, on]) => m === n && (['radio', 'checkbox'].includes(ty) ? on : v));
+  const pq = !fill && !answered('x_' + PICK_Q) && I.questions.find(q => q.key === PICK_Q), pick = pq && pq.options[Number(PICK_N) - 1];
+  if (pick && left(pq, pick) > 0) typed.push(['x_' + pq.key, 'radio', pick, true], ['x_' + pq.key, 'text', pick, false]);
   typed.forEach(([n, ty, v, on]) => f.querySelectorAll(`[name="${n}"]`).forEach(x => {  // drawn again (its questions came): nothing typed is lost
-    if (['radio', 'checkbox'].includes(ty)) { if (x.value === v && on) x.checked = true; } else if (!['radio', 'checkbox'].includes(x.type)) x.value = v;
+    if (['radio', 'checkbox'].includes(ty)) { if (['radio', 'checkbox'].includes(x.type) && x.value === v && on && !x.disabled) x.checked = true; }
+    else if (!['radio', 'checkbox'].includes(x.type) && (x.tagName !== 'SELECT' || [...x.options].some(o => o.value === v && !o.disabled))) x.value = v;
   }));
+  // a question asked only after a given answer: shown with it, its answer dropped without it
+  const picked = k => [...f.querySelectorAll(`[name="x_${k}"]`)].flatMap(x => x.tagName === 'SELECT' ? [x.value] : x.checked ? [x.value] : []);
+  const asked = () => I.questions.forEach(q => { if (q.when) f.querySelector(`[data-key="${q.key}"]`).hidden = !picked(q.when.key).includes(q.when.is); });
+  f.addEventListener('change', asked);
+  asked();
+  if (say) err.textContent = say;
   f.onsubmit = e => {
     e.preventDefault();
     const d = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value.trim()]));
     d.gender = (f.querySelector('input[name=gender]:checked') || {}).value || '';
     d.x = {};
+    d.other = [];  // [key, words]: put back in «other» if the form comes again
     for (const q of I.questions) {
-      const vals = [...f.querySelectorAll(`[name="x_${q.key}"]`)].filter(i => !['radio', 'checkbox'].includes(i.type) || i.checked).map(i => i.value.trim()).filter(Boolean);
-      d.x[q.key] = q.type === 'checkbox' ? vals : vals[0] || '';
-      if (q.required && !vals.length) { err.textContent = tw(q.title) + ' — ' + t('required'); return; }
+      if (f.querySelector(`[data-key="${q.key}"]`).hidden) continue;
+      const own = (f.querySelector(`[name="xo_${q.key}"]`) || {value: ''}).value.trim();
+      const vals = [...f.querySelectorAll(`[name="x_${q.key}"]`)].filter(i => !['radio', 'checkbox'].includes(i.type) || i.checked).map(i => i.value === '__other' ? own : i.value.trim());
+      if (vals.includes('') && f.querySelector(`[name="x_${q.key}"][value="__other"]:checked`)) { err.textContent = t('otherEmpty'); return f.querySelector(`[name="xo_${q.key}"]`).focus(); }
+      if (own && vals.includes(own)) d.other.push([q.key, own]);
+      d.x[q.key] = q.type === 'checkbox' ? vals.filter(Boolean) : vals.filter(Boolean)[0] || '';
+      if (q.required && !vals.filter(Boolean).length) { err.textContent = tw(q.title) + ' — ' + t('required'); return; }
     }
     const missing = ['first_ar', 'last_ar', 'first_lat', 'last_lat', 'phone', 'email'].find(k => !d[k]);
     if (missing || !d.gender) { err.textContent = tw(missing ? L[missing] : L.gender) + ' — ' + t('required'); return (missing ? inputs[missing] : f.querySelector('input[name=gender]')).focus(); }
@@ -347,7 +392,7 @@ function findForm() {  // a new phone, a cleared browser: the code again by phon
   const go = el('button', {className: 'btn', type: 'submit', textContent: t('find')});
   const f = el('form', {noValidate: true}, el('h2', {style: 'margin-top:0', textContent: t('findT')}),
     el('label', {className: 'fld'}, el('span', {textContent: t('findPhone')}), ph), el('label', {className: 'fld'}, el('span', {textContent: t('findFirst')}), first),
-    el('div', {className: 'btns', style: 'justify-content:flex-start'}, go, el('button', {className: 'btn ghost', type: 'button', textContent: t('back'), onclick: form})), say);
+    el('div', {className: 'btns', style: 'justify-content:flex-start'}, go, el('button', {className: 'btn ghost', type: 'button', textContent: t('back'), onclick: () => form()})), say);
   f.onsubmit = async e => {
     e.preventDefault();
     go.disabled = true;
