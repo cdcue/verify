@@ -45,6 +45,7 @@
   @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .here .tick { animation: none; } }
   .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+  .ioskeep { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); }
   .saved img { max-width: 100%; border-radius: 12px; margin-top: 10px; border: 1px solid var(--line); }
   .others { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
   .others button { min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
@@ -72,6 +73,8 @@ const T = {
        show: 'أظهر هذا الرمز للمنظمين عند نهاية النشاط. إن تعذّر مسحه، أعطهم رقم التسجيل.', number: 'رقم التسجيل',
        confirmed: 'التسجيل مؤكَّد ✓', pending: 'الرمز صالح. يُرسَل التسجيل إلى المنصة... (يكتمل وحده عند عودة الاتصال)', again: 'كنت مسجّلاً من قبل: هذا رمزك نفسه.',
        saveImg: 'حفظ كصورة في الهاتف', longPress: 'إن لم تُحفظ الصورة تلقائياً: اضغط عليها مطولاً واختر «حفظ الصورة».', another: 'تسجيل شخص آخر من هذا الهاتف',
+       ios: 'على الآيفون: إن فتحت هذه الصفحة من «ماسح الرموز» فسيضيع رمزك عند إغلاقها. افتحها في Safari ليبقى محفوظاً.', safari: 'افتح رمزي في Safari',
+       lost: 'ضاع رمزك؟ امسح الملصق من جديد واختر «استرجع رمزك».',
        already: 'سجّلت من قبل في هذا النشاط؟ استرجع رمزك', onPhone: 'الرموز المسجّلة من هذا الهاتف:', findT: 'استرجاع رمز الحضور', findPhone: 'رقم الهاتف الذي سجّلت به', findFirst: 'اسمك الشخصي',
        find: 'استرجاع', notFound: 'لم نجد تسجيلاً بهذا الهاتف والاسم في هذا النشاط.', busy: 'طلبات كثيرة الآن، أعد المحاولة بعد قليل.', back: 'رجوع',
        mine: 'التسجيلات من هذا الهاتف:', here: 'تم تأكيد حضورك', hereIn: 'تم تأكيد حضورك في الحصة {n} من {m}', hereThanks: 'شكراً لحضورك. تصلك شهادتك على بريدك الإلكتروني عند صدورها.', hereNext: 'يظهر رمزك هنا من جديد في الحصة القادمة.', showMine: 'إظهار رمزي', nameMissing: 'اكتب الاسم على الأقل'},
@@ -83,6 +86,8 @@ const T = {
        show: 'Montrez ce code aux organisateurs à la fin de l’activité. S’il ne se scanne pas, donnez-leur le numéro d’inscription.', number: 'Numéro d’inscription',
        confirmed: 'Inscription confirmée ✓', pending: 'Le code est valable. Envoi de l’inscription... (elle se termine seule au retour de la connexion)', again: 'Vous étiez déjà inscrit : voici votre code.',
        saveImg: 'Enregistrer en image', longPress: 'Si l’image ne s’enregistre pas : appuyez longuement dessus, puis « Enregistrer l’image ».', another: 'Inscrire une autre personne depuis ce téléphone',
+       ios: 'Sur iPhone : si cette page s’est ouverte depuis le « Scanner de code », votre code disparaît à sa fermeture. Ouvrez-la dans Safari pour le garder.', safari: 'Ouvrir mon code dans Safari',
+       lost: 'Code perdu ? Scannez à nouveau l’affiche et choisissez « Retrouvez votre code ».',
        already: 'Déjà inscrit à cette activité ? Retrouvez votre code', onPhone: 'Codes inscrits depuis ce téléphone :', findT: 'Retrouver le code de présence', findPhone: 'Le téléphone de l’inscription', findFirst: 'Votre prénom',
        find: 'Retrouver', notFound: 'Aucune inscription avec ce téléphone et ce prénom dans cette activité.', busy: 'Trop de demandes, réessayez dans un instant.', back: 'Retour',
        mine: 'Inscriptions depuis ce téléphone :', here: 'Présence confirmée', hereIn: 'Présence confirmée : séance {n} sur {m}', hereThanks: 'Merci de votre présence. Votre attestation vous parviendra par e-mail dès son émission.', hereNext: 'Votre code réapparaît ici à la prochaine séance.', showMine: 'Afficher mon code', nameMissing: 'Écrivez au moins le nom'},
@@ -94,6 +99,8 @@ const T = {
        show: 'Show this code to the organizers at the end of the activity. If it does not scan, give them the registration number.', number: 'Registration number',
        confirmed: 'Registration confirmed ✓', pending: 'The code is valid. Sending the registration... (it completes by itself when the connection is back)', again: 'You were registered already: this is your code.',
        saveImg: 'Save as a picture', longPress: 'If the picture is not saved: press and hold it, then “Save image”.', another: 'Register someone else from this phone',
+       ios: 'On iPhone: if this page opened from the “Code Scanner”, your code is lost when it closes. Open it in Safari to keep it.', safari: 'Open my code in Safari',
+       lost: 'Lost your code? Scan the poster again and choose “Get your code back”.',
        already: 'Registered already? Get your code back', onPhone: 'Codes registered from this phone:', findT: 'Get your attendance code back', findPhone: 'The phone you registered with', findFirst: 'Your first name',
        find: 'Find', notFound: 'No registration with this phone and first name in this activity.', busy: 'Too many requests, try again shortly.', back: 'Back',
        mine: 'Registrations from this phone:', here: 'Attendance confirmed', hereIn: 'Attendance confirmed: session {n} of {m}', hereThanks: 'Thank you for attending. Your certificate will reach your email once issued.', hereNext: 'Your code shows here again at the next session.', showMine: 'Show my code', nameMissing: 'Write the name at least'},
@@ -106,6 +113,17 @@ const STORE = 'shawahid-reg-' + AID, INFO = 'shawahid-reginfo-' + AID;
 const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* this phone keeps nothing: the page still works while open */ } };
 let regs = load(STORE) || [], info = load(INFO), current = null, view = () => {};
+// An iPhone's «Code Scanner» opens the page in a passing view that keeps nothing: its codes go to Safari in the link's #,
+// which never leaves the phone. Offered only when this browser had kept nothing before (one that keeps them needs no move).
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+try {
+  const came = JSON.parse(unb64(new URLSearchParams(location.hash.slice(1)).get('k') || ''));
+  came.reverse().forEach(r => { if (r.uid && !regs.some(x => x.uid === r.uid)) regs.unshift(r); });
+  save(STORE, regs);
+} catch (e) { /* no codes in the link */ }
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+const kept = regs.length > 0;  // read before this visit's own registrations
 
 async function call(action, extra) {
   const r = await fetch(EXEC, {method: 'POST', credentials: 'omit', body: JSON.stringify(Object.assign({action, a: AID, k: KEYC}, extra))});
@@ -120,6 +138,8 @@ const nameOf = (d, lang) => (lang === 'ar' ? [[d.first_ar, d.last_ar], [d.first_
 const b64url = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const codeOf = r => 'R' + AID + '.' + r.uid + '.' + b64url(r.name.slice(0, 40));
 const numOf = ticket => (ticket || '').replace(/^T/, '');
+// the same page in Safari (x-safari-: iOS 17 and later, undocumented by Apple), the codes in the # without their pictures
+const toSafari = () => 'x-safari-' + location.origin + location.pathname + location.search + '#k=' + b64url(JSON.stringify(regs.map(({qr, qrFor, ...r}) => r)));
 
 // the QR library from the CDN, once; the drawn code is kept on the phone, so it shows again with no connection
 let qrLib = null;
@@ -220,7 +240,9 @@ async function showTicket(r) {
       r.ticket ? el('div', {}, el('div', {className: 'hint', textContent: t('number')}), el('div', {className: 'num', textContent: numOf(r.ticket)})) : null,
       st, el('p', {className: 'hint', textContent: t('show')}),
       el('div', {className: 'btns'}, el('button', {className: 'btn', type: 'button', textContent: t('saveImg'), onclick: () => picture(r, img, saved)}),
-        el('button', {className: 'btn ghost', type: 'button', textContent: t('another'), onclick: () => form()})), saved)));
+        el('button', {className: 'btn ghost', type: 'button', textContent: t('another'), onclick: () => form()})), saved,
+      IOS && !kept ? el('div', {className: 'ioskeep'}, el('p', {className: 'hint', textContent: t('ios')}),
+        el('a', {className: 'btn', href: toSafari(), textContent: t('safari')}), el('p', {className: 'hint', textContent: t('lost')})) : null)));
   if (!drawn) img.src = await qrUrl(r).catch(() => '');
 }
 
