@@ -315,6 +315,14 @@ const T = {
     newRegs: n => 'وصل ' + n + ' تسجيلاً جديداً', unarchAct: 'إخراج من الأرشيف', archOk: 'أُرشف النشاط', unarchOk: 'عاد النشاط إلى القائمة',
     archList: 'الأرشيف', actList: 'الأنشطة الجارية', archT: 'الأنشطة المؤرشفة', teamT: 'فريق النشاط', teamD: 'حسابات جهتك التي تعمل على هذا النشاط (إضافة إلى من أنشأه).',
     teamNone: 'لا توجد حسابات أخرى في هذه الجهة', teamOk: 'حُفظ الفريق', saveB: 'حفظ', addTypeT: 'شهادة أخرى لهذا الشخص', addTypeB: 'إضافة',
+    crewB: 'شهادات الفريق', crewT: 'الفريق وشهاداته', crewD: 'شهادة التنظيم أو التنسيق أو التأطير... لأعضاء الفريق: من سجّل في هذا النشاط تُضاف له مع شهادته، ومن لم يسجّل يُضاف بها وحدها ببياناته من نشاط سابق.',
+    crewQuick: 'إضافة سريعة: اختر الشهادة، ثم ابحث عن الشخص واضغط عليه فتُمنح له', crewQPh: 'الاسم، أو البريد، أو الهاتف...', crewSrc: 'قائمة الفريق من نشاط سابق أو فريق محفوظ...',
+    crewSaved: 'فرق محفوظة', crewFrom: 'من نشاط سابق: من أخذوا فيه شهادة غير الرئيسية', crewHave: 'لديه هذه الشهادة', crewCopy: 'مسجّل هنا: تُضاف له', crewNew: 'يُضاف إلى النشاط',
+    crewWait: 'أضيف للتو: أعد بعد دقيقة', crewCheck: 'يُفحص عند المنح', crewGo: 'منح الشهادات المحددة', crewSave: 'حفظ القائمة كفريق...', crewSaveAsk: 'اسم الفريق (الاسم نفسه يحل محل الفريق المحفوظ به):',
+    crewDel: 'حذف هذا الفريق المحفوظ', crewDelAsk: n => 'حذف الفريق المحفوظ «' + n + '»؟ لا يمس الشواهد التي مُنحت.', crewGiven: (n, h) => 'مُنحت ' + n + ' شهادة' + (h ? '، و' + h + ' كانت موجودة من قبل' : '') + '. تصدر مع الشواهد متى كان تصميم كل نوع جاهزاً.',
+    crewOne: (c, n) => 'مُنحت شهادة «' + c + '» لـ' + n, crewHad: (n, c) => n + ' لديه شهادة «' + c + '» من قبل', crewSavedOk: n => 'حُفظ الفريق «' + n + '»', crewDelOk: n => 'حُذف الفريق «' + n + '»',
+    crewMany: 'بلغت الفرق حدها (40): احذف واحداً أولاً', crewRole: 'يحذفه من حفظه أو مسؤول', crewNobody: 'لا أحد بهذا الاسم أو البريد أو الهاتف', crewEmpty: 'لا أحد في هذه القائمة',
+    crewLoaded: n => n + ' في القائمة؛ أزل علامة من لا يحضر هذه المرة، وغيّر شهادة من تشاء.', crewHere: 'مسجّل في هذا النشاط', crewOf: x => 'من: ' + x, crewAll: 'تحديد الكل', crewRm: 'إزالة من القائمة', crewName: 'الاسم', crewType: 'الشهادة', crewState: 'هنا',
     typeOk: 'أُضيفت الشهادة؛ تصدر متى كان تصميمها جاهزاً', typeWait: 'هذا الشخص أُضيف للتو: انتظر دقيقة ثم أعد المحاولة', typeHave: 'لهذا الشخص كل الأصناف',
     revokeB: 'إلغاء الشهادة', restoreB: 'استعادة الشهادة', revokeAsk: 'سبب إلغاء الشهادة (يظهر في صفحة التحقق):', revokeOk: 'أُلغيت الشهادة: صفحة التحقق تعرضها ملغاة',
     restoreOk: 'استُعيدت الشهادة', restoreSure: 'استعادة هذه الشهادة؟', extraT: 'شهادة إضافية', revokeAll: 'إلغاء كل الشواهد', delAct: 'حذف النشاط', s1: 'التسجيل والبطاقات',
@@ -504,6 +512,14 @@ const T = {
     newRegs: n => n + ' nouvelle(s) inscription(s)', unarchAct: 'Désarchiver', archOk: 'Activité archivée', unarchOk: 'Activité de retour dans la liste',
     archList: 'Archives', actList: 'Activités en cours', archT: 'Activités archivées', teamT: 'Équipe de l’activité', teamD: 'Les comptes de votre organisme qui travaillent sur cette activité (en plus de son créateur).',
     teamNone: 'Aucun autre compte dans cet organisme', teamOk: 'Équipe enregistrée', saveB: 'Enregistrer', addTypeT: 'Une autre attestation pour cette personne', addTypeB: 'Ajouter',
+    crewB: 'Attestations de l’équipe', crewT: 'L’équipe et ses attestations', crewD: 'Attestation d’organisation, de coordination, d’encadrement... pour les membres de l’équipe : inscrits ici, ils la reçoivent en plus ; sinon ils sont ajoutés avec elle seule, avec leurs données d’une activité précédente.',
+    crewQuick: 'Ajout rapide : choisissez l’attestation, puis cherchez la personne et cliquez pour la lui attribuer', crewQPh: 'Nom, e-mail ou téléphone...', crewSrc: 'Liste de l’équipe d’une activité précédente ou d’une équipe enregistrée...',
+    crewSaved: 'Équipes enregistrées', crewFrom: 'Activité précédente : ceux qui y ont reçu une autre attestation', crewHave: 'L’a déjà', crewCopy: 'Inscrit ici : ajoutée', crewNew: 'Ajouté à l’activité',
+    crewWait: 'Ajouté à l’instant : réessayez dans une minute', crewCheck: 'Vérifié à l’attribution', crewGo: 'Attribuer les attestations cochées', crewSave: 'Enregistrer la liste comme équipe...', crewSaveAsk: 'Nom de l’équipe (le même nom remplace l’équipe enregistrée) :',
+    crewDel: 'Supprimer cette équipe enregistrée', crewDelAsk: n => 'Supprimer l’équipe « ' + n + ' » ? Les attestations attribuées restent.', crewGiven: (n, h) => n + ' attestation(s) attribuée(s)' + (h ? ', ' + h + ' existaient déjà' : '') + '. Elles sont émises avec les autres dès que leur modèle est prêt.',
+    crewOne: (c, n) => 'Attestation « ' + c + ' » attribuée à ' + n, crewHad: (n, c) => n + ' a déjà l’attestation « ' + c + ' »', crewSavedOk: n => 'Équipe « ' + n + ' » enregistrée', crewDelOk: n => 'Équipe « ' + n + ' » supprimée',
+    crewMany: 'Limite de 40 équipes atteinte : supprimez-en une d’abord', crewRole: 'Supprimée par son auteur ou un administrateur', crewNobody: 'Personne avec ce nom, e-mail ou téléphone', crewEmpty: 'Personne dans cette liste',
+    crewLoaded: n => n + ' dans la liste ; décochez les absents et changez l’attestation de qui vous voulez.', crewHere: 'Inscrit à cette activité', crewOf: x => 'De : ' + x, crewAll: 'Tout cocher', crewRm: 'Retirer de la liste', crewName: 'Nom', crewType: 'Attestation', crewState: 'Ici',
     typeOk: 'Attestation ajoutée ; émise dès que son modèle est prêt', typeWait: 'Personne ajoutée à l’instant : réessayez dans une minute', typeHave: 'Cette personne a déjà tous les types',
     revokeB: 'Annuler l’attestation', restoreB: 'Rétablir l’attestation', revokeAsk: 'Motif de l’annulation (affiché sur la page de vérification) :', revokeOk: 'Attestation annulée : la vérification l’affiche annulée',
     restoreOk: 'Attestation rétablie', restoreSure: 'Rétablir cette attestation ?', extraT: 'Attestation supplémentaire', revokeAll: 'Annuler toutes les attestations', delAct: 'Supprimer l’activité',
@@ -697,6 +713,14 @@ const T = {
     newRegs: n => n + ' new registration(s)', unarchAct: 'Unarchive', archOk: 'Activity archived', unarchOk: 'Activity back in the list',
     archList: 'Archive', actList: 'Current activities', archT: 'Archived activities', teamT: 'Activity team', teamD: 'Accounts of your organizer working on this activity (besides its creator).',
     teamNone: 'No other accounts in this organizer', teamOk: 'Team saved', saveB: 'Save', addTypeT: 'Another certificate for this person', addTypeB: 'Add',
+    crewB: 'Team certificates', crewT: 'The team and its certificates', crewD: 'Organizing, coordinating, supervising... certificates for team members: those registered here get it as well; the others are added with it alone, with their details from an earlier activity.',
+    crewQuick: 'Quick add: pick the certificate, then search for the person and click to grant it', crewQPh: 'Name, email or phone...', crewSrc: 'Team list from an earlier activity or a saved team...',
+    crewSaved: 'Saved teams', crewFrom: 'Earlier activity: those who got another certificate there', crewHave: 'Already has it', crewCopy: 'Registered here: added', crewNew: 'Added to the activity',
+    crewWait: 'Just added: try again in a minute', crewCheck: 'Checked when granted', crewGo: 'Grant the ticked certificates', crewSave: 'Save the list as a team...', crewSaveAsk: 'Team name (the same name replaces the saved team):',
+    crewDel: 'Delete this saved team', crewDelAsk: n => 'Delete the saved team “' + n + '”? Certificates granted stay.', crewGiven: (n, h) => n + ' certificate(s) granted' + (h ? ', ' + h + ' already there' : '') + '. They are issued with the others once their design is ready.',
+    crewOne: (c, n) => '“' + c + '” granted to ' + n, crewHad: (n, c) => n + ' already has “' + c + '”', crewSavedOk: n => 'Team “' + n + '” saved', crewDelOk: n => 'Team “' + n + '” deleted',
+    crewMany: 'The 40 teams limit is reached: delete one first', crewRole: 'Deleted by whoever saved it or an administrator', crewNobody: 'Nobody with this name, email or phone', crewEmpty: 'Nobody in this list',
+    crewLoaded: n => n + ' in the list; untick who is not here this time, and change anyone’s certificate.', crewHere: 'Registered in this activity', crewOf: x => 'From: ' + x, crewAll: 'Tick all', crewRm: 'Remove from the list', crewName: 'Name', crewType: 'Certificate', crewState: 'Here',
     typeOk: 'Certificate added; issued once its design is ready', typeWait: 'Just added: try again in a minute', typeHave: 'This person already has every type',
     revokeB: 'Revoke certificate', restoreB: 'Restore certificate', revokeAsk: 'Reason for revoking (shown on the verification page):', revokeOk: 'Certificate revoked: verification shows it revoked',
     restoreOk: 'Certificate restored', restoreSure: 'Restore this certificate?', extraT: 'Extra certificate',
@@ -1688,6 +1712,7 @@ async function showActivity(id, tab) {
           b.disabled = false;
         }}, ic('sync'), t('sync')) : null,
         org ? el('button', {type: 'button', className: 'sec', onclick: () => { const close = sheet(personForm(a, null, () => { close(); reload(); }, () => close())); }}, ic('plus'), t('addPerson')) : null,
+        org && a.kind !== SINGLE ? el('button', {type: 'button', className: 'sec', onclick: () => crewSheet(a, reload)}, ic('people'), t('crewB')) : null,
         org ? docs : null),
       el('p', {className: 'hint', style: 'margin:0 0 10px', textContent: t('syncNote')}),
       people.length ? [el('div', {className: 'bar', style: 'margin-bottom:10px'}, q, f, so),
@@ -1881,6 +1906,123 @@ function typeBox(a, p, done) {  // another certificate for the same person (orga
       if (r.status === 'ok') { toast(t('typeOk')); return done(); }
       toast(t(r.status === 'wait' ? 'typeWait' : 'saveFail')); e.target.disabled = false;
     }, 'sec')));
+}
+
+function crewSheet(a, reload) {  // a team's certificates (as the app's window): from an earlier activity or a team kept by name, or one by one
+  const types = [...(a.types || []).filter(x => x !== a.cert_type), a.cert_type].filter(Boolean);
+  const state = {have: 'crewHave', copy: 'crewCopy', new: 'crewNew', wait: 'crewWait'};
+  const nameOf = m => [m.first_ar, m.last_ar].filter(Boolean).join(' ') || [m.first_lat, m.last_lat].filter(Boolean).join(' ');
+  const latOf = m => [m.first_ar, m.last_ar].some(Boolean) ? [m.first_lat, m.last_lat].filter(Boolean).join(' ') : '';
+  const same = (x, y) => x.email && y.email ? x.email.toLowerCase() === y.email.toLowerCase() : nameOf(x) === nameOf(y);
+  let rows = [], crews = [], dirty = false, timer = 0, seq = 0;
+  const msg = el('p', {className: 'hint', role: 'status', style: 'min-height:1.4em'});
+  const say = x => { msg.textContent = x; };
+  const ct = select(types.map(x => [x, x]), types[0]), q = el('input', {type: 'search', placeholder: t('crewQPh'), autocomplete: 'off', ariaLabel: t('crewQPh'), style: 'flex:1;min-width:160px'});
+  const hits = el('div', {style: 'display:grid;gap:4px;margin-top:6px;max-height:200px;overflow-y:auto'});
+  const src = el('select', {ariaLabel: t('crewSrc'), style: 'flex:1;min-width:200px'});
+  const del = btn(t('crewDel'), async () => {
+    const c = crews.find(x => 'c:' + x.id === src.value);
+    if (!c || !confirm(t('crewDelAsk')(c.name))) return;
+    const r = await call('crew', {id: a.id, op: 'del', cid: c.id}).catch(() => ({}));
+    say(r.status === 'ok' ? t('crewDelOk')(c.name) : r.status === 'role' ? t('crewRole') : t('saveFail'));
+    if (r.status === 'ok') { src.value = ''; lists(); }
+  }, 'ghost');
+  const all = el('input', {type: 'checkbox', checked: true, ariaLabel: t('crewAll')});
+  const tb = el('tbody'), wrap = el('div', {className: 'tablewrap', hidden: true}, el('table', {className: 'cards', style: 'margin-top:10px'},
+    el('thead', {}, el('tr', {}, el('th', {style: 'width:40px'}, all), ...['crewName', 'crewType', 'crewState', ''].map(k => el('th', {textContent: k ? t(k) : ''})))), tb));
+  const go = el('button', {className: 'btn', type: 'button', disabled: true, textContent: t('crewGo')});
+  const keep = el('button', {className: 'btn sec', type: 'button', disabled: true, textContent: t('crewSave')});
+  const showDel = () => { del.hidden = !crews.some(c => 'c:' + c.id === src.value && (c.mine || can('admin'))); };
+  function draw() {
+    wrap.hidden = !rows.length;
+    go.disabled = !rows.some(r => r.on);
+    keep.disabled = !rows.length;
+    tb.replaceChildren(...rows.map((r, i) => {
+      const box = el('input', {type: 'checkbox', checked: r.on, ariaLabel: nameOf(r), onchange: () => { r.on = box.checked; draw(); }});
+      const sel = select((a.types || []).map(x => [x, x]), r.ct);
+      sel.onchange = () => { r.ct = sel.value; r.state = ''; r.on = true; draw(); };
+      return el('tr', {}, el('td', {}, box),
+        el('td', {className: 'c-name'}, el('b', {dir: 'auto', style: 'font-weight:600', textContent: nameOf(r)}),
+          el('div', {className: 'muted', dir: 'auto', textContent: [latOf(r), r.email].filter(Boolean).join(' · ')})),
+        el('td', {dataset: {l: t('crewType')}}, sel),
+        el('td', {dataset: {l: t('crewState')}}, el('span', {className: 'badge' + (r.state === 'have' ? ' ok' : ''), textContent: t(state[r.state] || 'crewCheck')})),
+        el('td', {}, el('button', {type: 'button', className: 'btn sm ghost', ariaLabel: t('crewRm'), textContent: '✕', onclick: () => { rows.splice(i, 1); draw(); }})));
+    }));
+  }
+  async function lists() {
+    const r = await call('crew', {id: a.id, op: 'list'}).catch(() => ({}));
+    crews = r.crews || [];
+    const v = src.value;
+    src.replaceChildren(el('option', {value: '', textContent: t('crewSrc')}),
+      crews.length ? el('optgroup', {label: t('crewSaved')}, ...crews.map(c => el('option', {value: 'c:' + c.id, textContent: c.name + ' (' + c.n + ')'}))) : null,
+      (r.acts || []).length ? el('optgroup', {label: t('crewFrom')}, ...r.acts.map(x => el('option', {value: 'a:' + x.id, textContent: x.title}))) : null);
+    src.value = v;
+    showDel();
+  }
+  async function grant(list) {
+    const r = await call('crew', {id: a.id, op: 'grant', members: list}).catch(() => ({}));
+    if (r.status !== 'ok') { say(t('saveFail')); return null; }
+    if (r.added) dirty = true;
+    return r;
+  }
+  src.onchange = async () => {
+    showDel();
+    if (!src.value) return;
+    say(t('loading'));
+    const r = await call('crew', {id: a.id, op: 'from', src: src.value}).catch(() => ({}));
+    if (r.status !== 'ok') return say(t('saveFail'));
+    rows = r.members.map(m => Object.assign(m, {on: m.state !== 'have' && m.state !== 'wait'}));
+    say(rows.length ? t('crewLoaded')(rows.length) : t('crewEmpty'));
+    draw();
+  };
+  all.onchange = () => { rows.forEach(r => { r.on = all.checked && r.state !== 'have'; }); draw(); };
+  go.onclick = async () => {
+    const pick = rows.filter(r => r.on);
+    go.disabled = true;
+    const r = await grant(pick);
+    if (!r) return draw();
+    pick.forEach(x => { x.state = 'have'; x.on = false; });
+    say(t('crewGiven')(r.added, r.had) + (r.wait ? ' · ' + r.wait + ' ' + t('crewWait') : ''));
+    draw();
+  };
+  keep.onclick = async () => {
+    const cur = crews.find(c => 'c:' + c.id === src.value), name = prompt(t('crewSaveAsk'), cur ? cur.name : '');
+    if (!name || !name.trim()) return;
+    const r = await call('crew', {id: a.id, op: 'save', name, members: rows}).catch(() => ({}));
+    say(r.status === 'ok' ? t('crewSavedOk')(name.trim().replace(/\s+/g, ' ')) : r.status === 'many' ? t('crewMany') : t('saveFail'));
+    if (r.status === 'ok') lists();
+  };
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+  q.addEventListener('input', () => {
+    clearTimeout(timer);
+    const s = q.value.trim(), mine = ++seq;
+    if (s.length < 2) return hits.replaceChildren();
+    timer = setTimeout(async () => {
+      const r = await call('crew', {id: a.id, op: 'find', q: s}).catch(() => ({}));
+      if (mine !== seq) return;  // more was typed meanwhile
+      hits.replaceChildren(...((r.people || []).length ? r.people.map(p => el('button', {type: 'button', className: 'btn sec', style: 'display:grid;justify-content:stretch;text-align:start;gap:2px', onclick: async () => {
+        const m = Object.assign({}, p, {ct: ct.value}), g = await grant([m]);
+        if (!g) return;
+        say(g.added ? t('crewOne')(m.ct, nameOf(m)) : g.wait ? t('crewWait') : t('crewHad')(nameOf(m), m.ct));
+        rows = rows.filter(x => !(same(x, m) && x.ct === m.ct)).concat(Object.assign(m, {state: g.wait ? 'wait' : 'have', on: false}));
+        q.value = '';
+        hits.replaceChildren();
+        draw();
+        q.focus();
+      }}, el('b', {dir: 'auto', textContent: nameOf(p)}),
+        el('small', {className: 'muted', dir: 'auto', textContent: [latOf(p), p.email, p.title ? t('crewOf')(p.title) : t('crewHere')].filter(Boolean).join(' · ')})))
+        : [el('p', {className: 'muted', textContent: t('crewNobody')})]));
+    }, 300);
+  });
+  const form = el('form', {className: 'form', noValidate: true, onsubmit: e => e.preventDefault()}, el('h2', {textContent: t('crewT')}), el('p', {className: 'hint', textContent: t('crewD')}),
+    el('div', {className: 'card flat', style: 'padding:10px 12px;margin:0'}, el('span', {className: 'hint', textContent: t('crewQuick')}),
+      el('div', {className: 'bar', style: 'margin-top:6px'}, ct, q), hits),
+    el('div', {className: 'bar'}, src, del), wrap, msg,
+    el('div', {className: 'row'}, go, keep, btn(t('cancel'), () => close(), 'ghost')));
+  const close = sheet(form);
+  form.closest('dialog').addEventListener('close', () => { if (dirty) reload(); });
+  lists();
+  q.focus();
 }
 
 function teamSheet(a, staff, reload) {  // who works on the activity besides who made it
