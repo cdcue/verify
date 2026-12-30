@@ -201,6 +201,21 @@
     return c;
   }
 
-  window.UI = {init, setLang, setTheme, paint, t, el, svg, toast, fmtDate, store, brand, langSwitch, themeButton, NAME, LANGS, THEMES, cardCanvas,
+  // The passwords of a request, stretched here (as OWASP advises; the Apps Script is far too slow for it) and sent as `key`
+  // and `oldKey`: only what is made of them is kept. shortcut: the password itself still goes along (over HTTPS), for the
+  // accounts hashed before; drop it once none is left. who: the sign-in name of the staff, 'me' for a participant, whose
+  // phone and email both sign in.
+  async function keys(who, req) {
+    const enc = new TextEncoder(), out = Object.assign({}, req);
+    for (const [from, to] of [['password', 'key'], ['old', 'oldKey']]) {
+      if (!req[from] || !crypto.subtle) continue;
+      const base = await crypto.subtle.importKey('raw', enc.encode(req[from].normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-512', salt: enc.encode('shawahid:' + who.trim().toLowerCase()), iterations: 210000}, base, 256);
+      out[to] = [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    return out;
+  }
+
+  window.UI = {init, keys, setLang, setTheme, paint, t, el, svg, toast, fmtDate, store, brand, langSwitch, themeButton, NAME, LANGS, THEMES, cardCanvas,
                get lang() { return lang; }, get theme() { return theme; }};
 })();

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b3b5c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-is/rpgXRRiMdDj8wk/853WQdJQW7wAPcFUXuCn4JVFw=' https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>التسجيل · منصة الشواهد</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b3b5c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23d9a441' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -15,8 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui.css?v=5">
-<script src="ui.js?v=8"></script>
+<link rel="stylesheet" href="ui.css?v=6">
+<script src="ui.js?v=9"></script>
+<script src="ask.js?v=1" defer></script>
 <style>
   .narrow { max-width: 560px; margin: 0 auto; }
   .card.pad { padding: 18px; }
@@ -68,7 +69,8 @@
 <script>
 const T = {
   ar: {title: 'التسجيل في النشاط', lead: 'سجّل، واحتفظ برمز حضورك: يُمسح عند نهاية النشاط.', loading: 'جارٍ التحميل...', net: 'تعذر الاتصال بالإنترنت', retry: 'الخادم مشغول أو الاتصال ضعيف، نعيد المحاولة تلقائياً...',
-       bad: 'هذا التسجيل غير متاح. إن كان النشاط جديداً فأعد فتح الرابط بعد دقيقة، وإلا فاطلب الرابط من المنظمين.', closed: 'التسجيل في هذا النشاط مغلق.', send: 'تسجيل',
+       bad: 'هذا التسجيل غير متاح. إن كان النشاط جديداً فأعد فتح الرابط بعد دقيقة، وإلا فاطلب الرابط من المنظمين.', closed: 'التسجيل في هذا النشاط مغلق.', fullAll: 'اكتمل عدد المسجلين في هذا النشاط.', until: 'التسجيل مفتوح إلى {d}.',
+       late: 'لم يُحفظ تسجيلك: {r} إن حضرت فأظهر هذا الرمز للمنظمين.', send: 'تسجيل',
        q_gender: 'الجنس', q_first_ar: 'الاسم الشخصي بالعربية', q_last_ar: 'الاسم العائلي بالعربية', q_first_lat: 'الاسم الشخصي بالحروف اللاتينية',
        q_last_lat: 'الاسم العائلي بالحروف اللاتينية', q_phone: 'رقم الهاتف', q_email: 'بريدك الإلكتروني الشخصي (تصلك عليه الشهادة)', moreQs: 'جارٍ تحميل باقي الأسئلة...',
        male: 'ذكر', female: 'أنثى', required: 'هذه الخانة إلزامية', badEmail: 'البريد غير صحيح', yourCode: 'رمز حضورك',
@@ -81,9 +83,12 @@ const T = {
        fullNow: 'امتلأت المقاعد في «{c}» قبل تأكيد تسجيلك. اختر غيره ثم سجّل.',
        already: 'سجّلت من قبل في هذا النشاط؟ استرجع رمزك', onPhone: 'الرموز المسجّلة من هذا الهاتف:', findT: 'استرجاع رمز الحضور', findPhone: 'رقم الهاتف الذي سجّلت به', findFirst: 'اسمك الشخصي',
        find: 'استرجاع', notFound: 'لم نجد تسجيلاً بهذا الهاتف والاسم في هذا النشاط.', busy: 'طلبات كثيرة الآن، أعد المحاولة بعد قليل.', back: 'رجوع',
-       mine: 'التسجيلات من هذا الهاتف:', here: 'تم تأكيد حضورك', hereIn: 'تم تأكيد حضورك في الحصة {n} من {m}', hereThanks: 'شكراً لحضورك. تصلك شهادتك على بريدك الإلكتروني عند صدورها.', hereNext: 'يظهر رمزك هنا من جديد في الحصة القادمة.', showMine: 'إظهار رمزي', nameMissing: 'اكتب الاسم على الأقل'},
+       mine: 'التسجيلات من هذا الهاتف:', here: 'تم تأكيد حضورك', hereIn: 'تم تأكيد حضورك في الحصة {n} من {m}', hereThanks: 'شكراً لحضورك. تصلك شهادتك على بريدك الإلكتروني عند صدورها.', hereNext: 'يظهر رمزك هنا من جديد في الحصة القادمة.', showMine: 'إظهار رمزي', nameMissing: 'اكتب الاسم على الأقل',
+       undo: 'إلغاء تسجيلي', undoAsk: 'إلغاء تسجيلك في هذا النشاط؟ يُفتح مقعدك لشخص آخر ولا يعود رمزك صالحاً. للتأكيد، اكتب رقم الهاتف الذي سجّلت به.', undone: 'أُلغي تسجيلك في هذا النشاط.', undoAgain: 'التسجيل من جديد',
+       undoWrong: 'لم يُلغَ التسجيل: ليس هذا رقم الهاتف الذي سجّلت به.', undoHere: 'سُجّل حضورك في هذا النشاط، فلا يمكن إلغاء تسجيلك.'},
   fr: {title: 'Inscription à l’activité', lead: 'Inscrivez-vous et gardez votre code de présence : il est scanné à la fin.', loading: 'Chargement...', net: 'Pas de connexion Internet', retry: 'Serveur occupé ou connexion faible, nouvel essai automatique...',
-       bad: 'Inscription indisponible. Si l’activité vient d’être créée, rouvrez le lien dans une minute ; sinon demandez le lien aux organisateurs.', closed: 'Les inscriptions à cette activité sont fermées.', send: 'S’inscrire',
+       bad: 'Inscription indisponible. Si l’activité vient d’être créée, rouvrez le lien dans une minute ; sinon demandez le lien aux organisateurs.', closed: 'Les inscriptions à cette activité sont fermées.', fullAll: 'Cette activité est complète.', until: 'Inscriptions ouvertes jusqu’au {d}.',
+       late: 'Votre inscription n’a pas été enregistrée : {r} Si vous venez, montrez ce code aux organisateurs.', send: 'S’inscrire',
        q_gender: 'Genre', q_first_ar: 'Prénom en arabe', q_last_ar: 'Nom en arabe', q_first_lat: 'Prénom en lettres latines', q_last_lat: 'Nom en lettres latines',
        q_phone: 'Téléphone', q_email: 'Votre e-mail personnel (l’attestation y sera envoyée)', moreQs: 'Chargement des autres questions...',
        male: 'Homme', female: 'Femme', required: 'Champ obligatoire', badEmail: 'E-mail incorrect', yourCode: 'Votre code de présence',
@@ -96,9 +101,12 @@ const T = {
        fullNow: '« {c} » est complet depuis votre inscription. Choisissez autre chose, puis inscrivez-vous.',
        already: 'Déjà inscrit à cette activité ? Retrouvez votre code', onPhone: 'Codes inscrits depuis ce téléphone :', findT: 'Retrouver le code de présence', findPhone: 'Le téléphone de l’inscription', findFirst: 'Votre prénom',
        find: 'Retrouver', notFound: 'Aucune inscription avec ce téléphone et ce prénom dans cette activité.', busy: 'Trop de demandes, réessayez dans un instant.', back: 'Retour',
-       mine: 'Inscriptions depuis ce téléphone :', here: 'Présence confirmée', hereIn: 'Présence confirmée : séance {n} sur {m}', hereThanks: 'Merci de votre présence. Votre attestation vous parviendra par e-mail dès son émission.', hereNext: 'Votre code réapparaît ici à la prochaine séance.', showMine: 'Afficher mon code', nameMissing: 'Écrivez au moins le nom'},
+       mine: 'Inscriptions depuis ce téléphone :', here: 'Présence confirmée', hereIn: 'Présence confirmée : séance {n} sur {m}', hereThanks: 'Merci de votre présence. Votre attestation vous parviendra par e-mail dès son émission.', hereNext: 'Votre code réapparaît ici à la prochaine séance.', showMine: 'Afficher mon code', nameMissing: 'Écrivez au moins le nom',
+       undo: 'Annuler mon inscription', undoAsk: 'Annuler votre inscription ? Votre place sera libérée et votre code ne sera plus valable. Pour confirmer, écrivez le téléphone de l’inscription.', undone: 'Votre inscription est annulée.', undoAgain: 'S’inscrire à nouveau',
+       undoWrong: 'Inscription non annulée : ce n’est pas le téléphone de l’inscription.', undoHere: 'Votre présence est enregistrée : l’inscription ne peut plus être annulée.'},
   en: {title: 'Register for the activity', lead: 'Register and keep your attendance code: it is scanned at the end.', loading: 'Loading...', net: 'No Internet connection', retry: 'Server busy or weak connection, trying again...',
-       bad: 'Registration is not available. If the activity is new, open the link again in a minute; otherwise ask the organizers for it.', closed: 'Registration for this activity is closed.', send: 'Register',
+       bad: 'Registration is not available. If the activity is new, open the link again in a minute; otherwise ask the organizers for it.', closed: 'Registration for this activity is closed.', fullAll: 'This activity is full.', until: 'Registration is open until {d}.',
+       late: 'Your registration was not kept: {r} If you come, show this code to the organizers.', send: 'Register',
        q_gender: 'Gender', q_first_ar: 'First name in Arabic', q_last_ar: 'Last name in Arabic', q_first_lat: 'First name in Latin letters', q_last_lat: 'Last name in Latin letters',
        q_phone: 'Phone', q_email: 'Your personal email (the certificate is sent there)', moreQs: 'Loading the other questions...',
        male: 'Male', female: 'Female', required: 'Required', badEmail: 'Wrong email', yourCode: 'Your attendance code',
@@ -111,7 +119,9 @@ const T = {
        fullNow: '“{c}” filled up before your registration was confirmed. Choose another, then register.',
        already: 'Registered already? Get your code back', onPhone: 'Codes registered from this phone:', findT: 'Get your attendance code back', findPhone: 'The phone you registered with', findFirst: 'Your first name',
        find: 'Find', notFound: 'No registration with this phone and first name in this activity.', busy: 'Too many requests, try again shortly.', back: 'Back',
-       mine: 'Registrations from this phone:', here: 'Attendance confirmed', hereIn: 'Attendance confirmed: session {n} of {m}', hereThanks: 'Thank you for attending. Your certificate will reach your email once issued.', hereNext: 'Your code shows here again at the next session.', showMine: 'Show my code', nameMissing: 'Write the name at least'},
+       mine: 'Registrations from this phone:', here: 'Attendance confirmed', hereIn: 'Attendance confirmed: session {n} of {m}', hereThanks: 'Thank you for attending. Your certificate will reach your email once issued.', hereNext: 'Your code shows here again at the next session.', showMine: 'Show my code', nameMissing: 'Write the name at least',
+       undo: 'Cancel my registration', undoAsk: 'Cancel your registration? Your seat is freed and your code stops working. To confirm, type the phone you registered with.', undone: 'Your registration is cancelled.', undoAgain: 'Register again',
+       undoWrong: 'Not cancelled: that is not the phone you registered with.', undoHere: 'Your attendance is recorded: the registration can no longer be cancelled.'},
 };
 
 const EXEC = 'https://script.google.com/macros/s/AKfycbyhQdedASgHUcB7vIZ6mAtgzy1fo6TFTa0bGybYmjnnU5JV79VRCzwudv8wMSJnL71i/exec';
@@ -151,7 +161,7 @@ const toSafari = () => 'x-safari-' + location.origin + location.pathname + locat
 
 // the QR library from the CDN, once; the drawn code is kept on the phone, so it shows again with no connection
 let qrLib = null;
-const lib = () => qrLib = qrLib || new Promise((ok, bad) => document.head.append(el('script', {src: 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js', onload: ok, onerror: bad})));
+const lib = () => qrLib = qrLib || new Promise((ok, bad) => document.head.append(el('script', {src: 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js', integrity: 'sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==', crossOrigin: 'anonymous', onload: ok, onerror: bad})));
 async function qrUrl(r) {
   if (r.qr && r.qrFor === codeOf(r)) return r.qr;
   await lib();
@@ -177,14 +187,14 @@ async function sendPending() {
         Object.assign(r, {ok: true, ticket: j.ticket});  // its own name kept (the activity's language): the code drawn stays the same
         delete r.data;
         changed = true;
-      } else if (j.status === 'full') {  // its seats went while it was on the way: chosen again, nothing typed lost
+      } else if (j.status === 'full' && j.key) {  // its seats went while it was on the way: chosen again, nothing typed lost
         regs = regs.filter(x => x !== r);
         save(STORE, regs);
         const q = info && info.questions.find(x => x.key === j.key), i = q ? q.options.indexOf(j.choice) : -1;
         if (i >= 0) ((info.taken = info.taken || {})[j.key] = info.taken[j.key] || {})[j.choice] = q.limits[i];
         form(r.data, t('fullNow').replace('{c}', j.choice));
         app.querySelector('.err').scrollIntoView({block: 'center'});  // the choice to change is just above it
-      } else if (['bad', 'noname', 'email', 'closed', 'missing_answer'].includes(j.status)) {  // 'missing': a new activity not yet online, tried again
+      } else if (['bad', 'noname', 'email', 'closed', 'full', 'missing_answer'].includes(j.status)) {  // 'missing': a new activity not yet online, tried again
         Object.assign(r, {ok: false, refused: j.status});  // kept on the phone: its code still shows
         changed = true;
       } else if (j.status === 'queued') soon = true;  // in line on the server: its number is ready in a few seconds
@@ -214,6 +224,7 @@ async function checkSeen() {
     const j = await call('regseen', {t: r.ticket || '', u: r.uid}), was = here(r);
     if (j.status === 'ok') {
       Object.assign(r, {cur: j.session, sessions: j.sessions});
+      if (j.seen && r.refused) { delete r.refused; sendPending(); }  // let in at the door: their details are taken now
       if (j.seen) Object.assign(r, {seenIn: j.session}, j.session >= j.sessions ? {done: true} : {});
       save(STORE, regs);
       if (here(r) !== was && current === r) { codeAnyway = null; showTicket(r); }
@@ -224,7 +235,7 @@ async function checkSeen() {
   if (current && !current.done) seenTimer = setTimeout(checkSeen, wait);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkSeen(); });
-const othersOf = r => regs.length > 1 ? el('div', {}, el('p', {className: 'hint', style: 'margin:0 0 6px', textContent: t('mine')}), el('div', {className: 'others'},
+const othersOf = r => regs.length > (r ? 1 : 0) ? el('div', {}, el('p', {className: 'hint', style: 'margin:0 0 6px', textContent: t('mine')}), el('div', {className: 'others'},
   ...regs.map(x => el('button', {type: 'button', ariaPressed: String(x === r), textContent: x.name, onclick: () => showTicket(x)})))) : null;
 
 function showHere(r) {
@@ -240,13 +251,35 @@ function showHere(r) {
       el('button', {className: 'btn ghost', type: 'button', textContent: t('another'), onclick: () => form()})))));
 }
 
+// ---------- taken back by its holder, before they come: the phone they registered with confirms it (others see the code on the screen) ----------
+function undoing(r) {
+  if (!r.ok || r.seenIn || !info || !info.cancel) return '';  // info.cancel: a server that knows how
+  const say = el('p', {className: 'err', role: 'alert'}), go = el('button', {className: 'btn ghost sm', type: 'button', textContent: t('undo'), onclick: () => undo(r, go, say)});
+  return el('div', {style: 'margin-top:12px'}, go, say);
+}
+async function undo(r, go, say) {
+  const phone = await ask(t('undoAsk'), {ok: t('undo'), danger: true, input: '', type: 'tel'});
+  if (phone === null) return;
+  go.disabled = true;
+  const j = await call('regcancel', {uid: r.uid, phone}).catch(() => ({status: 'net'}));
+  go.disabled = false;
+  if (j.status !== 'ok') { say.textContent = t({wrong: 'undoWrong', here: 'undoHere', net: 'net'}[j.status] || 'busy'); return; }
+  regs = regs.filter(x => x !== r);
+  save(STORE, regs);
+  current = null;
+  view = () => show(card(othersOf(null), el('div', {className: 'ticket'}, el('p', {className: 'state ok', style: 'font-size:16px', textContent: t('undone')}),
+    el('div', {className: 'btns'}, el('button', {className: 'btn ghost', type: 'button', textContent: t('undoAgain'), onclick: () => form()})))));
+  view();
+}
+
 async function showTicket(r) {
   current = r;
   view = () => showTicket(r);
   if (!seenTimer && !seenBusy) seenTimer = setTimeout(checkSeen, 1500);
   if (here(r) && codeAnyway !== r) return showHere(r);
   const drawn = r.qr && r.qrFor === codeOf(r), img = el('img', drawn ? {alt: t('yourCode'), src: r.qr} : {alt: t('yourCode')});  // drawn already: shown at once
-  const st = r.ok ? el('p', {className: 'state ok', textContent: r.again ? t('again') : t('confirmed')}) : el('p', {className: 'state wait', textContent: t('pending')});
+  const no = r.refused && t({closed: 'closed', full: 'fullAll', email: 'badEmail', noname: 'nameMissing', missing_answer: 'required'}[r.refused] || 'bad');
+  const st = r.ok ? el('p', {className: 'state ok', textContent: r.again ? t('again') : t('confirmed')}) : el('p', {className: 'state wait', textContent: no ? t('late').replace('{r}', no) : t('pending')});
   const others = othersOf(r);
   const saved = el('div', {className: 'saved'});
   show(card(others, el('div', {className: 'ticket'},
@@ -257,7 +290,7 @@ async function showTicket(r) {
       el('div', {className: 'btns'}, el('button', {className: 'btn', type: 'button', textContent: t('saveImg'), onclick: () => picture(r, img, saved)}),
         el('button', {className: 'btn ghost', type: 'button', textContent: t('another'), onclick: () => form()})), saved,
       el('div', {className: 'ioskeep'}, IOS && !kept ? [el('p', {className: 'hint', textContent: t('ios')}),
-        el('a', {className: 'btn', href: toSafari(), textContent: t('safari')})] : [], el('p', {className: 'hint', textContent: t('lost')})))));
+        el('a', {className: 'btn', href: toSafari(), textContent: t('safari')})] : [], el('p', {className: 'hint', textContent: t('lost')}), undoing(r)))));
   if (!drawn) img.src = await qrUrl(r).catch(() => '');
 }
 
@@ -314,7 +347,9 @@ function form(fill, say) {  // fill: a registration's answers put back in (its c
   }
   const focus = (document.activeElement || {}).name;
   const I = info || early();  // the activity's form, or the fixed questions until it comes
-  if (I.status === 'closed') return show(card(el('p', {textContent: t('closed')})), regs.length ? card(el('button', {className: 'btn', type: 'button', textContent: t('yourCode'), onclick: () => showTicket(regs[0])})) : null);
+  if (I.status !== 'ok') return show(card(el('p', {textContent: t(I.status === 'full' ? 'fullAll' : 'closed')})), card(regs.length
+    ? el('button', {className: 'btn', type: 'button', textContent: t('yourCode'), onclick: () => showTicket(regs[0])})
+    : el('button', {className: 'btn ghost', type: 'button', style: 'width:100%', textContent: t('already'), onclick: findForm})));
   const L = I.labels, inputs = {}, err = el('p', {className: 'err', role: 'alert'});
   const fld = (k, props, req) => { const i = el('input', Object.assign({name: k}, props)); inputs[k] = i;
     return el('label', {className: 'fld'}, el('span', {dir: 'auto'}, tw(L[k]), req ? el('span', {className: 'req', textContent: ' *'}) : null), i); };
@@ -337,6 +372,7 @@ function form(fill, say) {  // fill: a registration's answers put back in (its c
   const hp = el('input', {name: 'website', tabIndex: -1, autocomplete: 'off', ariaHidden: 'true'});
   const go = el('button', {className: 'btn', type: 'submit', textContent: I.early ? t('moreQs') : t('send'), style: 'width:100%', disabled: !!I.early});
   const f = el('form', {className: 'reg', noValidate: true}, !I.early && intro() ? el('p', {className: 'desc', dir: 'auto', textContent: intro()}) : null,
+    I.closes_at ? el('p', {className: 'desc', textContent: t('until').replace('{d}', UI.fmtDate(new Date(I.closes_at), {dateStyle: 'full', timeStyle: 'short'}))}) : null,
     el('div', {className: 'grid2'}, fld('first_ar', {dir: 'rtl'}, 1), fld('last_ar', {dir: 'rtl'}, 1), fld('first_lat', {dir: 'ltr'}, 1), fld('last_lat', {dir: 'ltr'}, 1)),
     el('div', {className: 'fld'}, el('span', {dir: 'auto'}, tw(L.gender), el('span', {className: 'req', textContent: ' *'})), gender),
     fld('phone', {type: 'tel', dir: 'ltr', inputMode: 'tel', autocomplete: 'tel'}, 1), fld('email', {type: 'email', dir: 'ltr', autocomplete: 'email'}, 1),
@@ -416,6 +452,7 @@ async function start() {
     if (j.status === 'missing') { info = null; save(INFO, null); return regs.length ? null : show(card(el('p', {textContent: t('bad')}))); }
     info = j; save(INFO, j);
     document.getElementById('actTitle').textContent = j.title;
+    if (current && j.cancel && !(had && had.cancel)) showTicket(current);  // it can be taken back: the button was not there
     if (!had && UI.lang !== j.lang && !UI.store.get('lang')) UI.setLang(j.lang);  // the activity's language, unless chosen
   } catch (e) {  // no connection, or hundreds opening at once (the server turns some away): tried again by itself
     if (!info && !regs.length) { show(card(el('p', {className: 'muted', textContent: t('retry')}))); return setTimeout(start, 3000 + Math.random() * 4000); }

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b3b5c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BncPKpMgGCCJlvba2JoDYQmQ822ZUcDD663HoKJQk7E=' https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; media-src 'self' blob: mediastream:">
 <title>مسح الحضور · منصة الشواهد</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b3b5c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23d9a441' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui.css?v=5">
-<script src="ui.js?v=8"></script>
+<link rel="stylesheet" href="ui.css?v=6">
+<script src="ui.js?v=9"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" integrity="sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx" crossorigin="anonymous"></script>
 <style>
   /* the scanning page: a compact bar, the counts, the camera as large as the screen allows, then what was scanned */
@@ -74,9 +74,9 @@
   #flash .sub { display: block; font-size: 17px; font-weight: 500; opacity: .92; margin-top: 6px; }
   #flash .go { margin-top: 26px; min-width: 200px; min-height: 56px; border-radius: 14px; border: 2px solid #fff; background: rgba(255, 255, 255, .16);
                color: #fff; font: inherit; font-size: 20px; }
-  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .pad button { min-height: 58px; font-size: 26px; font-weight: 700; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
-  .pad .ok { background: var(--gold); color: #fff; border-color: transparent; }
+  #pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }  /* the number keys (.pad is a card's padding: the code form took these three columns) */
+  #pad button { min-height: 58px; font-size: 26px; font-weight: 700; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  #pad .ok { background: var(--gold); color: #fff; border-color: transparent; }
   @keyframes pop { from { opacity: 0; transform: scale(.96); } }
   .denied { margin: 0; padding: 12px 14px; border-radius: 12px; line-height: 1.8; background: var(--warn-soft); color: var(--ink); }
   .codebox { max-width: 460px; margin: 0 auto; width: 100%; }
@@ -423,7 +423,7 @@ async function camOn() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({audio: false,
       video: {facingMode: {ideal: facing}, width: {ideal: 1920}, height: {ideal: 1080}}});  // more pixels: the ticket's dense code stays sharp
-  } catch (e) { return alert(t('noCam')); }
+  } catch (e) { return UI.toast(t('noCam'), 9000); }
   video.srcObject = stream;
   await video.play();
   const w = video.videoWidth || 3, h = video.videoHeight || 4, side = 0.8 * Math.min(w, h), box = $('cam').style;
