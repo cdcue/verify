@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b3b5c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jSJEbEEfl+drHM/nS/SwdlTM6Mq5EW1orKdBcBvHYqw=' https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/; worker-src 'self' blob: https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dN9/tr9o78WaJzQCICtpJrWMVDCSQtOWXx5EPR5dCGE=' https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/ https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/; worker-src 'self' blob: https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src 'self' https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>لوحة المنظمين · منصة الشواهد</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b3b5c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23d9a441' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -23,6 +23,8 @@
 <script src="ui.js?v=9"></script>
 <script src="ask.js?v=1"></script>
 <script src="studio.js?v=1" defer></script>
+<script src="papers.js?v=1" defer></script>
+<script src="desk.js?v=1"></script>
 <style>
   /* the platform's look (app.css, the same file as on the computer), plus what the public pages' ui.css gave this page */
   :root { --surface: var(--card); --surface-2: var(--soft); --brand: var(--pri); --brand-2: var(--pri); --on-brand: var(--on-pri);
@@ -129,7 +131,7 @@
   .fld .star { color: var(--err); }
   .grid2 { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   @media (max-width: 560px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
-  .form { display: grid; gap: 14px; }
+  .form { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
   .form .hint { font-weight: 400; }
   .err { color: var(--err); font-size: 14px; margin: 0; min-height: 1.2em; }
   .linkbox { display: flex; gap: 6px; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 6px 6px 6px 12px; }
@@ -228,7 +230,7 @@
 </div>
 
 <script>
-const EXEC = 'https://script.google.com/macros/s/AKfycbyhQdedASgHUcB7vIZ6mAtgzy1fo6TFTa0bGybYmjnnU5JV79VRCzwudv8wMSJnL71i/exec', KEY = 'shawahid-dashboard', VERSION = '1.63.0';
+const EXEC = 'https://script.google.com/macros/s/AKfycbyhQdedASgHUcB7vIZ6mAtgzy1fo6TFTa0bGybYmjnnU5JV79VRCzwudv8wMSJnL71i/exec', KEY = 'shawahid-dashboard', VERSION = '1.64.0';
 const T = {
   ar: {
     failT: 'تعذر فتح هذه الصفحة', failD: 'لم يصل الجواب من الخادم. تحقق من الاتصال بالإنترنت ثم أعد المحاولة: لم يضع شيء مما حُفظ.', retry: 'إعادة المحاولة',
@@ -245,7 +247,7 @@ const T = {
     reqHint: 'لا طلبات تنتظر الحاسوب.',
     noActs: 'لا أنشطة بعد: أنشئ أول نشاط من زر «نشاط جديد».', activity: 'نشاط',
     sessionsLine: (n, s) => `${n} حصص، المسح الآن للحصة ${s}`, pcOnlyT: 'على الحاسوب',
-    pcOnlyItems: ['قراءة صور البطاقات المسلَّمة ولوائح التوقيع الموقّعة', 'استيراد الشواهد القديمة (السابقة للمنصة)', 'شعار الجهة على الوثائق المطبوعة'],
+    pcOnlyItems: ['النسخ الاحتياطي واسترجاعه', 'الإرسال من بريد هذا الحاسوب (إلى حدود 400 رسالة في اليوم)', 'إضافة خطوط جديدة للشواهد'],
     pcOnlyNote: 'كل ما عدا هذا يتم من هذه اللوحة، والحاسوب غير ضروري.',
     noChoices: 'لم تنشر المنصة على الحاسوب قوائمها بعد (الجهات والأنواع): افتحها مرة واحدة وهي متصلة بالإنترنت.', fTitle: 'العنوان', fKind: 'نوع النشاط',
     fOrg: 'الجهة المنظمة', fLang: 'لغة النشاط والوثائق', langAr: 'العربية', langFr: 'الفرنسية', langEn: 'الإنجليزية', fType: 'نوع الشهادة الرئيسي',
@@ -367,7 +369,7 @@ const T = {
     mNumbers: 'إدخال أرقام البطاقات', mNumbersD: 'بلوحة المفاتيح أو بقارئ QR يدوي', mSign: 'لائحة التوقيع الموقّعة',
     mSignD: 'صوّرها بعد النشاط: يُقرأ من وقّع تلقائياً',
     numbersD: 'اكتب أرقام البطاقات المسلَّمة (7 أو T4-007)، مفصولة بفاصلة أو مسافة أو سطر: يُسجَّل أصحابها حاضرين في الحصة الحالية.', markThese: 'تسجيل الحضور',
-    marking: (d, n) => `${d} من ${n}...`, markedN: n => `سُجّل ${n} حاضراً`, notReg: 'غير مسجلة بعد (حُفظ حضورها، ويُطابَق تلقائياً حين يسجّل صاحبها): ',
+    markedN: n => `سُجّل ${n} حاضراً`, notReg: 'غير مسجلة بعد (حُفظ حضورها، ويُطابَق تلقائياً حين يسجّل صاحبها): ',
     pSearch: 'بحث بالاسم أو البطاقة أو رقم الشهادة أو البريد...', fProblem: 'تحتاج مراجعة', sName: 'الترتيب: الاسم',
     sTicket: 'الترتيب: رقم البطاقة', sSerial: 'الترتيب: رقم الشهادة', sHereFirst: 'الحاضرون أولاً', hereCol: 'الحضور', ticket: 'البطاقة', name: 'الاسم',
     cert: 'الشهادة', contact: 'التواصل', qName: 'اسم ناقص', qEmail: 'بريد غير صالح', dupT: 'بطاقة مكررة', regAt: 'سجّل', seenAt: 'أُكّد حضوره',
@@ -380,23 +382,23 @@ const T = {
     erPickD: 'من يفتح هذا الرابط يجد الخيار مختاراً مسبقاً، ويبقى له أن يغيّره.', qHelp: 'توضيح (اختياري)', qTr: 'الترجمة للمشاركين بلغة أخرى', qTrD: 'تظهر بين قوسين بجانب السؤال. صحّحها إن لم تكن دقيقة.', qTrSug: 'اقتراح Google من جديد', qTrBusy: 'جارٍ جلب الترجمة المقترحة...', qTrFail: 'تعذر جلب الترجمة المقترحة: اكتبها بنفسك.', qLn: {ar: 'العربية', fr: 'الفرنسية', en: 'الإنجليزية'}, qAdded: 'أُضيف السؤال إلى الاستمارة', qBad: 'اكتب نص السؤال، وخياراته إن كان اختياراً',
     qTypes: {text: 'نص قصير', paragraph: 'نص طويل', choice: 'اختيار واحد', dropdown: 'قائمة منسدلة', checkbox: 'اختيارات متعددة', date: 'تاريخ'}, qNone: 'لا أسئلة إضافية',
     tplT: 'نماذج الأسئلة', tplD: 'تُختار عند إنشاء نشاط جديد فتأتي استمارته بأسئلتها.', tplName: 'اسم النموذج', tplAdd: 'نموذج جديد', tplDel: 'حذف النموذج', bShareT: 'صدرت الشواهد', bShareD: 'نص جاهز للإرسال عبر واتساب أو غيره:', bMailed: 'وُضعت رسالة واحدة بكل الشواهد في طابور الإرسال', bCopy: 'نسخ النص', bFail: 'تعذر الإصدار: ', ogNameAr: 'الاسم بالعربية', ogNameFr: 'الاسم بالفرنسية', ogNameEn: 'الاسم بالإنجليزية', ogCode: 'الرمز (في أرقام الشواهد)', ogArch: 'مؤرشفة (لا تظهر في الأنشطة الجديدة)',
-    ogNew: 'جهة منظمة جديدة', ogAdd: 'إضافة الجهة', ogSaved: 'حُفظت الجهة', ogCodeFixed: 'لهذه الجهة شواهد صادرة: رمزها ثابت', ogLogo: 'الشعار يُضاف من البرنامج على الحاسوب.',
+    ogNew: 'جهة منظمة جديدة', ogAdd: 'إضافة الجهة', ogSaved: 'حُفظت الجهة', ogCodeFixed: 'لهذه الجهة شواهد صادرة: رمزها ثابت',
     ogErr: {noname: 'اكتب الاسم بالعربية', code: 'اكتب رمز الجهة', taken: 'هذا الرمز لجهة أخرى', issued: 'لهذه الجهة شواهد صادرة: رمزها ثابت', role: 'ليس من صلاحيتك'},
     setD: 'تسري هنا فوراً، ويأخذها البرنامج على الحاسوب في مزامنته التالية.', setKinds: 'أنواع الأنشطة (سطر لكل نوع)',
     setTypes: 'أنواع الشواهد: سطر لكل نوع «عربي|Français|English:الحرف»', setTypesD: 'الحرف يبدأ به رقم الشهادة (P0012). تغيير اسم نوع لا يغيّر الأنشطة التي تحمله.',
     setLang: 'لغة النشاط الافتراضية', setTickets: 'عدد البطاقات الافتراضي', setCiv: 'السيد/السيدة قبل الاسم في الشهادة والرسالة', setAttach: 'إرفاق ملف الشهادة بالرسالة',
     setTexts: 'النصوص', setTextsD: 'لكل لغة نشاط نصوصها. في الرسالة: {name} {title} {serial} {link} {verify} {code} {org} {participant} {portal}.',
     txNames: {civ_m: 'اللقب للذكور', civ_f: 'اللقب للإناث', form_desc: 'وصف الاستمارة', wa: 'قبل رابط قناة واتساب', t_hint: 'التلميح أسفل البطاقة', mail_subject: 'موضوع الرسالة', mail_body: 'نص الرسالة'},
-    setSave: 'حفظ الإعدادات', setSaved: 'حُفظت الإعدادات', setNoTypes: 'نوع شهادة واحد على الأقل', opNames: {regsave: 'إعدادات التسجيل', edit: 'تعديل مشارك', 'edit:add': 'إضافة مشارك', 'edit:delete': 'حذف مشارك', regcancel: 'ألغى تسجيله بنفسه', setsession: 'تغيير الحصة', link: 'رابط مسح جديد', actsave: 'حفظ نشاط', mkform: 'إنشاء الاستمارة', actstate: 'أرشفة أو إرجاع نشاط', team: 'فريق النشاط', addtype: 'صنف شهادة إضافي', revoke: 'إلغاء شهادة أو إرجاعها', formopen: 'إيقاف الاستمارة أو فتحها', 'approve:ask': 'طلب المصادقة على الشواهد', 'approve:ok': 'المصادقة على الشواهد', 'approve:off': 'سحب المصادقة على الشواهد', designsave: 'حفظ تصميم', mailqueue: 'إرسال الشواهد بالبريد', importrows: 'استيراد Excel', restore: 'استرجاع من المحذوفات', resend: 'إعادة إرسال رسالة', staffsave: 'حساب منظم'}, stCheck: 'تحتاج مراجعة', stCheckNone: 'لا شيء يحتاج مراجعة', stRevoked: 'شواهد ملغاة', stLogD: 'العمليات من لوحة الموقع (عمليات الحاسوب تبقى فيه).', stLogNone: 'لا عمليات بعد', trT: 'المحذوفات', trD: 'ما حُذف من الموقع أو من الحاسوب خلال آخر 30 يوماً. الاسترجاع يعيده كما كان، ويأخذه الحاسوب في مزامنته التالية.',
+    setSave: 'حفظ الإعدادات', setSaved: 'حُفظت الإعدادات', setNoTypes: 'نوع شهادة واحد على الأقل', opNames: {regsave: 'إعدادات التسجيل', edit: 'تعديل مشارك', 'edit:add': 'إضافة مشارك', 'edit:delete': 'حذف مشارك', regcancel: 'ألغى تسجيله بنفسه', setsession: 'تغيير الحصة', link: 'رابط مسح جديد', actsave: 'حفظ نشاط', mkform: 'إنشاء الاستمارة', actstate: 'أرشفة أو إرجاع نشاط', team: 'فريق النشاط', addtype: 'صنف شهادة إضافي', revoke: 'إلغاء شهادة أو إرجاعها', formopen: 'إيقاف الاستمارة أو فتحها', 'approve:ask': 'طلب المصادقة على الشواهد', 'approve:ok': 'المصادقة على الشواهد', 'approve:off': 'سحب المصادقة على الشواهد', designsave: 'حفظ تصميم', mailqueue: 'إرسال الشواهد بالبريد', importrows: 'استيراد Excel', restore: 'استرجاع من المحذوفات', resend: 'إعادة إرسال رسالة', staffsave: 'حساب منظم', mailstop: 'إيقاف الإرسال', mailtext: 'نص الرسالة', unmark: 'إلغاء حضور', designdel: 'حذف تصميم', orgsave: 'بيانات الجهة'}, bkB: 'تعديل المعروضين معاً', stCheck: 'تحتاج مراجعة', stCheckNone: 'لا شيء يحتاج مراجعة', stRevoked: 'شواهد ملغاة', stLogD: 'العمليات من لوحة الموقع (عمليات الحاسوب تبقى فيه).', stLogNone: 'لا عمليات بعد', trT: 'المحذوفات', trD: 'ما حُذف من الموقع أو من الحاسوب خلال آخر 30 يوماً. الاسترجاع يعيده كما كان، ويأخذه الحاسوب في مزامنته التالية.',
     trNone: 'لا شيء في المحذوفات', trBack: 'استرجاع', trDone: 'استُرجع', trAct: x => 'نشاط · ' + x.n + ' مشارك', trPerson: x => 'مشارك في «' + x.title + '»', imD: 'ملف Excel أو CSV: سطر لكل شخص. ملف التصدير يصحّح أصحابه بأرقامهم، وكل سطر آخر يُضاف مشاركاً حاضراً. حدّد ما في كل عمود ثم استورد.',
     imTpl: 'تحميل الجدول النموذجي', imFamily: 'النسب أولاً؟', imFirst: 'الشخصي', imLast: 'العائلي', imBad: 'تعذرت قراءة الملف', imEmpty: 'الملف فارغ أو بلا صف عناوين', imSkip: '— لا يُستورد —', imGo: n => 'استيراد ' + n + ' سطراً',
     imNoName: 'حدّد عموداً واحداً على الأقل للاسم', imNoT: n => `أسطر لم تُستورد (${n})`, imNoD: 'باقي الملف استُورد. صحّح هذه الأسطر في ملفك ثم استورده من جديد: من صار في اللائحة لا يتكرر.',
     imLine: 'السطر', imWhy: 'السبب', imNo: {noname: 'بلا اسم', email: 'البريد غير مكتوب كما يجب: ', type: 'نوع شهادة غير معروف: ', dup: 'مسجل من قبل في هذا النشاط بهذا النوع من الشهادات',
-      issued: 'له شهادة صادرة: صحّحه من نافذته، فتُحدَّث شهادته معه'}, imCol: 'العمود', imEx: 'أمثلة', imIs: 'ما فيه',
+      issued: 'له شهادة صادرة: صحّحه من نافذته، فتُحدَّث شهادته معه', serial: 'رقم شهادة مستعمل من قبل أو غير صالح: ', held: 'إدخال شهادة صادرة يحتاج موافقة المسؤول أولاً'}, imCol: 'العمود', imEx: 'أمثلة', imIs: 'ما فيه',
     imDone: s => 'أضيف ' + s.added + '، وصُحّح ' + s.updated + (s.issued ? '، وبقي ' + s.issued + ' كما هم لأن لهم شهادة صادرة' : '') + (s.skipped ? '، وتُخطّي ' + s.skipped + ' بلا اسم' : ''),
     imFields: {id: 'المعرف (من ملف التصدير)', ticket: 'رقم البطاقة', first_ar: 'الاسم الشخصي بالعربية', last_ar: 'الاسم العائلي بالعربية', full_ar: 'الاسم الكامل بالعربية',
       first_lat: 'الاسم الشخصي باللاتينية', last_lat: 'الاسم العائلي باللاتينية', full_lat: 'الاسم الكامل باللاتينية', gender: 'الجنس', email: 'البريد', phone: 'الهاتف',
-      cert_type: 'نوع الشهادة', mention: 'الميزة أو الصفة تحت الاسم', present: 'حاضر (نعم/لا)', attended: 'الحصص المحضورة'}, prPopup: 'اسمح للصفحة بفتح نافذة جديدة، ثم أعد المحاولة', prNoForm: 'أنشئ الاستمارة أولاً: رمز كل بطاقة يفتحها', prList: 'طباعة هذه اللائحة كما هي معروضة',
+      cert_type: 'نوع الشهادة', mention: 'الميزة أو الصفة تحت الاسم', present: 'حاضر (نعم/لا)', attended: 'الحصص المحضورة', serial: 'رقم شهادة سابقة', link: 'رابط الشهادة السابقة'}, prPopup: 'اسمح للصفحة بفتح نافذة جديدة، ثم أعد المحاولة', prNoForm: 'أنشئ الاستمارة أولاً: رمز كل بطاقة يفتحها', prList: 'طباعة هذه اللائحة كما هي معروضة',
     smT: 'التقرير الختامي', smInfo: 'معلومات النشاط', smNums: 'الأرقام', smByType: 'الشواهد حسب النوع', smBySess: 'الحضور في كل حصة', smKind: 'نوع النشاط',
     smOrg: 'الجهة المنظمة', smDates: 'التاريخ', smHours: 'المدة', smPlace: 'المكان', smReg: 'المسجلون', smPresent: 'الحاضرون المستحقون', smIssued: 'الشواهد الصادرة',
     smRevoked: 'الشواهد الملغاة', smMailed: 'أُرسلت بالبريد', smReview: 'تسجيلات تحتاج مراجعة', smCount: 'العدد', smMade: d => 'أُعدّ في ' + d,
@@ -450,7 +452,7 @@ const T = {
     reqHint: 'Aucune demande en attente de l’ordinateur.',
     noActs: 'Aucune activité : créez la première avec « Nouvelle activité ».', activity: 'Activité',
     sessionsLine: (n, s) => `${n} séances, scan en cours : séance ${s}`, pcOnlyT: 'Sur l’ordinateur',
-    pcOnlyItems: ['Lecture des photos de cartes rendues et de feuilles d’émargement signées', 'Import des anciennes attestations', 'Logo de l’organisme sur les documents imprimés'],
+    pcOnlyItems: ['La sauvegarde et sa restauration', 'L’envoi depuis la messagerie de l’ordinateur (jusqu’à 400 messages par jour)', 'L’ajout de polices pour les attestations'],
     pcOnlyNote: 'Tout le reste se fait sur ce tableau de bord : l’ordinateur n’est plus nécessaire.',
     noChoices: 'La plateforme de l’ordinateur n’a pas encore publié ses listes (organismes et types) : ouvrez-la une fois connectée à Internet.',
     fTitle: 'Titre', fKind: 'Type d’activité', fOrg: 'Organisme', fLang: 'Langue de l’activité et des documents', langAr: 'Arabe', langFr: 'Français',
@@ -586,7 +588,7 @@ const T = {
     mNumbers: 'Saisir les numéros de cartes', mNumbersD: 'Au clavier ou avec un lecteur QR', mSign: 'Liste d’émargement signée',
     mSignD: 'Photographiée après l’activité : les signatures sont lues',
     numbersD: 'Saisissez les numéros des cartes rendues (7 ou T4-007), séparés par virgule, espace ou ligne : leurs titulaires sont marqués présents pour la séance en cours.',
-    markThese: 'Marquer présents', marking: (d, n) => `${d} sur ${n}...`, markedN: n => `${n} marqués présents`,
+    markThese: 'Marquer présents', markedN: n => `${n} marqués présents`,
     notReg: 'Pas encore inscrits (présence gardée, rapprochée dès l’inscription) : ', pSearch: 'Rechercher par nom, carte, attestation ou e-mail...',
     fProblem: 'À revoir', sName: 'Tri : nom', sTicket: 'Tri : numéro de carte',
     sSerial: 'Tri : numéro d’attestation', sHereFirst: 'Présents d’abord', hereCol: 'Présence', ticket: 'Carte', name: 'Nom', cert: 'Attestation',
@@ -600,24 +602,24 @@ const T = {
     erPickD: 'Qui ouvre ce lien trouve ce choix déjà coché, et peut le changer.', qHelp: 'Aide (facultatif)', qTr: 'Traduction pour les participants d’une autre langue', qTrD: 'Affichée entre parenthèses à côté de la question. Corrigez-la si besoin.', qTrSug: 'Nouvelle suggestion de Google', qTrBusy: 'Traduction suggérée en cours...', qTrFail: 'Suggestion impossible : écrivez-la vous-même.', qLn: {ar: 'Arabe', fr: 'Français', en: 'Anglais'}, qAdded: 'Question ajoutée au formulaire', qBad: 'Écrivez la question, et ses choix si c’est un choix',
     qTypes: {text: 'Texte court', paragraph: 'Texte long', choice: 'Choix unique', dropdown: 'Liste déroulante', checkbox: 'Choix multiples', date: 'Date'}, qNone: 'Aucune question supplémentaire',
     tplT: 'Modèles de questions', tplD: 'Choisis à la création d’une activité : son formulaire vient avec leurs questions.', tplName: 'Nom du modèle', tplAdd: 'Nouveau modèle', tplDel: 'Supprimer le modèle', bShareT: 'Attestations émises', bShareD: 'Texte prêt à envoyer par WhatsApp ou autre :', bMailed: 'Un message avec toutes les attestations est en file d’envoi', bCopy: 'Copier le texte', bFail: 'Émission impossible : ', ogNameAr: 'Nom en arabe', ogNameFr: 'Nom en français', ogNameEn: 'Nom en anglais', ogCode: 'Code (dans les numéros d’attestation)', ogArch: 'Archivé (absent des nouvelles activités)',
-    ogNew: 'Nouvel organisme', ogAdd: 'Ajouter l’organisme', ogSaved: 'Organisme enregistré', ogCodeFixed: 'Des attestations portent ce code : il ne change plus', ogLogo: 'Le logo s’ajoute sur l’ordinateur.',
+    ogNew: 'Nouvel organisme', ogAdd: 'Ajouter l’organisme', ogSaved: 'Organisme enregistré', ogCodeFixed: 'Des attestations portent ce code : il ne change plus',
     ogErr: {noname: 'Écrivez le nom en arabe', code: 'Écrivez le code', taken: 'Ce code est déjà pris', issued: 'Des attestations portent ce code : il ne change plus', role: 'Hors de vos droits'},
     setD: 'Appliqués ici tout de suite ; l’ordinateur les reprend à sa prochaine synchronisation.', setKinds: 'Types d’activités (un par ligne)',
     setTypes: 'Types d’attestations : une ligne « عربي|Français|English:LETTRE »', setTypesD: 'La lettre commence le numéro (P0012). Renommer un type ne change pas les activités qui le portent.',
     setLang: 'Langue par défaut des activités', setTickets: 'Nombre de cartes par défaut', setCiv: 'M./Mme devant le nom (attestation et message)', setAttach: 'Joindre le fichier au message',
     setTexts: 'Textes', setTextsD: 'Chaque langue d’activité a ses textes. Dans le message : {name} {title} {serial} {link} {verify} {code} {org} {participant} {portal}.',
     txNames: {civ_m: 'Titre (hommes)', civ_f: 'Titre (femmes)', form_desc: 'Description du formulaire', wa: 'Avant le lien WhatsApp', t_hint: 'Indication au bas de la carte', mail_subject: 'Objet du message', mail_body: 'Texte du message'},
-    setSave: 'Enregistrer les réglages', setSaved: 'Réglages enregistrés', setNoTypes: 'Au moins un type d’attestation', opNames: {regsave: 'Réglages de l’inscription', edit: 'Participant modifié', 'edit:add': 'Participant ajouté', 'edit:delete': 'Participant supprimé', regcancel: 'A annulé son inscription', setsession: 'Séance changée', link: 'Nouveau lien de scan', actsave: 'Activité enregistrée', mkform: 'Formulaire créé', actstate: 'Activité archivée ou rétablie', team: 'Équipe de l’activité', addtype: 'Attestation supplémentaire', revoke: 'Attestation annulée ou rétablie', formopen: 'Formulaire fermé ou rouvert', 'approve:ask': 'Approbation demandée', 'approve:ok': 'Attestations approuvées', 'approve:off': 'Approbation retirée', designsave: 'Modèle enregistré', mailqueue: 'Envoi des attestations', importrows: 'Import Excel', restore: 'Restauration (corbeille)', resend: 'Message renvoyé', staffsave: 'Compte d’organisateur'}, stCheck: 'À vérifier', stCheckNone: 'Rien à vérifier', stRevoked: 'Attestations annulées', stLogD: 'Les opérations faites sur ce tableau de bord (celles de l’ordinateur y restent).', stLogNone: 'Aucune opération', trT: 'Corbeille', trD: 'Ce qui a été supprimé ici ou sur l’ordinateur ces 30 derniers jours. Le restaurer le remet tel quel ; l’ordinateur le reprend à sa prochaine synchronisation.',
+    setSave: 'Enregistrer les réglages', setSaved: 'Réglages enregistrés', setNoTypes: 'Au moins un type d’attestation', opNames: {regsave: 'Réglages de l’inscription', edit: 'Participant modifié', 'edit:add': 'Participant ajouté', 'edit:delete': 'Participant supprimé', regcancel: 'A annulé son inscription', setsession: 'Séance changée', link: 'Nouveau lien de scan', actsave: 'Activité enregistrée', mkform: 'Formulaire créé', actstate: 'Activité archivée ou rétablie', team: 'Équipe de l’activité', addtype: 'Attestation supplémentaire', revoke: 'Attestation annulée ou rétablie', formopen: 'Formulaire fermé ou rouvert', 'approve:ask': 'Approbation demandée', 'approve:ok': 'Attestations approuvées', 'approve:off': 'Approbation retirée', designsave: 'Modèle enregistré', mailqueue: 'Envoi des attestations', importrows: 'Import Excel', restore: 'Restauration (corbeille)', resend: 'Message renvoyé', staffsave: 'Compte d’organisateur', mailstop: 'Envoi arrêté', mailtext: 'Texte du message', unmark: 'Présences annulées', designdel: 'Modèle supprimé', orgsave: 'Fiche de l’organisme'}, bkB: 'Modifier les personnes affichées', stCheck: 'À vérifier', stCheckNone: 'Rien à vérifier', stRevoked: 'Attestations annulées', stLogD: 'Les opérations faites sur ce tableau de bord (celles de l’ordinateur y restent).', stLogNone: 'Aucune opération', trT: 'Corbeille', trD: 'Ce qui a été supprimé ici ou sur l’ordinateur ces 30 derniers jours. Le restaurer le remet tel quel ; l’ordinateur le reprend à sa prochaine synchronisation.',
     trNone: 'La corbeille est vide', trBack: 'Restaurer', trDone: 'Restauré', trAct: x => 'Activité · ' + x.n + ' participant(s)', trPerson: x => 'Participant de « ' + x.title + ' »', imD: 'Fichier Excel ou CSV, une ligne par personne. Un fichier exporté corrige les personnes par leur numéro ; toute autre ligne ajoute un participant présent. Indiquez le contenu de chaque colonne, puis importez.',
     imTpl: 'Télécharger le modèle', imFamily: 'Nom de famille en premier ?', imFirst: 'Prénom', imLast: 'Nom', imBad: 'Fichier illisible', imEmpty: 'Fichier vide ou sans ligne de titres', imSkip: '— non importée —', imGo: n => 'Importer ' + n + ' ligne(s)',
     imNoName: 'Choisissez au moins une colonne pour le nom', imNoT: n => `Lignes non importées (${n})`,
     imNoD: 'Le reste du fichier est importé. Corrigez ces lignes dans votre fichier puis importez-le de nouveau : les personnes déjà inscrites ne sont pas ajoutées deux fois.',
     imLine: 'Ligne', imWhy: 'Raison', imNo: {noname: 'Sans nom', email: 'Adresse e-mail mal écrite : ', type: 'Type d’attestation inconnu : ', dup: 'Déjà inscrit à cette activité avec ce type d’attestation',
-      issued: 'Attestation déjà émise : corrigez la personne dans sa fenêtre, son attestation suit'}, imCol: 'Colonne', imEx: 'Exemples', imIs: 'Contenu',
+      issued: 'Attestation déjà émise : corrigez la personne dans sa fenêtre, son attestation suit', serial: 'Numéro d’attestation déjà utilisé ou invalide : ', held: 'Une attestation déjà émise demande d’abord l’accord d’un administrateur'}, imCol: 'Colonne', imEx: 'Exemples', imIs: 'Contenu',
     imDone: s => s.added + ' ajouté(s), ' + s.updated + ' corrigé(s)' + (s.issued ? ', ' + s.issued + ' inchangé(s) (attestation déjà émise)' : '') + (s.skipped ? ', ' + s.skipped + ' sans nom ignoré(s)' : ''),
     imFields: {id: 'Identifiant (fichier exporté)', ticket: 'N° de carte', first_ar: 'Prénom en arabe', last_ar: 'Nom en arabe', full_ar: 'Nom complet en arabe',
       first_lat: 'Prénom en latin', last_lat: 'Nom en latin', full_lat: 'Nom complet en latin', gender: 'Genre', email: 'E-mail', phone: 'Téléphone',
-      cert_type: 'Type d’attestation', mention: 'Mention ou qualité (sous le nom)', present: 'Présent (oui/non)', attended: 'Séances suivies'}, prPopup: 'Autorisez la page à ouvrir une fenêtre, puis réessayez', prNoForm: 'Créez d’abord le formulaire : le code de chaque carte l’ouvre', prList: 'Imprimer cette liste telle qu’affichée',
+      cert_type: 'Type d’attestation', mention: 'Mention ou qualité (sous le nom)', present: 'Présent (oui/non)', attended: 'Séances suivies', serial: 'N° d’une ancienne attestation', link: 'Lien de l’ancienne attestation'}, prPopup: 'Autorisez la page à ouvrir une fenêtre, puis réessayez', prNoForm: 'Créez d’abord le formulaire : le code de chaque carte l’ouvre', prList: 'Imprimer cette liste telle qu’affichée',
     smT: 'Rapport final', smInfo: 'L’activité', smNums: 'Les chiffres', smByType: 'Attestations par type', smBySess: 'Présence par séance', smKind: 'Type d’activité',
     smOrg: 'Organisateur', smDates: 'Dates', smHours: 'Durée', smPlace: 'Lieu', smReg: 'Inscrits', smPresent: 'Présents éligibles', smIssued: 'Attestations émises',
     smRevoked: 'Attestations annulées', smMailed: 'Envoyées par e-mail', smReview: 'Inscriptions à vérifier', smCount: 'Nombre', smMade: d => 'Établi le ' + d,
@@ -677,7 +679,7 @@ const T = {
     reqHint: 'No requests waiting for the computer.',
     noActs: 'No activities yet: make the first one with “New activity”.', activity: 'Activity',
     sessionsLine: (n, s) => `${n} sessions, now scanning session ${s}`, pcOnlyT: 'On the computer',
-    pcOnlyItems: ['Reading photos of returned cards and signed attendance sheets', 'Importing old certificates', 'The organizer’s logo on printed documents'],
+    pcOnlyItems: ['Backups and restoring them', 'Sending from the computer’s own mailbox (up to 400 messages a day)', 'Adding fonts for the certificates'],
     pcOnlyNote: 'Everything else is done on this dashboard: the computer is no longer needed.',
     noChoices: 'The platform on the computer has not published its lists yet (organizations and types): open it once while online.', fTitle: 'Title',
     fKind: 'Activity type', fOrg: 'Organization', fLang: 'Language of the activity and documents', langAr: 'Arabic', langFr: 'French', langEn: 'English',
@@ -811,7 +813,7 @@ const T = {
     mNumbers: 'Type the card numbers', mNumbersD: 'With the keyboard or a QR reader', mSign: 'Signed attendance sheet',
     mSignD: 'Photographed after the activity: signatures are read',
     numbersD: 'Type the numbers of the returned cards (7 or T4-007), separated by commas, spaces or lines: their holders are marked present for the current session.',
-    markThese: 'Mark present', marking: (d, n) => `${d} of ${n}...`, markedN: n => `${n} marked present`,
+    markThese: 'Mark present', markedN: n => `${n} marked present`,
     notReg: 'Not registered yet (attendance kept, matched once they register): ', pSearch: 'Search by name, card, certificate number or email...', fProblem: 'To review',
     sName: 'Sort: name', sTicket: 'Sort: card number', sSerial: 'Sort: certificate number',
     sHereFirst: 'Present first', hereCol: 'Attendance', ticket: 'Card', name: 'Name', cert: 'Certificate', contact: 'Contact', qName: 'Name missing',
@@ -824,24 +826,24 @@ const T = {
     erPickD: 'Whoever opens this link finds this choice already ticked, and can change it.', qHelp: 'Help (optional)', qTr: 'Translation for participants in another language', qTrD: 'Shown in brackets beside the question. Correct it if needed.', qTrSug: 'New suggestion from Google', qTrBusy: 'Getting the suggested translation...', qTrFail: 'No suggestion: write it yourself.', qLn: {ar: 'Arabic', fr: 'French', en: 'English'}, qAdded: 'Question added to the form', qBad: 'Write the question, and its choices if it is a choice',
     qTypes: {text: 'Short text', paragraph: 'Long text', choice: 'Single choice', dropdown: 'Dropdown', checkbox: 'Multiple choice', date: 'Date'}, qNone: 'No extra questions',
     tplT: 'Question templates', tplD: 'Picked when making a new activity: its form comes with their questions.', tplName: 'Template name', tplAdd: 'New template', tplDel: 'Delete the template', bShareT: 'Certificates issued', bShareD: 'Text ready to send by WhatsApp or elsewhere:', bMailed: 'One message with every certificate is queued', bCopy: 'Copy the text', bFail: 'Could not issue: ', ogNameAr: 'Name in Arabic', ogNameFr: 'Name in French', ogNameEn: 'Name in English', ogCode: 'Code (in certificate numbers)', ogArch: 'Archived (not offered for new activities)',
-    ogNew: 'New organizer', ogAdd: 'Add the organizer', ogSaved: 'Organizer saved', ogCodeFixed: 'Certificates carry this code: it no longer changes', ogLogo: 'The logo is added on the computer.',
+    ogNew: 'New organizer', ogAdd: 'Add the organizer', ogSaved: 'Organizer saved', ogCodeFixed: 'Certificates carry this code: it no longer changes',
     ogErr: {noname: 'Write the name in Arabic', code: 'Write the code', taken: 'This code is taken', issued: 'Certificates carry this code: it no longer changes', role: 'Not within your rights'},
     setD: 'Applied here at once; the computer takes them at its next sync.', setKinds: 'Kinds of activities (one per line)',
     setTypes: 'Certificate types: one line “عربي|Français|English:LETTER”', setTypesD: 'The letter starts the number (P0012). Renaming a type does not change the activities that carry it.',
     setLang: 'Default activity language', setTickets: 'Default number of cards', setCiv: 'Mr./Ms. before the name (certificate and message)', setAttach: 'Attach the file to the message',
     setTexts: 'Wording', setTextsD: 'Each activity language has its own. In the message: {name} {title} {serial} {link} {verify} {code} {org} {participant} {portal}.',
     txNames: {civ_m: 'Title (men)', civ_f: 'Title (women)', form_desc: 'Form description', wa: 'Before the WhatsApp link', t_hint: 'Hint at the foot of the card', mail_subject: 'Message subject', mail_body: 'Message text'},
-    setSave: 'Save the settings', setSaved: 'Settings saved', setNoTypes: 'At least one certificate type', opNames: {regsave: 'Registration settings', edit: 'Participant changed', 'edit:add': 'Participant added', 'edit:delete': 'Participant deleted', regcancel: 'Cancelled their own registration', setsession: 'Session changed', link: 'New scanning link', actsave: 'Activity saved', mkform: 'Form made', actstate: 'Activity archived or restored', team: 'Activity team', addtype: 'Extra certificate type', revoke: 'Certificate revoked or restored', formopen: 'Form closed or reopened', 'approve:ask': 'Approval requested', 'approve:ok': 'Certificates approved', 'approve:off': 'Approval withdrawn', designsave: 'Design saved', mailqueue: 'Certificates emailed', importrows: 'Excel import', restore: 'Restored from the trash', resend: 'Message resent', staffsave: 'Organizer account'}, stCheck: 'To check', stCheckNone: 'Nothing to check', stRevoked: 'Revoked certificates', stLogD: 'Operations made on this dashboard (the computer keeps its own).', stLogNone: 'No operations yet', trT: 'Trash', trD: 'What was deleted here or on the computer in the last 30 days. Restoring puts it back as it was; the computer takes it back at its next sync.',
+    setSave: 'Save the settings', setSaved: 'Settings saved', setNoTypes: 'At least one certificate type', opNames: {regsave: 'Registration settings', edit: 'Participant changed', 'edit:add': 'Participant added', 'edit:delete': 'Participant deleted', regcancel: 'Cancelled their own registration', setsession: 'Session changed', link: 'New scanning link', actsave: 'Activity saved', mkform: 'Form made', actstate: 'Activity archived or restored', team: 'Activity team', addtype: 'Extra certificate type', revoke: 'Certificate revoked or restored', formopen: 'Form closed or reopened', 'approve:ask': 'Approval requested', 'approve:ok': 'Certificates approved', 'approve:off': 'Approval withdrawn', designsave: 'Design saved', mailqueue: 'Certificates emailed', importrows: 'Excel import', restore: 'Restored from the trash', resend: 'Message resent', staffsave: 'Organizer account', mailstop: 'Sending stopped', mailtext: 'Message text', unmark: 'Attendance cancelled', designdel: 'Design deleted', orgsave: 'Organizer details'}, bkB: 'Change the people shown', stCheck: 'To check', stCheckNone: 'Nothing to check', stRevoked: 'Revoked certificates', stLogD: 'Operations made on this dashboard (the computer keeps its own).', stLogNone: 'No operations yet', trT: 'Trash', trD: 'What was deleted here or on the computer in the last 30 days. Restoring puts it back as it was; the computer takes it back at its next sync.',
     trNone: 'The trash is empty', trBack: 'Restore', trDone: 'Restored', trAct: x => 'Activity · ' + x.n + ' participant(s)', trPerson: x => 'Participant of “' + x.title + '”', imD: 'An Excel or CSV file, one row per person. An exported file corrects people by their number; any other row adds a present participant. Say what each column holds, then import.',
     imTpl: 'Download the template', imFamily: 'Family name first?', imFirst: 'First', imLast: 'Family', imBad: 'The file could not be read', imEmpty: 'The file is empty or has no header row', imSkip: '— not imported —', imGo: n => 'Import ' + n + ' row(s)',
     imNoName: 'Pick at least one column for the name', imNoT: n => `Rows not imported (${n})`,
     imNoD: 'The rest of the file is in. Correct these rows in your file, then import it again: people already on the list are not added twice.',
     imLine: 'Row', imWhy: 'Reason', imNo: {noname: 'No name', email: 'Email not written correctly: ', type: 'Unknown certificate type: ', dup: 'Already registered in this activity with this certificate type',
-      issued: 'Certificate already issued: correct the person in their window, the certificate follows'}, imCol: 'Column', imEx: 'Examples', imIs: 'Holds',
+      issued: 'Certificate already issued: correct the person in their window, the certificate follows', serial: 'Certificate number already used or not valid: ', held: 'A certificate already given needs an administrator’s approval first'}, imCol: 'Column', imEx: 'Examples', imIs: 'Holds',
     imDone: s => s.added + ' added, ' + s.updated + ' corrected' + (s.issued ? ', ' + s.issued + ' unchanged (certificate already issued)' : '') + (s.skipped ? ', ' + s.skipped + ' without a name skipped' : ''),
     imFields: {id: 'Number (exported file)', ticket: 'Card number', first_ar: 'First name in Arabic', last_ar: 'Last name in Arabic', full_ar: 'Full name in Arabic',
       first_lat: 'First name in Latin', last_lat: 'Last name in Latin', full_lat: 'Full name in Latin', gender: 'Gender', email: 'Email', phone: 'Phone',
-      cert_type: 'Certificate type', mention: 'Grade or title (under the name)', present: 'Present (yes/no)', attended: 'Sessions attended'}, prPopup: 'Allow the page to open a new window, then try again', prNoForm: 'Make the form first: each card’s code opens it', prList: 'Print this list as shown',
+      cert_type: 'Certificate type', mention: 'Grade or title (under the name)', present: 'Present (yes/no)', attended: 'Sessions attended', serial: 'Number of an old certificate', link: 'Link of the old certificate'}, prPopup: 'Allow the page to open a new window, then try again', prNoForm: 'Make the form first: each card’s code opens it', prList: 'Print this list as shown',
     smT: 'Final report', smInfo: 'The activity', smNums: 'The numbers', smByType: 'Certificates by type', smBySess: 'Attendance per session', smKind: 'Kind of activity',
     smOrg: 'Organizer', smDates: 'Dates', smHours: 'Duration', smPlace: 'Place', smReg: 'Registered', smPresent: 'Eligible attendees', smIssued: 'Certificates issued',
     smRevoked: 'Certificates revoked', smMailed: 'Emailed', smReview: 'Registrations to check', smCount: 'Count', smMade: d => 'Made on ' + d,
@@ -882,6 +884,7 @@ const T = {
     selfNo: 'Nobody changes their own role or closes their own account.', jStaff: 'Account', jMypw: 'Password', pendingReq: 'Account requests',
   },
 };
+Object.keys(T).forEach(l => Object.assign(T[l], DESK_T[l]));
 const ROLE = {viewer: 1, scanner: 1, organizer: 2, admin: 3, super: 4};
 const {el, svg, t} = UI, app = document.getElementById('app');
 // as el(): what is left out (null, false) is not drawn, and lists are spread (the browser's own would print "null")
@@ -1620,6 +1623,7 @@ async function showActivity(id, tab) {
         const r = await call('actcopy', {id: a.id}).catch(() => ({}));
         if (r.status === 'ok') { toast(t('cpDone')); location.hash = '#a' + r.id; } else toast(t('saveFail'));
       }}, ic('copy'), t('dupAct')),
+      el('button', {type: 'button', onclick: () => logSheet(a)}, ic('clock'), t('lgT')),
       can('admin') && live.length ? el('button', {type: 'button', className: 'danger', onclick: async () => {
         const reason = await ask(t('raAsk')(live.length), {ok: t('revokeAll'), danger: true, input: ''});
         if (!reason || !reason.trim()) return;
@@ -1735,9 +1739,9 @@ async function showActivity(id, tab) {
     const methods = el('div', {className: 'methods'},
       org ? method('board', t('mPhones'), code ? t('mPhonesCode')(code) : t(j.link ? 'mPhonesReady' : 'mPhonesNone'),
         () => { const close = sheet(el('div', {}, scanCard(a, j.link, j.code, () => { close(); reload(); }), el('div', {className: 'bar', style: 'margin-top:12px'}, btn(t('close'), () => close(), 'ghost')))); }) : null,
-      org ? method('folder', t('mUpload'), t('mUploadD')) : null,
+      org ? method('folder', t('mUpload'), t('mUploadD'), () => cardsSheet(a, people, reload)) : null,
       method('text', t('mNumbers'), t('mNumbersD'), () => { const close = sheet(numbers(() => close())); }),
-      org ? method('print', t('mSign'), t('mSignD')) : null);
+      org ? method('print', t('mSign'), t('mSignD'), () => signedSheet(a, people, reload)) : null);
     return [looks() ? sess && el('div', {className: 'card'}, sess) : el('div', {className: 'card'}, el('div', {className: 'sec-h'}, el('h2', {}, ic('check'), t('attT'))), sess, methods),
       peopleCard(),
       org ? el('div', {className: 'card'}, el('div', {className: 'bar'}, el('h2', {className: 'ch', style: 'margin:0'}, ic('people'), t('teamT')), el('span', {className: 'sp'}),
@@ -1756,12 +1760,8 @@ async function showActivity(id, tab) {
       const nums = [...new Set((ta.value.match(/T\d+-\d+|\d+/gi) || []).map(x => /^t/i.test(x) ? x.toUpperCase() : 'T' + a.id + '-' + x.padStart(3, '0')))];
       if (!nums.length) return ta.focus();
       go.disabled = true;
-      let done = 0;
-      for (const n of nums) {
-        const r = await call('mark', {id: a.id, ticket: n}).catch(() => ({}));
-        done += r.status === 'ok';
-        say.textContent = t('marking')(done, nums.length);
-      }
+      const done = await markKeys(a, nums.map(n => [n, a.session]));
+      if (done === null) { go.disabled = false; return toast(t('reqFail')); }
       toast(t('markedN')(done));
       const unknown = nums.filter(n => !known.has(n));
       if (unknown.length) { say.textContent = t('notReg') + unknown.join('، '); go.disabled = false; return; }
@@ -1839,7 +1839,7 @@ async function showActivity(id, tab) {
     f.value = first;
     draw();
     const docs = el('details', {className: 'menu'}, el('summary', {className: 'btn sec'}, t('more') + ' ▾'),
-      el('div', {className: 'items'}, btn(t('crewB'), () => crewSheet(a, reload), 'ghost'), btn(t('dSign'), () => printSign(a, people), 'ghost'), btn(t('prList'), () => printShown(a, shown, f.selectedOptions[0].textContent, org), 'ghost'),
+      el('div', {className: 'items'}, btn(t('crewB'), () => crewSheet(a, reload), 'ghost'), btn(t('bkB'), () => bulkSheet(a, shown, reload), 'ghost'), btn(t('dSign'), () => printSign(a, people), 'ghost'), btn(t('lsT'), () => listSheet(a, people, isPresent), 'ghost'), btn(t('prList'), () => printShown(a, shown, f.selectedOptions[0].textContent, org), 'ghost'),
         btn(t('dSummary'), () => printSummary(a, people, isPresent), 'ghost'), btn(t('dExport'), () => exportXlsx(a, people).catch(() => toast(t('reqFail'))), 'ghost')));
     const cols = [t('hereCol'), ...(cards ? [t('ticket')] : []), t('name'), t('certType'), t('cert'), ...(org ? [t('contact'), ''] : [])];
     return el('div', {className: 'card'},
@@ -1870,7 +1870,7 @@ async function showActivity(id, tab) {
   // 4. issuing and emailing: asked for here, carried out by the computer
   function issue() {
     const present = people.filter(isPresent);
-    const types = [...new Set([...a.types, ...people.map(p => p.type).filter(Boolean)])];
+    const types = [...new Set([...a.types, ...people.map(p => p.type).filter(Boolean)])], drawn = ((a.choices || {}).needs || {})[a.id] || {};  // the types whose design is ready
     const problems = persons.filter(problem).length, came = persons.filter(isPresent).length;
     const failed = live.filter(p => back(p) && Number(p.emailed) !== 1);
     const queued = live.filter(p => p.mail && p.mail.status === 'pending').length;
@@ -1892,9 +1892,10 @@ async function showActivity(id, tab) {
     if (org && jobList(j.jobs)) out.push(el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('sync'), t('reqT')), pcLine(j.pc), jobList(j.jobs)));
     out.push(el('div', {className: 'grid2'},
       el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('cert'), t('issueT')),
-        el('table', {style: 'margin-bottom:12px'}, el('tr', {}, ...['thType', 'thPresent', 'thTodo'].map(k => el('th', {textContent: t(k)}))),
+        el('table', {style: 'margin-bottom:12px'}, el('tr', {}, ...['thType', 'thPresent', 'thTodo', 'dsState'].map(k => el('th', {textContent: t(k)}))),
           ...types.map(x => el('tr', {}, el('td', {dir: 'auto', textContent: x}), el('td', {textContent: present.filter(p => (p.type || a.types[0]) === x).length}),
-            el('td', {textContent: present.filter(p => (p.type || a.types[0]) === x && !p.serial).length})))),
+            el('td', {textContent: present.filter(p => (p.type || a.types[0]) === x && !p.serial).length}),
+            el('td', {}, el('a', {href: '#a' + a.id + '/design', className: 'badge ' + (drawn[x] ? 'ok' : 'warn'), textContent: t(drawn[x] ? 'dsReady' : 'dsMiss')}))))),
         el('div', {className: 'card flat', style: 'margin:0 0 12px;padding:10px 12px'}, el('b', {style: 'font-size:14px', textContent: t('beforeT')}),
           check(!problems, problems ? t('chkProblems')(problems) : t('chkOk')),
           check(came > 0, t('chkPresent')(came))),
@@ -1903,12 +1904,7 @@ async function showActivity(id, tab) {
           const b = e.currentTarget, ps = issued.filter(p => !p.revoked && p.link);
           if (!await ask(t('refreshAsk')(ps.length), {ok: t('refreshB')})) return;
           b.disabled = true;
-          let ok = 0;
-          for (const [i, p] of ps.entries()) {
-            toast(t('wbRun')(i + 1, ps.length));
-            if (await redrawCert(a, p).catch(() => 'fail') === 'ok') ok++;
-          }
-          toast(t('wbDone')(ok, ps.length - ok));
+          await redrawAll(a, ps);
           b.disabled = false;
         }, 'sec')) : null),
       el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('mail'), t('mailT')),
@@ -1927,7 +1923,14 @@ async function showActivity(id, tab) {
           if (r.status === 'ok') { toast(t('mqOk')(r.queued)); return reload(); }
           toast(t(r.status === 'rules' ? 'wbRules' : 'reqFail'));
           b.disabled = false;
-        }}, ic('mail'), t('emailAsk')(todo)) : null, org ? btn(t('previewT'), async () => {  // in a tab of its own, as the participant sees it
+        }}, ic('mail'), t('emailAsk')(todo)) : null, org && queued ? btn(t('stStop'), async e => {
+          const b = e.currentTarget;
+          if (!await ask(t('stSure')(queued), {ok: t('stStop'), danger: true})) return;
+          b.disabled = true;
+          const r = await call('mailstop', {id: a.id}).catch(() => ({}));
+          toast(r.status === 'ok' ? t('stDone')(r.stopped) : t('reqFail'));
+          if (r.status === 'ok') reload(); else b.disabled = false;
+        }, 'ghost danger') : null, org ? btn(t('mxB'), () => mailText(a), 'sec') : null, org ? btn(t('previewT'), async () => {  // in a tab of its own, as the participant sees it
           const w = open('', '_blank');
           if (!w) return toast(t('prPopup'));
           const r = await call('mailpreview', {id: a.id}).catch(() => ({}));
@@ -1943,12 +1946,13 @@ async function showActivity(id, tab) {
           toast(t({ok: 'testSent', email: 'badEmail', busy: 'mailBusy', rules: 'wbRules'}[r.status] || 'reqFail'));
         }, 'ghost') : null),
         el('p', {className: 'muted', textContent: t('mailNote')}))));
+    if (org) out.push(certTable(a, people, {isPresent, back, reload}));
     out.push(el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('folder'), t('docsT')),
       el('div', {className: 'docgroups'},
         el('div', {}, el('h3', {}, ic('print'), t('gPrint')), doc('docAll', () => allCertificates(a, people)), byType(x => allCertificates(a, people, x)), doc('docSign', () => printSign(a, people)), doc('docSummary', () => printSummary(a, people, isPresent))),
         el('div', {}, el('h3', {}, ic('chat'), t('gChat')), doc('docReport', () => printRecipients(a, people)),
-          doc('docUndelivered', () => printShown(a, live.filter(back), t('docUndelivered'), true))),
-        el('div', {}, el('h3', {}, ic('sheet'), t('gArchive')), doc('docXlsx', () => exportXlsx(a, people)), doc('docZip', () => zip()), byType(x => zip(x)))),
+          doc('docUndelivered', () => printShown(a, live.filter(back), t('docUndelivered'), true)), doc('unX', () => undeliveredXlsx(a, live))),
+        el('div', {}, el('h3', {}, ic('sheet'), t('gArchive')), doc('docXlsx', () => exportXlsx(a, people)), doc('lsT', () => listSheet(a, people, isPresent)), doc('docZip', () => zip()), byType(x => zip(x)))),
       el('div', {className: 'links'}, gLink('folder', t('lFolder'), a.folder_id && 'https://drive.google.com/drive/folders/' + a.folder_id),
         gLink('sheet', t('lSheet'), a.sheet_id && 'https://docs.google.com/spreadsheets/d/' + a.sheet_id),
         el('a', {href: new URL('.', location.href).href, target: '_blank', rel: 'noopener'}, ic('verify'), t('lVerify')))));
@@ -2139,10 +2143,11 @@ const LIBS = {  // [address, its fingerprint: a file changed on the way is refus
   pdfjs: ['pdf.js/3.11.174/pdf.min.js', 'sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ=='],
   pdflib: ['pdf-lib/1.17.1/pdf-lib.min.js', 'sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=='],
   qr: ['qrcode-generator/1.4.4/qrcode.min.js', 'sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw=='],
-  xlsx: ['xlsx/0.18.5/xlsx.full.min.js', 'sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==']};
+  xlsx: ['xlsx/0.18.5/xlsx.full.min.js', 'sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA=='],
+  jsqr: ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx']};
 const libs = {};
 function lib(name) {  // a script from the CDN, loaded once, when a design is first opened
-  return libs[name] = libs[name] || new Promise((ok, bad) => document.head.append(el('script', {src: CDN + LIBS[name][0], integrity: LIBS[name][1], crossOrigin: 'anonymous', onload: ok, onerror: () => bad(new Error(name))})));
+  return libs[name] = libs[name] || new Promise((ok, bad) => document.head.append(el('script', {src: new URL(LIBS[name][0], CDN).href, integrity: LIBS[name][1], crossOrigin: 'anonymous', onload: ok, onerror: () => bad(new Error(name))})));
 }
 const FONT_FILES = ['Amiri-Regular.ttf', 'Amiri-Bold.ttf', 'IBMPlexSansArabic-Regular.ttf', 'IBMPlexSansArabic-Bold.ttf',
   'NotoNaskhArabic-Regular.ttf', 'NotoNaskhArabic-Bold.ttf', 'Tajawal-Regular.ttf', 'Tajawal-Bold.ttf'];
@@ -2293,7 +2298,7 @@ function qrImg(text, side, quiet) {  // a QR code as a picture that stays sharp 
 }
 
 // the document in a new tab, then the browser's print window; the tab opens before anything is awaited (pop-up blockers)
-async function printDoc(name, lang, css, build) {
+async function printDoc(name, lang, css, build, a) {  // a: its organizer's logo is fetched first (a.logo)
   const w = open('', '_blank');
   if (!w) return toast(t('prPopup'));
   const d = w.document, font = f => 'url(' + new URL(f, location.href).href + ')';
@@ -2315,8 +2320,10 @@ body {margin: 0; font-family: plex, sans-serif; color: #1b2433; background: #fff
 .ltr {direction: ltr; unicode-bidi: embed;}
 ` + css}));
   try {
-    await lib('qr');
+    const [logo] = await Promise.all([a ? logoOf(a) : '', lib('qr')]);
+    if (a) a.logo = logo;
     d.body.append(...[].concat(await build()));
+    await Promise.all([...d.images].filter(x => !x.complete).map(x => new Promise(ok => { x.onload = x.onerror = ok; })));
   } catch (e) {
     console.log('print', e);
     w.close();
@@ -2349,12 +2356,12 @@ function printTickets(a) {  // 14 cards per A4 sheet, each QR opens the form wit
       const s = 'T' + a.id + '-' + String(i).padStart(3, '0');
       pages[pages.length - 1].append(el('div', {className: 'tk'},
         el('div', {className: 'stub'}, qrImg(url(s), 72, 2), el('small', {textContent: P.t_ticket}), el('b', {textContent: s})),
-        el('div', {className: 'bd'}, el('div', {className: 'org', textContent: a.org || ''}), el('div', {className: 'ti', textContent: a.title}),
+        el('div', {className: 'bd'}, el('div', {className: 'org'}, a.logo ? el('img', {src: a.logo, alt: '', style: 'height:12pt;max-width:24pt;object-fit:contain;vertical-align:middle;margin-inline-end:4pt'}) : null, a.org || ''), el('div', {className: 'ti', textContent: a.title}),
           el('div', {className: 'dt', textContent: a.dates || ''}), el('div', {className: 'ln', textContent: P.t_name_ar}),
           el('div', {className: 'ln', textContent: P.t_name_lat}), el('div', {className: 'hint', textContent: a.t_hint || P.t_hint}))));
     }
     return pages;
-  });
+  }, a);
 }
 
 function printSign(a, people) {  // the signing sheet: a code on each row, a box per session (one box past 6 sessions)
@@ -2378,18 +2385,19 @@ td.nm {font: 10pt plex, sans-serif; color: #1b2433; text-align: start; padding: 
 tr:nth-child(even) td {background: #f4f7fa;}
 .ft {bottom: 16pt; font-size: 7.5pt; color: #7a8796; display: flex; justify-content: space-between; border-top: .6pt solid #d4d9e3; padding-top: 4pt;}`,
   () => Array.from({length: pages}, (_, k) => el('div', {className: 'pg'},
-    el('h1', {textContent: P.sign_title + ' — ' + a.title}), el('p', {className: 'sub', textContent: [a.org, a.dates].filter(Boolean).join(' · ')}),
+    a.logo ? el('img', {src: a.logo, alt: '', style: 'position:absolute;top:14pt;left:0;right:0;margin:auto;height:30pt;max-width:80pt;object-fit:contain'}) : null,
+    el('h1', {style: a.logo ? 'top:46pt' : null, textContent: P.sign_title + ' — ' + a.title}), el('p', {className: 'sub', style: a.logo ? 'top:70pt' : null, textContent: [a.org, a.dates].filter(Boolean).join(' · ')}),
     el('table', {}, el('colgroup', {}, ...widths.map(x => el('col', {style: 'width:' + x + 'pt'}))),
       el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {textContent: h})))),
       el('tbody', {}, ...rows.slice(k * per, (k + 1) * per).map(([code, name, ticket], i) => el('tr', {},
         el('td', {textContent: k * per + i + 1}), el('td', {className: 'qr'}, code ? qrImg(code, 26) : null),
         el('td', {className: 'nm', dir: 'auto', textContent: name}), el('td', {textContent: ticket}), ...Array.from({length: n}, () => el('td')))))),
-    el('div', {className: 'ft'}, el('span', {textContent: [a.org, a.title].filter(Boolean).join(' — ')}), el('span', {className: 'ltr', textContent: (k + 1) + ' / ' + pages})))));
+    el('div', {className: 'ft'}, el('span', {textContent: [a.org, a.title].filter(Boolean).join(' — ')}), el('span', {className: 'ltr', textContent: (k + 1) + ' / ' + pages})))), a);
 }
 
 function docPage(a, title, sub, ...body) {  // a flowing document (lists, report) in the organizer's colour
   const c = docColor(a);
-  return el('div', {className: 'doc'}, el('h1', {style: 'color:' + c, textContent: title}), el('p', {className: 'sub', textContent: sub}), ...body);
+  return el('div', {className: 'doc'}, a.logo ? el('img', {src: a.logo, alt: '', style: 'display:block;height:46pt;max-width:60%;object-fit:contain;margin:0 auto 4px'}) : null, el('h1', {style: 'color:' + c, textContent: title}), el('p', {className: 'sub', textContent: sub}), ...body);
 }
 function docTable(a, heads, rows, widths) {
   const c = docColor(a);
@@ -2406,14 +2414,14 @@ function printRecipients(a, people) {  // the valid certificates, with their lin
     el('span', {className: 'ltr', textContent: p.serial}), /^https:\/\//.test(p.link) ? el('a', {href: p.link, style: 'color:' + docColor(a), textContent: P.h_link}) : '']);
   printDoc('list-' + a.id, a.lang, DOC_CSS, () => docPage(a, P.list_title + ' — ' + a.title, [a.org, a.dates].filter(Boolean).join(' · '),
     iss.verify_url ? el('p', {className: 'sub ltr', textContent: iss.verify_url}) : null,
-    docTable(a, [P.h_no, P.h_name, P.h_serial, P.h_link], rows, [8, 50, 24, 18])));
+    docTable(a, [P.h_no, P.h_name, P.h_serial, P.h_link], rows, [8, 50, 24, 18])), a);
 }
 
 function printShown(a, shown, what, org) {  // the people's table as it is filtered on the screen, in the interface's language
   const rows = shown.map((p, i) => [i + 1, el('span', {className: 'ltr', textContent: p.ticket || ''}), pname(p), sessionsOf(p).length || Number(p.present) === 1 ? '✓' : '',
     p.type || a.cert_type || '', el('span', {className: 'ltr', textContent: p.serial || ''}), ...(org ? [el('span', {className: 'ltr', textContent: [p.email, p.phone].filter(Boolean).join(' · ')})] : [])]);
   printDoc('people-' + a.id, UI.lang, DOC_CSS, () => docPage(a, a.title, [a.org, a.dates, what + ' (' + shown.length + ')'].filter(Boolean).join(' · '),
-    docTable(a, ['#', t('ticket'), t('name'), t('hereCol'), t('certType'), t('cert'), ...(org ? [t('contact')] : [])], rows)));
+    docTable(a, ['#', t('ticket'), t('name'), t('hereCol'), t('certType'), t('cert'), ...(org ? [t('contact')] : [])], rows)), a);
 }
 
 function printSummary(a, people, present) {  // the final report, as the computer's summary.pdf (without the form's answers)
@@ -2431,7 +2439,7 @@ function printSummary(a, people, present) {  // the final report, as the compute
       [t('smReview'), persons.filter(p => quality(p).length).length]]),
     ...sec(t('smByType'), [t('certType'), t('smCount')], Object.entries(types).sort((x, y) => y[1] - x[1])),
     ...(a.sessions > 1 ? sec(t('smBySess'), ['', t('smCount')], Array.from({length: a.sessions}, (_, i) =>
-      [t('sessionN')(i + 1), pct(persons.filter(p => sessionsOf(p).includes(i + 1)).length, n)])) : [])));
+      [t('sessionN')(i + 1), pct(persons.filter(p => sessionsOf(p).includes(i + 1)).length, n)])) : [])), a);
 }
 
 // ---------- Excel: the people's table out (the app's export columns, so either side reads it back) and in ----------
@@ -2441,7 +2449,7 @@ const XL_COLS = [['id', 'المعرف (لا تغيّره)'], ['ticket', 'رقم 
   ['link', 'رابط الشهادة'], ['verify_link', 'رابط التحقق'], ['emailed', 'أُرسل البريد'], ['mail_note', 'حالة البريد'], ['attended', 'الحصص المحضورة'],
   ['registered', 'وقت التسجيل'], ['seen_at', 'وقت تأكيد الحضور']];  // as the app's XL_COLS
 const TEMPLATE_COLS = ['gender', 'cert_type', 'mention', 'present', 'phone', 'email'], TEMPLATE_LABELS = {gender: 'الجنس (ذكر/أنثى)', mention: 'الميزة أو الصفة تحت الاسم'};  // after the names; as the app's
-const IM_FIELDS = ['id', 'ticket', 'first_ar', 'last_ar', 'full_ar', 'first_lat', 'last_lat', 'full_lat', 'gender', 'email', 'phone', 'cert_type', 'mention', 'present', 'attended'];
+const IM_FIELDS = ['id', 'ticket', 'first_ar', 'last_ar', 'full_ar', 'first_lat', 'last_lat', 'full_lat', 'gender', 'email', 'phone', 'cert_type', 'mention', 'present', 'attended', 'serial', 'link'];
 
 function saveXlsx(name, sheets) {  // [[sheet name, rows]] as a file the browser downloads; text stays text (never a formula)
   const wb = XLSX.utils.book_new();
@@ -2549,7 +2557,8 @@ function importSheet(a, close, reload) {
     if (rows.length < 2) { say.textContent = t('imEmpty'); return; }
     const head = rows[0], qs = a.questions || [], F = t('imFields');
     const exact = {};
-    XL_COLS.forEach(([k, l]) => { if (IM_FIELDS.includes(k)) exact[l] = exact[k] = exact[TEMPLATE_LABELS[k] || l] = k; });
+    const mine = head.some(h => h === XL_COLS[0][1] || h === 'id');  // this activity's own list, exported then corrected: its numbers are known already
+    XL_COLS.forEach(([k, l]) => { if (IM_FIELDS.includes(k) && !(mine && ['serial', 'link'].includes(k))) exact[l] = exact[k] = exact[TEMPLATE_LABELS[k] || l] = k; });
     qs.forEach(q => { exact[q.title] = 'x:' + q.key; });
     const taken = new Set(), map = head.map(h => h.replace(/ \*$/, '')).map(h => exact[h] && !taken.has(exact[h]) ? (taken.add(exact[h]), exact[h]) : null);
     head.forEach((h, i) => { if (map[i] === null) taken.add(map[i] = guessField(h, rows.slice(1, 6).map(r => r[i] || '').filter(Boolean), taken)); });
@@ -2845,9 +2854,7 @@ async function allCertificates(a, people, type) {  // every valid certificate (o
     const src = await PDFLib.PDFDocument.load(unb64(r.pdf));
     (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg));
   }
-  const url = URL.createObjectURL(new Blob([await out.save()], {type: 'application/pdf'}));
-  el('a', {href: url, download: 'certificates-' + a.id + (type ? '-' + type : '') + '.pdf'}).click();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  savePdf(await out.save(), 'certificates-' + a.id + (type ? '-' + type : '') + '.pdf');
 }
 
 // its organizer wants an administrator's approval before certificates are issued, and this account is not one (the server's held)
@@ -2870,12 +2877,7 @@ function webIssue(a, todo, reload) {  // the present people without a certificat
   if (!todo.length) return box;
   let missingRules = false;
   (async () => {
-    const designs = {}, types = [...new Set(todo.map(p => p.type || a.cert_type))];
-    for (const ty of types) {
-      const r = await withPictures(await call('designget', {id: a.id, type: ty}).catch(() => ({})));
-      const ready = r.status === 'ok' && r.file && ['name', 'name_ar', 'name_lat'].some(k => r.layout && r.layout[k]);
-      designs[ty] = ready ? {bytes: unb64(r.file), layout: r.layout} : null;
-    }
+    const types = [...new Set(todo.map(p => p.type || a.cert_type))], designs = await designsOf(a, types);
     // the computer publishes how certificates print (titles, the verification address): never issue without it
     const go = ((a.choices || {}).issue || {}).verify_url ? todo.filter(p => designs[p.type || a.cert_type]) : [];
     if (!((a.choices || {}).issue || {}).verify_url) missingRules = true;
@@ -2885,20 +2887,10 @@ function webIssue(a, todo, reload) {  // the present people without a certificat
     run.onclick = async () => {
       if (!await ask(t('wbSure')(go.length), {ok: t('sgIssue')})) return;
       run.disabled = true; bar.hidden = false;
-      if (a.approve && a.approval === 'asked') await call('approve', {id: a.id, op: 'ok'}).catch(() => 0);  // an administrator issuing them all is the answer
-      const guard = e => { e.preventDefault(); e.returnValue = t('wbLeave'); };
-      addEventListener('beforeunload', guard);
-      let ok = 0, bad = 0;
-      for (const [i, p] of go.entries()) {
-        state.textContent = t('wbRun')(i + 1, go.length);
-        try {
-          await issueOne(a, p, designs[p.type || a.cert_type]);
-          ok++;
-        } catch (e) { bad++; console.log('issue', p.uid, e); }
-        bar.firstChild.style.width = Math.round(100 * (i + 1) / go.length) + '%';
-      }
-      removeEventListener('beforeunload', guard);
-      toast(t('wbDone')(ok, bad));
+      toast(t('wbDone')(...await issueAll(a, go, designs, (i, n) => {
+        state.textContent = t('wbRun')(i + 1, n);
+        bar.firstChild.style.width = Math.round(100 * i / n) + '%';
+      })));
       reload();
     };
     box.replaceChildren(el('h2', {className: 'ch'}, ic('cert'), t('wbT')), el('p', {className: 'muted', textContent: t('wbD')}),
@@ -3008,7 +3000,7 @@ function designStudio(a, people, reload) {
     const fileIn = el('input', {type: 'file', accept: '.pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg', hidden: true, onchange: e => upload(e.target.files[0])});
     const head = el('div', {className: 'bar', style: 'margin-bottom:10px'}, el('h2', {className: 'ch', style: 'margin:0'}, ic('award'), t('designT')), picker, el('span', {className: 'sp'}),
       fileIn, btn(t(pdfBytes ? 'dzReplace' : 'dzUpload'), () => fileIn.click(), pdfBytes ? 'ghost' : ''));
-    if (!pdfBytes) { box.replaceChildren(head, el('p', {className: 'muted', textContent: t('dzNone')})); return; }
+    if (!pdfBytes) { head.append(btn(t('dcT'), () => copyDesign(a, type, false, load), 'sec')); box.replaceChildren(head, el('p', {className: 'muted', textContent: t('dzNone')})); return; }
     await lib('pdfjs');
     const doc = await pdfjsLib.getDocument({data: pdfBytes.slice()}).promise, pg = await doc.getPage(1), vp = pg.getViewport({scale: 1}), page = [vp.width, vp.height];
     const scale = Math.min(4, 1800 / page[0]), background = el('canvas', {width: Math.round(page[0] * scale), height: Math.round(page[1] * scale)});
@@ -3024,7 +3016,14 @@ function designStudio(a, people, reload) {
       picIn.click();
     });
     const root = el('div', {}), values = certValues(a, sample, Object.fromEntries((a.questions || []).map(q => ['x:' + q.key, q.title])));
-    head.append(btn(t('pzB'), () => presetsSheet(page, layout, (a.questions || []).map(q => q.key), lay => studio.set(lay)), 'ghost'),
+    head.append(el('details', {className: 'menu'}, el('summary', {className: 'btn sec'}, t('more') + ' ▾'), el('div', {className: 'items'},
+        btn(t('dsPdf'), async () => { await lib('pdflib'); savePdf(await certificatePdf(pdfBytes, layout, values), 'sample-' + a.id + '.pdf'); }, 'ghost'), btn(t('dcT'), () => copyDesign(a, type, true, load), 'ghost'),
+        btn(t('dsDel'), async () => {
+          if (!await ask(t('dsDelAsk'), {ok: t('dsDel'), danger: true})) return;
+          if ((await call('designdel', {id: a.id, type}).catch(() => ({}))).status !== 'ok') return toast(t('saveFail'));
+          layout = {};
+          load();
+        }, 'ghost danger'))), btn(t('pzB'), () => presetsSheet(page, layout, (a.questions || []).map(q => q.key), lay => studio.set(lay)), 'ghost'),
       el('button', {type: 'button', className: 'btn', onclick: save}, ic('check'), t('saveB')));
     box.replaceChildren(head, el('p', {className: 'hint', style: 'margin:0 0 8px', textContent: t('dzHow')}), root, picIn);
     const studio = Studio({root, lang: UI.lang, page, layout, names, background, addImage, fonts: FONT_FILES.map(f => [f, f.replace('.ttf', '')]),
@@ -3341,7 +3340,7 @@ async function showStats() {  // the platform's statistics page, over the activi
         j.log && j.log.length ? el('div', {className: 'tablewrap'}, el('table', {className: 'cards'}, el('tbody', {}, ...j.log
           .filter(l => !l.id || acts.some(a => a.id === l.id)).map(l => el('tr', {},
             el('td', {className: 'muted', style: 'white-space:nowrap', textContent: when(l.at)}), el('td', {dir: 'auto', textContent: l.by}),
-            el('td', {}, el('b', {textContent: t('opNames')[l.action + ':' + (l.detail.match(/op=(\w+)/) || [])[1]] || t('opNames')[l.action] || l.action})),
+            el('td', {}, el('b', {textContent: opName(l)})),
             el('td', {className: 'c-name'}, l.id ? el('a', {href: '#a' + l.id, dir: 'auto', textContent: l.title}) : null)))))) : el('p', {className: 'empty', textContent: t('stLogNone')})));
   }
   [fy, fk, fo].forEach(x => x.addEventListener('input', draw));
@@ -3363,6 +3362,15 @@ async function showOrg(tab) {  // «الجهة»: the organizers one runs, and f
     const color = el('input', {type: 'color', value: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '#0b3b5c', style: 'width:64px;height:40px;padding:2px'});
     const arch = boss && o ? el('input', {type: 'checkbox', checked: !!v.archived}) : null;
     const appr = typeof v.approve === 'boolean' ? el('input', {type: 'checkbox', checked: v.approve}) : null;  // said by a server that keeps it
+    let logo;  // undefined: as it is; '': taken off; else the new one's PNG
+    const face = el('div', {className: 'bar', style: 'margin-top:12px'}), pic = el('input', {type: 'file', accept: 'image/png,image/jpeg', hidden: true, onchange: async () => {
+      const p = await pngOf(pic.files[0]).catch(() => toast(t('dzPicBad')));
+      if (p) { logo = p.data; showLogo(); }
+      pic.value = '';
+    }});
+    const showLogo = () => face.replaceChildren(pic, logo ? el('img', {src: 'data:image/png;base64,' + logo, alt: '', style: 'height:44px;max-width:150px;object-fit:contain'}) : null,
+      btn(t(logo || (v.logo && logo !== '') ? 'lgSwap' : 'lgAdd'), () => pic.click(), 'sec'), logo || (v.logo && logo !== '') ? btn(t('lgOff'), () => { logo = ''; showLogo(); }, 'ghost danger') : null, el('span', {className: 'hint', textContent: t('lgHint')}));
+    if (typeof v.logo === 'boolean') showLogo();
     const save = btn(t(o ? 'saveRow' : 'ogAdd'), async e => {
       const b = e.currentTarget;
       b.disabled = true;
@@ -3370,9 +3378,10 @@ async function showOrg(tab) {  // «الجهة»: the organizers one runs, and f
       if (!f.code.disabled) data.code = f.code.value;
       if (arch) data.archived = arch.checked;
       if (appr) data.approve = appr.checked;
+      if (logo !== undefined) data.logo = logo;
       const r = await call('orgsave', {id: o ? o.id : '', data}).catch(() => ({}));
       b.disabled = false;
-      if (r.status === 'ok') { toast(t('ogSaved')); return showOrg(tab); }
+      if (r.status === 'ok') { Object.keys(logos).forEach(k => delete logos[k]); toast(t('ogSaved')); return showOrg(tab); }
       toast(t('ogErr')[r.status] || t('saveFail'));
     }, o ? 'sec' : '');
     return el('details', {className: 'card', open: !boss && s.orgs.length === 1}, el('summary', {}, el('b', {dir: 'auto', textContent: o ? v.name_ar : '+ ' + t('ogNew')}),
@@ -3383,7 +3392,7 @@ async function showOrg(tab) {  // «الجهة»: the organizers one runs, and f
       v.issued ? el('p', {className: 'hint', textContent: t('ogCodeFixed')}) : null,
       appr ? el('label', {className: 'row', style: 'gap:8px;margin-top:8px'}, appr, t('ogApprove')) : null,
       arch ? el('label', {className: 'row', style: 'gap:8px;margin-top:8px'}, arch, t('ogArch')) : null,
-      el('div', {className: 'bar', style: 'margin-top:12px'}, save, el('span', {className: 'hint', textContent: t('ogLogo')})));
+      face, el('div', {className: 'bar', style: 'margin-top:12px'}, save));
   };
   const parts = {orgs: ['orgsT', ...s.orgs.map(orgCard)]};  // a part: its title, then what it holds
   let save = null;
@@ -3393,6 +3402,7 @@ async function showOrg(tab) {  // «الجهة»: the organizers one runs, and f
     const kinds = el('textarea', {rows: 4, dir: 'auto', value: S.kinds}), types = el('textarea', {rows: 5, dir: 'auto', value: S.cert_types});
     const lang = select([['ar', t('langAr')], ['fr', t('langFr')], ['en', t('langEn')]], S.default_lang);
     const tickets = el('input', {type: 'number', min: 0, max: 2000, value: S.default_tickets});
+    const digits = el('input', {type: 'number', min: 3, max: 8, value: S.serial_digits}), months = el('input', {type: 'number', min: 0, max: 240, value: S.retention_months});
     const box = on => el('input', {type: 'checkbox', checked: on}), civ = box(S.civ_on_cert !== '0'), attach = box(S.mail_attach !== '0');
     let tl = 'ar';
     const tbox = el('div', {className: 'form'});
@@ -3404,6 +3414,7 @@ async function showOrg(tab) {  // «الجهة»: the organizers one runs, and f
     const go = btn(t('setSave'), async () => {
       go.disabled = true;
       const r = await call('settingssave', {data: {kinds: kinds.value, cert_types: types.value, default_lang: lang.value, default_tickets: tickets.value,
+        ...(S.serial_digits == null ? {} : {serial_digits: digits.value, retention_months: months.value}),
         civ_on_cert: civ.checked, mail_attach: attach.checked, texts,
         templates: tpls.map(x => ({id: x.id, name: x.name.value, questions: x.qs.map(q => q.read())}))}}).catch(() => ({}));
       go.disabled = false;
@@ -3421,7 +3432,8 @@ async function showOrg(tab) {  // «الجهة»: the organizers one runs, and f
     drawTpls();
     const intro = key => el('p', {className: 'muted', style: 'margin-top:0', textContent: t(key)});
     parts.lists = ['setT', el('div', {className: 'card form'}, intro('setD'), labelled(t('setKinds'), kinds), labelled(t('setTypes'), types), el('p', {className: 'hint', textContent: t('setTypesD')}),
-      el('div', {className: 'grid2'}, labelled(t('setLang'), lang), labelled(t('setTickets'), tickets)),
+      el('div', {className: 'grid2'}, labelled(t('setLang'), lang), labelled(t('setTickets'), tickets),
+        ...(S.serial_digits == null ? [] : [labelled(t('stDigits'), digits), labelled(t('stKeep'), months)])),
       el('label', {className: 'row'}, civ, t('setCiv')), el('label', {className: 'row'}, attach, t('setAttach')))];
     parts.forms = ['tplT', el('div', {className: 'card'}, intro('tplD'), tplBox)];
     parts.texts = ['setTexts', el('div', {className: 'card form'}, intro('setTextsD'), seg, tbox)];
