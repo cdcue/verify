@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b3b5c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-is/rpgXRRiMdDj8wk/853WQdJQW7wAPcFUXuCn4JVFw=' https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-TgyTxSvu3d2lQjp4FWn2dCO9pXuvQPxo7lqHhzBLwl8=' https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>التسجيل · منصة الشواهد</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b3b5c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23d9a441' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -126,7 +126,9 @@ const T = {
 
 const EXEC = 'https://script.google.com/macros/s/AKfycbyhQdedASgHUcB7vIZ6mAtgzy1fo6TFTa0bGybYmjnnU5JV79VRCzwudv8wMSJnL71i/exec';
 const {el, t} = UI, app = document.getElementById('app');
-const [AID, KEYC] = (new URLSearchParams(location.search).get('r') || '').split('-');
+// ?r=20-KEY, or ?r=20.f1-KEY for one of its forms for some people only; ?t=T20-012: opened by the code of a printed card
+const [AID, KEYC] = (new URLSearchParams(location.search).get('r') || '').split('-'), [ID, FORM] = AID.split('.');
+const CARD = new URLSearchParams(location.search).get('t') || '';
 const STORE = 'shawahid-reg-' + AID, INFO = 'shawahid-reginfo-' + AID;
 const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* this phone keeps nothing: the page still works while open */ } };
@@ -144,7 +146,7 @@ if (location.hash) history.replaceState(null, '', location.pathname + location.s
 const kept = regs.length > 0;  // read before this visit's own registrations
 
 async function call(action, extra) {
-  const r = await fetch(EXEC, {method: 'POST', credentials: 'omit', body: JSON.stringify(Object.assign({action, a: AID, k: KEYC}, extra))});
+  const r = await fetch(EXEC, {method: 'POST', credentials: 'omit', body: JSON.stringify(Object.assign({action, a: ID, f: FORM, k: KEYC}, extra))});
   return r.json();
 }
 const show = (...kids) => app.replaceChildren(...kids.filter(Boolean));
@@ -154,7 +156,7 @@ const nameOf = (d, lang) => (lang === 'ar' ? [[d.first_ar, d.last_ar], [d.first_
   .map(p => p.filter(Boolean).join(' ')).find(Boolean) || '';
 // made here: valid at once; the name inside (UTF-8, base64url: plain letters any scanner reads) is shown even with no connection
 const b64url = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const codeOf = r => 'R' + AID + '.' + r.uid + '.' + b64url(r.name.slice(0, 40));
+const codeOf = r => 'R' + ID + '.' + r.uid + '.' + b64url(r.name.slice(0, 40));
 const numOf = ticket => (ticket || '').replace(/^T/, '');
 // the same page in Safari (x-safari-: iOS 17 and later, undocumented by Apple), the codes in the # without their pictures
 const toSafari = () => 'x-safari-' + location.origin + location.pathname + location.search + '#k=' + b64url(JSON.stringify(regs.map(({qr, qrFor, ...r}) => r)));
@@ -181,7 +183,7 @@ async function sendPending() {
   let changed = false, soon = false;
   try {
     for (const r of regs.filter(x => !x.ok && !x.refused)) {
-      const j = await call('reg', {uid: r.uid, data: r.data, hp: r.hp || ''});
+      const j = await call('reg', {uid: r.uid, data: r.data, hp: r.hp || '', t: r.card});
       if (j.status === 'ok') {
         if (j.uid && j.uid !== r.uid) Object.assign(r, {uid: j.uid, again: true, name: j.name || r.name});  // registered before: their own code
         Object.assign(r, {ok: true, ticket: j.ticket});  // its own name kept (the activity's language): the code drawn stays the same
@@ -246,14 +248,14 @@ function showHere(r) {
     el('div', {className: 'name', dir: 'auto', textContent: r.name}),
     info ? el('p', {className: 'act', dir: 'auto', textContent: info.title}) : null, info && intro() ? el('p', {className: 'hint', dir: 'auto', style: 'margin:0', textContent: intro()}) : null,
     r.ticket ? el('div', {style: 'margin-top:10px'}, el('div', {className: 'hint', textContent: t('number')}), el('div', {className: 'num', textContent: numOf(r.ticket)})) : null,
-    el('p', {className: 'state ok', textContent: next ? t('hereNext') : t('hereThanks')}),
+    el('p', {className: 'state ok', textContent: next ? t('hereNext') : info && rule(info, 'email') === 'hide' ? '' : t('hereThanks')}),
     el('div', {className: 'btns'}, next ? el('button', {className: 'btn ghost', type: 'button', textContent: t('showMine'), onclick: () => { codeAnyway = r; showTicket(r); }}) : null,
       el('button', {className: 'btn ghost', type: 'button', textContent: t('another'), onclick: () => form()})))));
 }
 
 // ---------- taken back by its holder, before they come: the phone they registered with confirms it (others see the code on the screen) ----------
 function undoing(r) {
-  if (!r.ok || r.seenIn || !info || !info.cancel) return '';  // info.cancel: a server that knows how
+  if (!r.ok || r.seenIn || r.noPhone || !info || !info.cancel) return '';  // info.cancel: a server that knows how, and a form that asks for the phone
   const say = el('p', {className: 'err', role: 'alert'}), go = el('button', {className: 'btn ghost sm', type: 'button', textContent: t('undo'), onclick: () => undo(r, go, say)});
   return el('div', {style: 'margin-top:12px'}, go, say);
 }
@@ -290,7 +292,7 @@ async function showTicket(r) {
       el('div', {className: 'btns'}, el('button', {className: 'btn', type: 'button', textContent: t('saveImg'), onclick: () => picture(r, img, saved)}),
         el('button', {className: 'btn ghost', type: 'button', textContent: t('another'), onclick: () => form()})), saved,
       el('div', {className: 'ioskeep'}, IOS && !kept ? [el('p', {className: 'hint', textContent: t('ios')}),
-        el('a', {className: 'btn', href: toSafari(), textContent: t('safari')})] : [], el('p', {className: 'hint', textContent: t('lost')}), undoing(r)))));
+        el('a', {className: 'btn', href: toSafari(), textContent: t('safari')})] : [], refind() ? el('p', {className: 'hint', textContent: t('lost')}) : '', undoing(r)))));
   if (!drawn) img.src = await qrUrl(r).catch(() => '');
 }
 
@@ -320,7 +322,7 @@ function picture(r, img, box) {  // the code, the name, the number and the activ
   x.fillStyle = '#0b3b5c'; x.fillRect(0, 960, W, 20);
   const url = c.toDataURL('image/png');
   box.replaceChildren(el('p', {className: 'hint', textContent: t('longPress')}), el('img', {src: url, alt: t('yourCode')}));
-  c.toBlob(b => keepPicture(b, 'code-' + AID + '-' + numOf(r.ticket || r.uid.slice(0, 6)) + '.png'), 'image/png');
+  c.toBlob(b => keepPicture(b, 'code-' + ID + '-' + numOf(r.ticket || r.uid.slice(0, 6)) + '.png'), 'image/png');
 }
 
 // the form's description without its last paragraph (the paper card's instructions) and its empty dashes: who, when
@@ -334,6 +336,9 @@ const tw = x => { const y = info && info.tr && info.tr[UI.lang] && info.tr[UI.la
 const FIXED = ['gender', 'first_ar', 'last_ar', 'first_lat', 'last_lat', 'phone', 'email'];
 const early = () => ({status: 'ok', early: true, lang: UI.lang, questions: [], male: t('male'), female: t('female'),
   labels: Object.fromEntries(FIXED.map(k => [k, t('q_' + k)]))});
+// what the form does with a box: 'req' (its star), 'opt' or 'hide' (first_ar and last_ar: the box name_ar)
+const rule = (I, k) => (I.fields || {})[/^(first|last)_/.test(k) ? 'name_' + k.split('_')[1] : k] || 'req';
+const refind = () => !info || !info.fields || rule(info, 'phone') !== 'hide';  // a code is found again by the phone
 // a partner's own link (?p=q1.2): that question's second choice already picked
 const [PICK_Q, PICK_N] = (new URLSearchParams(location.search).get('p') || '').split('.');
 function form(fill, say) {  // fill: a registration's answers put back in (its choice was full), with what to say
@@ -347,12 +352,13 @@ function form(fill, say) {  // fill: a registration's answers put back in (its c
   }
   const focus = (document.activeElement || {}).name;
   const I = info || early();  // the activity's form, or the fixed questions until it comes
-  if (I.status !== 'ok') return show(card(el('p', {textContent: t(I.status === 'full' ? 'fullAll' : 'closed')})), card(regs.length
-    ? el('button', {className: 'btn', type: 'button', textContent: t('yourCode'), onclick: () => showTicket(regs[0])})
-    : el('button', {className: 'btn ghost', type: 'button', style: 'width:100%', textContent: t('already'), onclick: findForm})));
+  if (I.status !== 'ok') return show(card(el('p', {textContent: t(I.status === 'full' ? 'fullAll' : 'closed')})), regs.length
+    ? card(el('button', {className: 'btn', type: 'button', textContent: t('yourCode'), onclick: () => showTicket(regs[0])}))
+    : refind() && card(el('button', {className: 'btn ghost', type: 'button', style: 'width:100%', textContent: t('already'), onclick: findForm})));
   const L = I.labels, inputs = {}, err = el('p', {className: 'err', role: 'alert'});
-  const fld = (k, props, req) => { const i = el('input', Object.assign({name: k}, props)); inputs[k] = i;
-    return el('label', {className: 'fld'}, el('span', {dir: 'auto'}, tw(L[k]), req ? el('span', {className: 'req', textContent: ' *'}) : null), i); };
+  const star = k => rule(I, k) === 'req' ? el('span', {className: 'req', textContent: ' *'}) : null;
+  const fld = (k, props) => { if (rule(I, k) === 'hide') return null; const i = el('input', Object.assign({name: k}, props)); inputs[k] = i;
+    return el('label', {className: 'fld'}, el('span', {dir: 'auto'}, tw(L[k]), star(k)), i); };
   const gender = el('div', {className: 'opts'}, ...[['m', I.male], ['f', I.female]].map(([v, x]) => el('label', {}, el('input', {type: 'radio', name: 'gender', value: v}), tw(x))));
   const left = (q, o) => { const i = q.options.indexOf(o), cap = (q.limits || [])[i]; return cap ? cap - (((I.taken || {})[q.key] || {})[o] || 0) : Infinity; };
   const mark = (q, o) => { const n = left(q, o); return n <= 0 ? ' — ' + t('full') : n <= 10 ? ' — ' + t('left').replace('{n}', n) : ''; };
@@ -373,9 +379,9 @@ function form(fill, say) {  // fill: a registration's answers put back in (its c
   const go = el('button', {className: 'btn', type: 'submit', textContent: I.early ? t('moreQs') : t('send'), style: 'width:100%', disabled: !!I.early});
   const f = el('form', {className: 'reg', noValidate: true}, !I.early && intro() ? el('p', {className: 'desc', dir: 'auto', textContent: intro()}) : null,
     I.closes_at ? el('p', {className: 'desc', textContent: t('until').replace('{d}', UI.fmtDate(new Date(I.closes_at), {dateStyle: 'full', timeStyle: 'short'}))}) : null,
-    el('div', {className: 'grid2'}, fld('first_ar', {dir: 'rtl'}, 1), fld('last_ar', {dir: 'rtl'}, 1), fld('first_lat', {dir: 'ltr'}, 1), fld('last_lat', {dir: 'ltr'}, 1)),
-    el('div', {className: 'fld'}, el('span', {dir: 'auto'}, tw(L.gender), el('span', {className: 'req', textContent: ' *'})), gender),
-    fld('phone', {type: 'tel', dir: 'ltr', inputMode: 'tel', autocomplete: 'tel'}, 1), fld('email', {type: 'email', dir: 'ltr', autocomplete: 'email'}, 1),
+    el('div', {className: 'grid2'}, fld('first_ar', {dir: 'rtl'}), fld('last_ar', {dir: 'rtl'}), fld('first_lat', {dir: 'ltr'}), fld('last_lat', {dir: 'ltr'})),
+    rule(I, 'gender') === 'hide' ? null : el('div', {className: 'fld'}, el('span', {dir: 'auto'}, tw(L.gender), star('gender')), gender),
+    fld('phone', {type: 'tel', dir: 'ltr', inputMode: 'tel', autocomplete: 'tel'}), fld('email', {type: 'email', dir: 'ltr', autocomplete: 'email'}),
     ...qs, I.early ? el('p', {className: 'hint', textContent: t('moreQs')}) : null, el('div', {className: 'hp', ariaHidden: 'true'}, hp), go, err);
   const answered = n => typed.some(([m, ty, v, on]) => m === n && (['radio', 'checkbox'].includes(ty) ? on : v));
   const pq = !fill && !answered('x_' + PICK_Q) && I.questions.find(q => q.key === PICK_Q), pick = pq && pq.options[Number(PICK_N) - 1];
@@ -405,10 +411,12 @@ function form(fill, say) {  // fill: a registration's answers put back in (its c
       d.x[q.key] = q.type === 'checkbox' ? vals.filter(Boolean) : vals.filter(Boolean)[0] || '';
       if (q.required && !vals.filter(Boolean).length) { err.textContent = tw(q.title) + ' — ' + t('required'); return; }
     }
-    const missing = ['first_ar', 'last_ar', 'first_lat', 'last_lat', 'phone', 'email'].find(k => !d[k]);
-    if (missing || !d.gender) { err.textContent = tw(missing ? L[missing] : L.gender) + ' — ' + t('required'); return (missing ? inputs[missing] : f.querySelector('input[name=gender]')).focus(); }
-    if (!/^[!-?A-~]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(d.email)) { err.textContent = t('badEmail'); return inputs.email.focus(); }
-    const r = {uid: newUid(), name: nameOf(d, I.lang), data: d, hp: hp.value, ok: false, at: Date.now()};
+    const missing = ['first_ar', 'last_ar', 'first_lat', 'last_lat', 'phone', 'email', 'gender'].find(k => !d[k] && rule(I, k) === 'req');
+    if (missing) { err.textContent = tw(L[missing]) + ' — ' + t('required'); return (inputs[missing] || f.querySelector('input[name=gender]')).focus(); }
+    if (!nameOf(d, I.lang)) { err.textContent = t('nameMissing'); return; }
+    if (d.email && !/^[!-?A-~]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(d.email)) { err.textContent = t('badEmail'); return inputs.email.focus(); }
+    const r = {uid: newUid(), name: nameOf(d, I.lang), data: d, hp: hp.value, ok: false, at: Date.now(), noPhone: !d.phone,
+      card: CARD && !regs.some(x => x.card === CARD) ? CARD : undefined};  // the printed card in their hand: its number, once
     regs.unshift(r);
     save(STORE, regs);
     showTicket(r);  // the code at once; the registration leaves behind it
@@ -418,7 +426,7 @@ function form(fill, say) {  // fill: a registration's answers put back in (its c
   const mine = regs.length ? card(el('p', {className: 'hint', style: 'margin:0 0 10px', textContent: t('onPhone')}),
     ...regs.map(r => el('button', {className: 'btn ghost', type: 'button', style: 'width:100%;margin-top:6px', onclick: () => showTicket(r)},
       t('yourCode') + ': ', el('bdi', {textContent: r.name || r.ticket || ''})))) : null;
-  show(mine, card(f), card(el('button', {className: 'btn ghost', type: 'button', style: 'width:100%', textContent: t('already'), onclick: findForm})));
+  show(mine, card(f), refind() ? card(el('button', {className: 'btn ghost', type: 'button', style: 'width:100%', textContent: t('already'), onclick: findForm})) : null);
   if (focus && f.elements[focus] && f.elements[focus].focus) f.elements[focus].focus();
 }
 
@@ -443,22 +451,24 @@ function findForm() {  // a new phone, a cleared browser: the code again by phon
 }
 
 async function start() {
-  if (!/^\d+$/.test(AID || '') || !KEYC) return show(card(el('p', {textContent: t('bad')})));
-  document.getElementById('actTitle').textContent = info ? info.title : t('title');
-  if (regs.length) showTicket(regs[0]); else form();  // the kept questions, or the fixed ones: at once
+  const titled = () => { document.getElementById('actTitle').textContent = info ? info.title + (info.form ? ' — ' + info.form : '') : t('title'); };
+  const mine = CARD ? regs.find(x => x.card === CARD || x.ticket === CARD) : regs[0];  // this card's own registration
+  if (!/^\d+(\.f\d+)?$/.test(AID || '') || !KEYC) return show(card(el('p', {textContent: t('bad')})));
+  titled();
+  if (mine) showTicket(mine); else form();  // the kept questions, or the fixed ones: at once
   const had = info;
   try {  // the activity's questions, kept on the phone for the next visit
     const j = await call('reginfo');
     if (j.status === 'missing') { info = null; save(INFO, null); return regs.length ? null : show(card(el('p', {textContent: t('bad')}))); }
     info = j; save(INFO, j);
-    document.getElementById('actTitle').textContent = j.title;
+    titled();
     if (current && j.cancel && !(had && had.cancel)) showTicket(current);  // it can be taken back: the button was not there
     if (!had && UI.lang !== j.lang && !UI.store.get('lang')) UI.setLang(j.lang);  // the activity's language, unless chosen
   } catch (e) {  // no connection, or hundreds opening at once (the server turns some away): tried again by itself
     if (!info && !regs.length) { show(card(el('p', {className: 'muted', textContent: t('retry')}))); return setTimeout(start, 3000 + Math.random() * 4000); }
   }
   if (regs.length) sendPending();
-  else if (view === form && (!had || JSON.stringify(had) !== JSON.stringify(info))) form();  // its questions came or changed: what was typed stays
+  if (view === form && (!had || JSON.stringify(had) !== JSON.stringify(info))) form();  // its questions came or changed: what was typed stays
 }
 
 UI.init({page: 'reg', name: 'title', T, onLang: () => view()});

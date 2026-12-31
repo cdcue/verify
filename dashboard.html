@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b3b5c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YBHLptLIxgJ5lhetx9vJivxNMMekwxxhWzpZw/wX6iI=' https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/; worker-src 'self' blob: https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jSJEbEEfl+drHM/nS/SwdlTM6Mq5EW1orKdBcBvHYqw=' https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/ https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/ https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/ https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/; worker-src 'self' blob: https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src 'self' https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>لوحة المنظمين · منصة الشواهد</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b3b5c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23d9a441' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -19,9 +19,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=6">
+<link rel="stylesheet" href="app.css?v=7">
 <script src="ui.js?v=9"></script>
 <script src="ask.js?v=1"></script>
+<script src="studio.js?v=1" defer></script>
 <style>
   /* the platform's look (app.css, the same file as on the computer), plus what the public pages' ui.css gave this page */
   :root { --surface: var(--card); --surface-2: var(--soft); --brand: var(--pri); --brand-2: var(--pri); --on-brand: var(--on-pri);
@@ -148,6 +149,15 @@
   details.card[open] > summary { margin-bottom: 14px; }
   .contact { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
   .pick { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); font-size: 14px; font-weight: 400; border-top: 1px solid var(--line); padding: 9px 0; margin: 0; }
+  .modes { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .modes legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+  .modes label { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; color: var(--ink); font-weight: 400; cursor: pointer; }
+  .modes label:has(input:checked) { border-color: var(--pri); background: var(--pri-soft); }
+  .modes input { width: auto; margin-top: 4px; flex: none; } .modes small { display: block; color: var(--muted); margin-top: 2px; }
+  .boxes { display: grid; gap: 0 28px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .boxes label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 7px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 400; }
+  .boxes select { width: auto; flex: none; }
+  .ownform { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
   .pick input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
   .tools-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .tools-bar .q { flex: 2 1 220px; } .tools-bar .f { flex: 1 1 150px; }
@@ -218,7 +228,7 @@
 </div>
 
 <script>
-const EXEC = 'https://script.google.com/macros/s/AKfycbyhQdedASgHUcB7vIZ6mAtgzy1fo6TFTa0bGybYmjnnU5JV79VRCzwudv8wMSJnL71i/exec', KEY = 'shawahid-dashboard', VERSION = '1.62.0';
+const EXEC = 'https://script.google.com/macros/s/AKfycbyhQdedASgHUcB7vIZ6mAtgzy1fo6TFTa0bGybYmjnnU5JV79VRCzwudv8wMSJnL71i/exec', KEY = 'shawahid-dashboard', VERSION = '1.63.0';
 const T = {
   ar: {
     failT: 'تعذر فتح هذه الصفحة', failD: 'لم يصل الجواب من الخادم. تحقق من الاتصال بالإنترنت ثم أعد المحاولة: لم يضع شيء مما حُفظ.', retry: 'إعادة المحاولة',
@@ -246,7 +256,15 @@ const T = {
     shutFull: n => `اكتمل العدد الأقصى (${n}). لاستقبال المزيد: ارفعه من «تعديل النشاط» ثم أعد الفتح.`, shutDate: d => `أُغلق التسجيل في موعده: ${d}.`,
     shutLater: (d, n, r) => 'يُغلق التسجيل وحده' + (d ? ' في ' + d : '') + (d && n ? ' أو' : '') + (n ? ` عند بلوغ العدد ${n} (الآن ${r})` : '') + '.',
     stillShut: 'حُفظ التعديل. التسجيل ما زال مغلقاً: أعد فتحه من خطوة «التسجيل».',
-    newHint: 'يُنشأ النشاط هنا مباشرة مع استمارة Google بلغته ومجلد Drive، وتصل تسجيلاتها إلى المنصة تلقائياً.',
+    rgT: 'إعدادات التسجيل', rgWhere: 'أين يسجّل المشاركون؟', rgModes: {both: ['الاثنان معاً', 'رابط Google ورابط الموقع، وكل التسجيلات في لائحة واحدة.'],
+      site: ['الموقع وحده', 'صفحة تسجيل المنصة: يأخذ كل مشارك رمز حضوره على هاتفه.'], google: ['استمارة Google وحدها', 'صفحة الموقع المفتوحة للجميع تُغلق.']},
+    rgBoxT: 'الخانات الأساسية', rgBoxD: 'يبقى الاسم إلزامياً بلغة واحدة على الأقل. الخانة التي لا تُطلب لا تظهر للمشارك، ولا تضيع الأجوبة السابقة.',
+    rgBoxes: {name_ar: 'الاسم بالعربية', name_lat: 'الاسم باللاتينية', gender: 'الجنس', phone: 'الهاتف', email: 'البريد الإلكتروني', ticket: 'رقم البطاقة'}, rgRules: {req: 'إلزامية', opt: 'اختيارية', hide: 'لا تُطلب'},
+    rgAsk: 'الأسئلة الإضافية التي تُسأل هنا', rgSave: 'حفظ إعدادات التسجيل', rgSaved: 'حُفظت إعدادات التسجيل', rgLive: 'حُفظت الإعدادات، لكن تعذر تحديث استمارة Google',
+    rgOwnT: 'استمارات خاصة ببعض الفئات', rgOwnD: 'رابط لا يُعطى إلا لمن تختارهم (المنظمون، المؤطرون، المتدخلون...) إلى جانب الاستمارة المفتوحة للحضور. تصل تسجيلاته إلى اللائحة نفسها بنوع الشهادة الذي تحدده.',
+    rgOwnNew: 'استمارة خاصة جديدة', rgOwnEdit: 'تعديل الاستمارة الخاصة', rgName: 'اسم الاستمارة', rgNamePh: 'مثال: لجنة التنظيم', rgType: 'نوع شهادة من يسجّل بها', rgTypeSame: 'نوع شهادة النشاط نفسه',
+    rgOn: 'تستقبل التسجيلات', rgOff: 'موقوفة', rgDel: 'حذف', rgDrop: 'حذف هذه الاستمارة؟ يتوقف رابطها نهائياً، ويبقى من سجّل بها في اللائحة.', rgSite: 'التسجيل بصفحة الموقع وحدها: رابطها وملصقها أسفله.',
+    newHint: 'يُنشأ النشاط هنا مباشرة مع استمارته بلغته، وتصل تسجيلاتها إلى المنصة تلقائياً.',
     askEdit: 'حفظ التعديل', askNew: 'إنشاء النشاط واستمارته', making: 'جارٍ إنشاء الاستمارة… قد يستغرق ذلك نصف دقيقة', saved: 'حُفظ التعديل',
     madeAct: 'أُنشئ النشاط واستمارته', madeForm: 'أُنشئت الاستمارة', formFail: 'حُفظ النشاط لكن تعذر إنشاء الاستمارة أو تحديثها: أعد المحاولة من خطوة التسجيل',
     badOrg: 'الجهة المنظمة غير موجودة', badVal: 'قيمة غير صالحة (اللغة أو نوع الشهادة)',
@@ -255,7 +273,7 @@ const T = {
     bD: 'يُضاف إلى كل نشاط تختاره حاضراً، وتصدر شهادته برقم ذلك النشاط وتصميمه، ثم تصله رسالة واحدة بكل شواهده، وتجد هنا روابطها وملفاً واحداً بها. إن كان مسجلاً فيه بالبريد نفسه فلا يُكرَّر.',
     firstAr: 'الاسم الشخصي بالعربية', lastAr: 'الاسم العائلي بالعربية', firstLat: 'Prénom (بالحروف اللاتينية)', lastLat: 'Nom (بالحروف اللاتينية)',
     gender: 'الجنس', male: 'ذكر', female: 'أنثى', certType: 'نوع الشهادة', bEmail: 'البريد (تصله عليه الرسالة)', email: 'البريد', phone: 'الهاتف',
-    mention: 'الميزة/النتيجة', bActs: 'الأنشطة', noDesign: 'لا تصميم لهذا النوع',
+    mention: 'الميزة أو الصفة تحت الاسم', bActs: 'الأنشطة', noDesign: 'لا تصميم لهذا النوع',
     starNote: '* يطبعه تصميم الشهادة في الأنشطة المختارة: أكمله حتى تخرج كل النسخ كاملة ومتطابقة.', bSave: 'طلب إنشاء الشواهد وإرسالها',
     pickOne: 'اختر نشاطاً واحداً على الأقل', lack: 'أكمل ما يطبعه التصميم: ', nameAr: 'الاسم بالعربية', nameLat: 'الاسم باللاتينية',
     noname: 'اكتب الاسم على الأقل', badEmail: 'البريد غير صحيح', sameWaiting: 'الطلب نفسه ما زال ينتظر الحاسوب', tPeople: 'المشاركون',
@@ -311,12 +329,11 @@ const T = {
     allDone: 'اكتملت كل المراحل', nReg: 'مسجل', nHere: 'حاضر', nCert: 'شهادة', copyLink: 'نسخ الرابط', noDate: 'بدون تاريخ',
     platVerify: 'أي شخص يتحقق من صحة شهادة برقمها أو برمز QR فيها.', platMe: 'المشاركون يجدون كل شواهدهم بحسابهم.',
     platPrivacy: 'ما تحفظه المنصة من بيانات وكيف تُستعمل.', nPrivacy: 'سياسة الخصوصية', allOrgs: 'كل الجهات', more: 'المزيد', close: 'إغلاق',
-    dupAct: 'نسخ كنشاط جديد (مع التصاميم)', archAct: 'أرشفة النشاط', dzFields: {name: 'الاسم الكامل (بلغة النشاط)', name_ar: 'الاسم بالعربية', name_lat: 'الاسم باللاتينية', serial: 'رقم الشهادة', qr: 'رمز QR للتحقق', mention: 'الميزة / النتيجة', title: 'عنوان النشاط', dates: 'تاريخ النشاط', hours: 'المدة / الساعات', place: 'المكان', org: 'الجهة المنظمة', issue_date: 'تاريخ الإصدار', cert_type: 'نوع الشهادة'}, dzLoading: 'جارٍ تحميل التصميم...', dzFail: 'تعذر', dzNone: 'لا يوجد تصميم لهذا النوع بعد: ارفع ملف التصميم (PDF من Canva، أو صورة PNG/JPG).',
+    dupAct: 'نسخ كنشاط جديد (مع التصاميم)', archAct: 'أرشفة النشاط', dzFields: {name: 'الاسم الكامل (بلغة النشاط)', name_ar: 'الاسم بالعربية', name_lat: 'الاسم باللاتينية', serial: 'رقم الشهادة', qr: 'رمز QR للتحقق', mention: 'الميزة أو الصفة تحت الاسم', title: 'عنوان النشاط', dates: 'تاريخ النشاط', hours: 'المدة / الساعات', place: 'المكان', org: 'الجهة المنظمة', issue_date: 'تاريخ الإصدار', cert_type: 'نوع الشهادة'}, dzLoading: 'جارٍ تحميل التصميم...', dzFail: 'تعذر', dzNone: 'لا يوجد تصميم لهذا النوع بعد: ارفع ملف التصميم (PDF من Canva، أو صورة PNG/JPG).',
     dzUpload: 'رفع ملف التصميم', dzReplace: 'تغيير ملف التصميم', dzPreparing: 'يُجهَّز الملف...', dzBig: 'الملف كبير جداً بعد التصغير', dzUploaded: 'رُفع التصميم',
-    dzSaved: 'حُفظ التصميم', dzLeave: 'تغييرات غير محفوظة ستضيع. متابعة؟', pzB: 'القوالب', pzT: 'قوالب التخطيط', pzD: 'احفظ أماكن المتغيرات (الخطوط والأحجام والألوان ورمز QR...) باسم، وطبّقها على تصميم جديد في أي نشاط. الصور تحتفظ بمكانها فقط.', pzSave: 'حفظ هذا التخطيط كقالب', pzName: 'اسم القالب', pzApply: 'تطبيق', pzDel: 'حذف', pzNone: 'لا قوالب بعد', pzSaved: 'حُفظ القالب', pzApplied: 'طُبّق القالب: راجع الأماكن ثم احفظ', pzSure: n => 'حذف القالب «' + n + '»؟', pzSame: n => 'يوجد قالب باسم «' + n + '». استبداله؟', pzMany: 'بلغت القوالب حدها (40): احذف واحداً أولاً', pzEmpty: 'ضع متغيراً واحداً على الأقل قبل حفظ القالب', pzRole: 'لا يحذفه إلا من حفظه أو مسؤول', dzHow: 'اسحب كل متغير إلى مكانه، واختره لتغيير حجمه وخطه. لا يُحفظ شيء إلا بزر «حفظ».',
-    dzAdd: 'إضافة متغير', dzText: 'نص', dzImage: 'صورة', dzPick: 'اختر متغيراً لتعديله', dzSize: 'الحجم', dzWidth: 'العرض', dzLines: 'الأسطر', dzAlign: 'المحاذاة',
-    dzCenter: 'وسط', dzRight: 'يمين', dzLeft: 'يسار', dzFont: 'الخط', dzDefault: 'الافتراضي', dzColor: 'اللون', dzBold: 'عريض', dzDigits: 'الأرقام', dzDate: 'صيغة التاريخ',
-    dzLong: 'طويلة (7 نونبر 2026)', dzImgPc: 'صورة PNG أو JPG (شعار، توقيع، ختم). حجمها بالعرض، وطولها حسب الصورة.', dzPicBad: 'تعذرت قراءة الصورة', dzSampleName: 'اسم المشارك', wbT: 'الإصدار من هذه الصفحة', wbD: 'تُرسم الشواهد في متصفحك بالتصميم نفسه، وتُرفع إلى Drive وتُسجَّل في صفحة التحقق. أبقِ الصفحة مفتوحة حتى ينتهي.',
+    dzSaved: 'حُفظ التصميم', dzLeave: 'تغييرات غير محفوظة ستضيع. متابعة؟', pzB: 'القوالب', pzT: 'قوالب التخطيط', pzD: 'احفظ أماكن المتغيرات (الخطوط والأحجام والألوان ورمز QR...) باسم، وطبّقها على تصميم جديد في أي نشاط. الصور تحتفظ بمكانها فقط.', pzSave: 'حفظ هذا التخطيط كقالب', pzName: 'اسم القالب', pzApply: 'تطبيق', pzDel: 'حذف', pzNone: 'لا قوالب بعد', pzSaved: 'حُفظ القالب', pzApplied: 'طُبّق القالب: راجع الأماكن ثم احفظ', pzSure: n => 'حذف القالب «' + n + '»؟', pzSame: n => 'يوجد قالب باسم «' + n + '». استبداله؟', pzMany: 'بلغت القوالب حدها (40): احذف واحداً أولاً', pzEmpty: 'ضع متغيراً واحداً على الأقل قبل حفظ القالب', pzRole: 'لا يحذفه إلا من حفظه أو مسؤول', dzHow: 'اسحب العناصر إلى أماكنها كما في برامج التصميم. لا يُحفظ شيء إلا بزر «حفظ».',
+    dzColor: 'اللون',
+    dzPicBad: 'تعذرت قراءة الصورة', dzSampleName: 'اسم المشارك', wbT: 'الإصدار من هذه الصفحة', wbD: 'تُرسم الشواهد في متصفحك بالتصميم نفسه، وتُرفع إلى Drive وتُسجَّل في صفحة التحقق. أبقِ الصفحة مفتوحة حتى ينتهي.',
     wbGo: n => 'إصدار ' + n + ' شهادة الآن', wbNone: 'لا توجد شواهد تنتظر الإصدار (الحاضرون ولهم تصميم جاهز)', wbNoDesign: x => 'لا تصميم جاهز لـ«' + x + '» بعد: ' ,
     wbRun: (i, n) => 'تُصدر ' + i + ' من ' + n + '... لا تغلق الصفحة', wbDone: (n, f) => 'صدرت ' + n + ' شهادة' + (f ? '، وتعذرت ' + f : ''), wbSure: n => 'إصدار ' + n + ' شهادة الآن؟ تأخذ كل شهادة رقماً لا يتغير.',
     wbLeave: 'الإصدار جارٍ: إن أغلقت الصفحة يتوقف، ويُكمل لاحقاً بنفس الأرقام.', mqOk: n => n ? 'وُضعت ' + n + ' رسالة في الطابور: تُرسل خلال دقائق' : 'لا رسائل تنتظر الإرسال', wbRules: 'شغّل البرنامج على الحاسوب مرة بآخر إصدار: ينشر قواعد الطباعة (عنوان التحقق، السيد/السيدة)، ثم أعد تحميل الصفحة.', dzReady: n => n ? 'التصاميم الجاهزة: ' + n : 'لا تصميم جاهز', formOn: 'الاستمارة تقبل التسجيلات', formOff: 'الاستمارة موقوفة: لا تقبل تسجيلات', formStop: 'إيقاف التسجيل ومزامنة',
@@ -357,7 +374,7 @@ const T = {
     dExport: 'تصدير اللائحة إلى Excel', dImport: 'استيراد من Excel', dSign: 'لائحة التوقيع (PDF)', dLister: 'منشئ اللوائح',
     dSummary: 'التقرير الختامي للنشاط (PDF)', erT: 'التسجيل الإلكتروني (دون بطاقات)', erD: 'صفحة تسجيل بأسئلة الاستمارة نفسها. بعد التسجيل يأخذ كل مشارك رمز حضور ورقماً على هاتفه، يُمسحان عند نهاية النشاط. تُغلق مع الاستمارة.',
     erPoster: 'طباعة ملصق التسجيل (A4)', erClosed: 'التسجيل مغلق الآن (الاستمارة موقوفة).', erHow: ['امسح الرمز بكاميرا هاتفك', 'املأ التسجيل', 'احتفظ برمز حضورك: يُمسح عند نهاية النشاط'],
-    erScan: 'سجّل حضورك', erSub: 'من هاتفك، في دقيقة، دون ورق', erTip: 'لا يقرأ هاتفك الرمز؟ اكتب الرابط أعلاه في المتصفح.', erFoot: 'رمز حضورك على هاتفك: لا بطاقة ولا ورقة', erBrand: 'منصة الشواهد', lkT: 'سبق له التسجيل في نشاط آخر؟ ابحث عنه', lkPh: 'الاسم، أو البريد، أو الهاتف...', lkNone: 'لا أحد بهذا الاسم أو البريد أو الهاتف', pcCard: 'حفظ البطاقة كصورة', pcLEmail: 'البريد الإلكتروني', pcLNum: 'رقم المشارك', pcLCerts: 'الشواهد', pcCards: n => 'طباعة بطاقات المشاركين المعروضين (' + n + ')', pcCardD: 'امسح هذا الرمز عند الدخول والخروج: يُسجَّل الحضور دون استمارة', allRun: (i, n) => 'يُجمع ' + i + ' من ' + n + '...', allNone: 'لا شواهد صادرة بعد', zipRun: 'يُجهَّز الملف المضغوط على Drive...', raAsk: n => 'إلغاء ' + n + ' شهادة سارية؟ تعرضها صفحة التحقق «ملغاة»، واستعادتها تكون واحدة واحدة. اكتب سبب الإلغاء:', raDone: (n, f) => 'أُلغيت ' + n + ' شهادة' + (f ? '، وتعذرت ' + f : ''), daSure: 'حذف هذا النشاط؟ يبقى في المحذوفات 30 يوماً.', daValid: 'له شواهد سارية: ألغها أولاً، أو أرشف النشاط', daDone: 'نُقل النشاط إلى المحذوفات', cpDone: 'أُنشئت نسخة من النشاط', testTo: 'إرسال رسالة تجريبية؟ اكتب البريد الذي تصل إليه:', testSent: 'أُرسلت الرسالة التجريبية', mailBusy: 'حصة البريد اليومية شارفت على النفاد: تُحفظ للمشاركين', qT: 'الأسئلة الإضافية', qD: 'تُطرح في الاستمارة بعد الأسئلة الأساسية. السؤال الجديد يُضاف إلى الاستمارة فوراً.', qAdd: 'إضافة سؤال', qTitle: 'نص السؤال',
+    erScan: 'سجّل حضورك', erSub: 'من هاتفك، في دقيقة، دون ورق', erTip: 'لا يقرأ هاتفك الرمز؟ اكتب الرابط أعلاه في المتصفح.', erFoot: 'رمز حضورك على هاتفك: لا بطاقة ولا ورقة', erBrand: 'منصة الشواهد', lkT: 'سبق له التسجيل في نشاط آخر؟ ابحث عنه', lkPh: 'الاسم، أو البريد، أو الهاتف...', lkNone: 'لا أحد بهذا الاسم أو البريد أو الهاتف', pcCard: 'حفظ البطاقة كصورة', pcLEmail: 'البريد الإلكتروني', pcLNum: 'رقم المشارك', pcLCerts: 'الشواهد', pcCards: n => 'طباعة بطاقات المشاركين المعروضين (' + n + ')', pcCardD: 'امسح هذا الرمز عند الدخول والخروج: يُسجَّل الحضور دون استمارة', allRun: (i, n) => 'يُجمع ' + i + ' من ' + n + '...', allNone: 'لا شواهد صادرة بعد', byType: 'حسب النوع:', noMail: 'بلا بريد', zipRun: 'يُجهَّز الملف المضغوط على Drive...', raAsk: n => 'إلغاء ' + n + ' شهادة سارية؟ تعرضها صفحة التحقق «ملغاة»، واستعادتها تكون واحدة واحدة. اكتب سبب الإلغاء:', raDone: (n, f) => 'أُلغيت ' + n + ' شهادة' + (f ? '، وتعذرت ' + f : ''), daSure: 'حذف هذا النشاط؟ يبقى في المحذوفات 30 يوماً.', daValid: 'له شواهد سارية: ألغها أولاً، أو أرشف النشاط', daDone: 'نُقل النشاط إلى المحذوفات', cpDone: 'أُنشئت نسخة من النشاط', testTo: 'إرسال رسالة تجريبية؟ اكتب البريد الذي تصل إليه:', testSent: 'أُرسلت الرسالة التجريبية', mailBusy: 'حصة البريد اليومية شارفت على النفاد: تُحفظ للمشاركين', qT: 'الأسئلة الإضافية', qD: 'تُطرح في الاستمارة بعد الأسئلة الأساسية. السؤال الجديد يُضاف إلى الاستمارة فوراً.', qAdd: 'إضافة سؤال', qTitle: 'نص السؤال',
     qType: 'نوعه', qOpts: 'الخيارات (سطر لكل خيار)', qReq: 'إجابة إلزامية', qOther: 'خيار «أخرى» يكتب فيه المشارك جوابه', qLimits: 'المقاعد لكل خيار (اختياري)', qLimitsD: 'بنفس ترتيب الخيارات، سطر فارغ = بلا حد. حين يمتلئ خيار يظهر «مكتمل» ولا يُقبل.',
     qWhen: 'متى يُطرح السؤال', qAlways: 'دائماً', qWhenIs: (q, o) => `فقط إذا كان جواب «${q}» هو: ${o}`, erPick: q => `رابط وملصق لكل خيار من «${q}» (لكل شريك)`,
     erPickD: 'من يفتح هذا الرابط يجد الخيار مختاراً مسبقاً، ويبقى له أن يغيّره.', qHelp: 'توضيح (اختياري)', qTr: 'الترجمة للمشاركين بلغة أخرى', qTrD: 'تظهر بين قوسين بجانب السؤال. صحّحها إن لم تكن دقيقة.', qTrSug: 'اقتراح Google من جديد', qTrBusy: 'جارٍ جلب الترجمة المقترحة...', qTrFail: 'تعذر جلب الترجمة المقترحة: اكتبها بنفسك.', qLn: {ar: 'العربية', fr: 'الفرنسية', en: 'الإنجليزية'}, qAdded: 'أُضيف السؤال إلى الاستمارة', qBad: 'اكتب نص السؤال، وخياراته إن كان اختياراً',
@@ -370,16 +387,16 @@ const T = {
     setLang: 'لغة النشاط الافتراضية', setTickets: 'عدد البطاقات الافتراضي', setCiv: 'السيد/السيدة قبل الاسم في الشهادة والرسالة', setAttach: 'إرفاق ملف الشهادة بالرسالة',
     setTexts: 'النصوص', setTextsD: 'لكل لغة نشاط نصوصها. في الرسالة: {name} {title} {serial} {link} {verify} {code} {org} {participant} {portal}.',
     txNames: {civ_m: 'اللقب للذكور', civ_f: 'اللقب للإناث', form_desc: 'وصف الاستمارة', wa: 'قبل رابط قناة واتساب', t_hint: 'التلميح أسفل البطاقة', mail_subject: 'موضوع الرسالة', mail_body: 'نص الرسالة'},
-    setSave: 'حفظ الإعدادات', setSaved: 'حُفظت الإعدادات', setNoTypes: 'نوع شهادة واحد على الأقل', opNames: {edit: 'تعديل مشارك', 'edit:add': 'إضافة مشارك', 'edit:delete': 'حذف مشارك', regcancel: 'ألغى تسجيله بنفسه', setsession: 'تغيير الحصة', link: 'رابط مسح جديد', actsave: 'حفظ نشاط', mkform: 'إنشاء الاستمارة', actstate: 'أرشفة أو إرجاع نشاط', team: 'فريق النشاط', addtype: 'صنف شهادة إضافي', revoke: 'إلغاء شهادة أو إرجاعها', formopen: 'إيقاف الاستمارة أو فتحها', 'approve:ask': 'طلب المصادقة على الشواهد', 'approve:ok': 'المصادقة على الشواهد', 'approve:off': 'سحب المصادقة على الشواهد', designsave: 'حفظ تصميم', mailqueue: 'إرسال الشواهد بالبريد', importrows: 'استيراد Excel', restore: 'استرجاع من المحذوفات', resend: 'إعادة إرسال رسالة', staffsave: 'حساب منظم'}, stCheck: 'تحتاج مراجعة', stCheckNone: 'لا شيء يحتاج مراجعة', stRevoked: 'شواهد ملغاة', stLogD: 'العمليات من لوحة الموقع (عمليات الحاسوب تبقى فيه).', stLogNone: 'لا عمليات بعد', trT: 'المحذوفات', trD: 'ما حُذف من الموقع أو من الحاسوب خلال آخر 30 يوماً. الاسترجاع يعيده كما كان، ويأخذه الحاسوب في مزامنته التالية.',
+    setSave: 'حفظ الإعدادات', setSaved: 'حُفظت الإعدادات', setNoTypes: 'نوع شهادة واحد على الأقل', opNames: {regsave: 'إعدادات التسجيل', edit: 'تعديل مشارك', 'edit:add': 'إضافة مشارك', 'edit:delete': 'حذف مشارك', regcancel: 'ألغى تسجيله بنفسه', setsession: 'تغيير الحصة', link: 'رابط مسح جديد', actsave: 'حفظ نشاط', mkform: 'إنشاء الاستمارة', actstate: 'أرشفة أو إرجاع نشاط', team: 'فريق النشاط', addtype: 'صنف شهادة إضافي', revoke: 'إلغاء شهادة أو إرجاعها', formopen: 'إيقاف الاستمارة أو فتحها', 'approve:ask': 'طلب المصادقة على الشواهد', 'approve:ok': 'المصادقة على الشواهد', 'approve:off': 'سحب المصادقة على الشواهد', designsave: 'حفظ تصميم', mailqueue: 'إرسال الشواهد بالبريد', importrows: 'استيراد Excel', restore: 'استرجاع من المحذوفات', resend: 'إعادة إرسال رسالة', staffsave: 'حساب منظم'}, stCheck: 'تحتاج مراجعة', stCheckNone: 'لا شيء يحتاج مراجعة', stRevoked: 'شواهد ملغاة', stLogD: 'العمليات من لوحة الموقع (عمليات الحاسوب تبقى فيه).', stLogNone: 'لا عمليات بعد', trT: 'المحذوفات', trD: 'ما حُذف من الموقع أو من الحاسوب خلال آخر 30 يوماً. الاسترجاع يعيده كما كان، ويأخذه الحاسوب في مزامنته التالية.',
     trNone: 'لا شيء في المحذوفات', trBack: 'استرجاع', trDone: 'استُرجع', trAct: x => 'نشاط · ' + x.n + ' مشارك', trPerson: x => 'مشارك في «' + x.title + '»', imD: 'ملف Excel أو CSV: سطر لكل شخص. ملف التصدير يصحّح أصحابه بأرقامهم، وكل سطر آخر يُضاف مشاركاً حاضراً. حدّد ما في كل عمود ثم استورد.',
-    imTpl: 'تحميل النموذج', imBad: 'تعذرت قراءة الملف', imEmpty: 'الملف فارغ أو بلا صف عناوين', imSkip: '— لا يُستورد —', imGo: n => 'استيراد ' + n + ' سطراً',
+    imTpl: 'تحميل الجدول النموذجي', imFamily: 'النسب أولاً؟', imFirst: 'الشخصي', imLast: 'العائلي', imBad: 'تعذرت قراءة الملف', imEmpty: 'الملف فارغ أو بلا صف عناوين', imSkip: '— لا يُستورد —', imGo: n => 'استيراد ' + n + ' سطراً',
     imNoName: 'حدّد عموداً واحداً على الأقل للاسم', imNoT: n => `أسطر لم تُستورد (${n})`, imNoD: 'باقي الملف استُورد. صحّح هذه الأسطر في ملفك ثم استورده من جديد: من صار في اللائحة لا يتكرر.',
     imLine: 'السطر', imWhy: 'السبب', imNo: {noname: 'بلا اسم', email: 'البريد غير مكتوب كما يجب: ', type: 'نوع شهادة غير معروف: ', dup: 'مسجل من قبل في هذا النشاط بهذا النوع من الشهادات',
       issued: 'له شهادة صادرة: صحّحه من نافذته، فتُحدَّث شهادته معه'}, imCol: 'العمود', imEx: 'أمثلة', imIs: 'ما فيه',
     imDone: s => 'أضيف ' + s.added + '، وصُحّح ' + s.updated + (s.issued ? '، وبقي ' + s.issued + ' كما هم لأن لهم شهادة صادرة' : '') + (s.skipped ? '، وتُخطّي ' + s.skipped + ' بلا اسم' : ''),
     imFields: {id: 'المعرف (من ملف التصدير)', ticket: 'رقم البطاقة', first_ar: 'الاسم الشخصي بالعربية', last_ar: 'الاسم العائلي بالعربية', full_ar: 'الاسم الكامل بالعربية',
       first_lat: 'الاسم الشخصي باللاتينية', last_lat: 'الاسم العائلي باللاتينية', full_lat: 'الاسم الكامل باللاتينية', gender: 'الجنس', email: 'البريد', phone: 'الهاتف',
-      cert_type: 'نوع الشهادة', mention: 'الميزة/النتيجة', present: 'حاضر (نعم/لا)', attended: 'الحصص المحضورة'}, prPopup: 'اسمح للصفحة بفتح نافذة جديدة، ثم أعد المحاولة', prNoForm: 'أنشئ الاستمارة أولاً: رمز كل بطاقة يفتحها', prList: 'طباعة هذه اللائحة كما هي معروضة',
+      cert_type: 'نوع الشهادة', mention: 'الميزة أو الصفة تحت الاسم', present: 'حاضر (نعم/لا)', attended: 'الحصص المحضورة'}, prPopup: 'اسمح للصفحة بفتح نافذة جديدة، ثم أعد المحاولة', prNoForm: 'أنشئ الاستمارة أولاً: رمز كل بطاقة يفتحها', prList: 'طباعة هذه اللائحة كما هي معروضة',
     smT: 'التقرير الختامي', smInfo: 'معلومات النشاط', smNums: 'الأرقام', smByType: 'الشواهد حسب النوع', smBySess: 'الحضور في كل حصة', smKind: 'نوع النشاط',
     smOrg: 'الجهة المنظمة', smDates: 'التاريخ', smHours: 'المدة', smPlace: 'المكان', smReg: 'المسجلون', smPresent: 'الحاضرون المستحقون', smIssued: 'الشواهد الصادرة',
     smRevoked: 'الشواهد الملغاة', smMailed: 'أُرسلت بالبريد', smReview: 'تسجيلات تحتاج مراجعة', smCount: 'العدد', smMade: d => 'أُعدّ في ' + d,
@@ -446,7 +463,15 @@ const T = {
     shutFull: n => `Nombre maximal atteint (${n}). Pour en accepter d’autres : augmentez-le dans « Modifier l’activité », puis rouvrez.`, shutDate: d => `Inscriptions fermées à la date prévue : ${d}.`,
     shutLater: (d, n, r) => 'Les inscriptions se ferment seules' + (d ? ' le ' + d : '') + (d && n ? ' ou' : '') + (n ? ` à ${n} inscrits (${r} pour l’instant)` : '') + '.',
     stillShut: 'Modification enregistrée. Les inscriptions restent fermées : rouvrez-les à l’étape « Inscription ».',
-    newHint: 'L’activité est créée ici directement, avec son formulaire Google dans sa langue et son dossier Drive ; les inscriptions arrivent seules.',
+    rgT: 'Réglages de l’inscription', rgWhere: 'Où s’inscrivent les participants ?', rgModes: {both: ['Les deux', 'Le lien Google et le lien du site ; toutes les inscriptions dans une seule liste.'],
+      site: ['Le site seul', 'La page d’inscription de la plateforme : chacun reçoit son code de présence sur son téléphone.'], google: ['Le formulaire Google seul', 'La page du site ouverte à tous est fermée.']},
+    rgBoxT: 'Champs de base', rgBoxD: 'Le nom reste obligatoire dans une langue au moins. Un champ non demandé n’est pas montré au participant ; les réponses déjà données sont gardées.',
+    rgBoxes: {name_ar: 'Nom en arabe', name_lat: 'Nom en latin', gender: 'Genre', phone: 'Téléphone', email: 'E-mail', ticket: 'N° de carte'}, rgRules: {req: 'Obligatoire', opt: 'Facultatif', hide: 'Non demandé'},
+    rgAsk: 'Questions supplémentaires posées ici', rgSave: 'Enregistrer les réglages', rgSaved: 'Réglages de l’inscription enregistrés', rgLive: 'Réglages enregistrés, mais le formulaire Google n’a pu être mis à jour',
+    rgOwnT: 'Formulaires réservés à certains', rgOwnD: 'Un lien donné seulement à ceux que vous choisissez (organisateurs, encadrants, intervenants...), à côté du formulaire ouvert au public. Leurs inscriptions arrivent dans la même liste, avec le type d’attestation choisi.',
+    rgOwnNew: 'Nouveau formulaire réservé', rgOwnEdit: 'Modifier le formulaire réservé', rgName: 'Nom du formulaire', rgNamePh: 'Ex. : comité d’organisation', rgType: 'Type d’attestation de ses inscrits', rgTypeSame: 'Celui de l’activité',
+    rgOn: 'Reçoit les inscriptions', rgOff: 'Arrêté', rgDel: 'Supprimer', rgDrop: 'Supprimer ce formulaire ? Son lien cesse définitivement ; ses inscrits restent dans la liste.', rgSite: 'Inscription sur la page du site seulement : son lien et son affiche sont plus bas.',
+    newHint: 'L’activité est créée ici directement, avec son formulaire dans sa langue ; les inscriptions arrivent seules.',
     askEdit: 'Enregistrer', askNew: 'Créer l’activité et son formulaire', making: 'Création du formulaire… jusqu’à une demi-minute', saved: 'Modification enregistrée',
     madeAct: 'Activité et formulaire créés', madeForm: 'Formulaire créé', formFail: 'Activité enregistrée, mais le formulaire n’a pu être créé ou mis à jour : réessayez depuis l’étape Inscription',
     badOrg: 'Organisme introuvable', badVal: 'Valeur non valide (langue ou type d’attestation)',
@@ -454,7 +479,7 @@ const T = {
     bT: 'Attestations d’une personne pour plusieurs activités',
     bD: 'La personne est ajoutée comme présente à chaque activité choisie ; chaque attestation reçoit le numéro et le design de son activité, puis un seul e-mail les regroupe toutes, et leurs liens et un fichier unique apparaissent ici. Déjà inscrite avec le même e-mail : pas de doublon.',
     firstAr: 'Prénom en arabe', lastAr: 'Nom en arabe', firstLat: 'Prénom (latin)', lastLat: 'Nom (latin)', gender: 'Civilité', male: 'Homme', female: 'Femme',
-    certType: 'Type d’attestation', bEmail: 'E-mail (reçoit le message)', email: 'E-mail', phone: 'Téléphone', mention: 'Mention / résultat',
+    certType: 'Type d’attestation', bEmail: 'E-mail (reçoit le message)', email: 'E-mail', phone: 'Téléphone', mention: 'Mention ou qualité (sous le nom)',
     bActs: 'Activités', noDesign: 'pas de design pour ce type',
     starNote: '* Imprimé par le design des activités choisies : complétez-le pour des copies complètes et identiques.',
     bSave: 'Demander la création et l’envoi', pickOne: 'Choisissez au moins une activité', lack: 'Complétez ce que le design imprime : ',
@@ -471,7 +496,6 @@ const T = {
     scanCodeT: 'Ou avec le code de scan',
     scanCodeD: page => `L’assistant ouvre ${page} et saisit ce code, sans lien ni code QR. Il change à chaque nouveau lien et s’arrête quand l’activité est archivée.`,
     copyCode: 'Copier le code', codeCopied: 'Code copié', issue: 'Émettre les attestations',
-   
     emailSure: 'Envoyer l’attestation par e-mail à ceux qui ne l’ont pas encore reçue ? Les messages entrent dans la file d’envoi et partent dans quelques minutes.', sync: 'Récupérer les inscriptions', editAct: 'Modifier l’activité',
     noTicket: 'Sans carte', hereIn: s => 'Présent séance ' + s, here: 'Présent', away: 'Non confirmé',
     sessions: 'Séances : ', certOf: x => 'Attestation ' + x, revoked: 'Annulée', code: 'Code de vérification', download: 'Télécharger', mSent: 'E-mail envoyé',
@@ -523,12 +547,11 @@ const T = {
     nReg: 'inscrits', nHere: 'présents', nCert: 'attestations', copyLink: 'Copier le lien', noDate: 'Sans date',
     platVerify: 'Chacun vérifie une attestation par son numéro ou son code QR.', platMe: 'Les participants retrouvent toutes leurs attestations.',
     platPrivacy: 'Les données conservées et leur usage.', nPrivacy: 'Confidentialité', allOrgs: 'Tous les organismes', more: 'Plus', close: 'Fermer',
-    dupAct: 'Dupliquer (avec les modèles)', archAct: 'Archiver l’activité', dzFields: {name: 'Nom complet (langue de l’activité)', name_ar: 'Nom en arabe', name_lat: 'Nom en latin', serial: 'Numéro', qr: 'QR de vérification', mention: 'Mention / résultat', title: 'Titre de l’activité', dates: 'Dates', hours: 'Durée / heures', place: 'Lieu', org: 'Organisateur', issue_date: 'Date d’émission', cert_type: 'Type d’attestation'}, dzLoading: 'Chargement du modèle...', dzFail: 'Échec', dzNone: 'Pas encore de modèle pour ce type : envoyez le fichier (PDF de Canva, ou image PNG/JPG).',
+    dupAct: 'Dupliquer (avec les modèles)', archAct: 'Archiver l’activité', dzFields: {name: 'Nom complet (langue de l’activité)', name_ar: 'Nom en arabe', name_lat: 'Nom en latin', serial: 'Numéro', qr: 'QR de vérification', mention: 'Mention ou qualité (sous le nom)', title: 'Titre de l’activité', dates: 'Dates', hours: 'Durée / heures', place: 'Lieu', org: 'Organisateur', issue_date: 'Date d’émission', cert_type: 'Type d’attestation'}, dzLoading: 'Chargement du modèle...', dzFail: 'Échec', dzNone: 'Pas encore de modèle pour ce type : envoyez le fichier (PDF de Canva, ou image PNG/JPG).',
     dzUpload: 'Envoyer le modèle', dzReplace: 'Changer le fichier', dzPreparing: 'Préparation du fichier...', dzBig: 'Fichier trop lourd même réduit', dzUploaded: 'Modèle envoyé',
     dzSaved: 'Modèle enregistré', dzLeave: 'Les changements non enregistrés seront perdus. Continuer ?', pzB: 'Modèles', pzT: 'Modèles de mise en page', pzD: 'Enregistrez l’emplacement des champs (polices, tailles, couleurs, code QR...) sous un nom, puis appliquez-le à un nouveau fond dans n’importe quelle activité. Les images ne gardent que leur place.', pzSave: 'Enregistrer cette mise en page comme modèle', pzName: 'Nom du modèle', pzApply: 'Appliquer', pzDel: 'Supprimer', pzNone: 'Aucun modèle', pzSaved: 'Modèle enregistré', pzApplied: 'Modèle appliqué : vérifiez puis enregistrez', pzSure: n => 'Supprimer le modèle « ' + n + ' » ?', pzSame: n => 'Un modèle « ' + n + ' » existe. Le remplacer ?', pzMany: 'Limite atteinte (40) : supprimez-en un d’abord', pzEmpty: 'Placez au moins un champ avant d’enregistrer', pzRole: 'Seul son auteur ou un administrateur peut le supprimer', dzHow: 'Glissez chaque champ à sa place ; touchez-le pour sa taille et sa police. Rien n’est enregistré sans « Enregistrer ».',
-    dzAdd: 'Ajouter un champ', dzText: 'Texte', dzImage: 'Image', dzPick: 'Choisissez un champ', dzSize: 'Taille', dzWidth: 'Largeur', dzLines: 'Lignes', dzAlign: 'Alignement',
-    dzCenter: 'Centre', dzRight: 'Droite', dzLeft: 'Gauche', dzFont: 'Police', dzDefault: 'Par défaut', dzColor: 'Couleur', dzBold: 'Gras', dzDigits: 'Chiffres', dzDate: 'Format de date',
-    dzLong: 'Long (7 novembre 2026)', dzImgPc: 'Image PNG ou JPG (logo, signature, cachet). Sa taille par la largeur, la hauteur suit l’image.', dzPicBad: 'Image illisible', dzSampleName: 'Nom du participant', wbT: 'Émettre depuis cette page', wbD: 'Les attestations sont dessinées dans votre navigateur avec le même modèle, envoyées sur Drive et inscrites à la vérification. Gardez la page ouverte.',
+    dzColor: 'Couleur',
+    dzPicBad: 'Image illisible', dzSampleName: 'Nom du participant', wbT: 'Émettre depuis cette page', wbD: 'Les attestations sont dessinées dans votre navigateur avec le même modèle, envoyées sur Drive et inscrites à la vérification. Gardez la page ouverte.',
     wbGo: n => 'Émettre ' + n + ' attestation(s)', wbNone: 'Aucune attestation en attente (présents avec un modèle prêt)', wbNoDesign: x => 'Pas de modèle prêt pour « ' + x + ' » : ',
     wbRun: (i, n) => 'Émission ' + i + ' / ' + n + '... ne fermez pas la page', wbDone: (n, f) => n + ' attestation(s) émise(s)' + (f ? ', ' + f + ' échec(s)' : ''), wbSure: n => 'Émettre ' + n + ' attestation(s) ? Chacune reçoit un numéro définitif.',
     wbLeave: 'Émission en cours : fermer la page l’arrête ; elle reprendra avec les mêmes numéros.', mqOk: n => n ? n + ' message(s) en file : envoyés dans quelques minutes' : 'Aucun message en attente', wbRules: 'Lancez une fois la plateforme à jour sur l’ordinateur (elle publie les règles d’impression), puis rechargez.', dzReady: n => n ? n + (n > 1 ? ' modèles prêts' : ' modèle prêt') : 'Aucun modèle prêt', formOn: 'Le formulaire accepte les inscriptions', formOff: 'Formulaire fermé : plus d’inscriptions', formStop: 'Fermer et synchroniser',
@@ -571,7 +594,7 @@ const T = {
     dExport: 'Exporter vers Excel', dImport: 'Importer depuis Excel', dSign: 'Liste d’émargement (PDF)', dLister: 'Générateur de listes',
     dSummary: 'Rapport final (PDF)', erT: 'Inscription en ligne (sans cartes)', erD: 'Une page d’inscription avec les questions du formulaire. Chaque participant reçoit un code de présence et un numéro sur son téléphone, scannés à la fin. Elle ferme avec le formulaire.',
     erPoster: 'Imprimer l’affiche d’inscription (A4)', erClosed: 'Inscriptions fermées (formulaire arrêté).', erHow: ['Scannez le code avec votre téléphone', 'Remplissez l’inscription', 'Gardez votre code de présence : il est scanné à la fin'],
-    erScan: 'Inscrivez-vous', erSub: 'Depuis votre téléphone, en une minute, sans papier', erTip: 'Votre téléphone ne lit pas le code ? Tapez le lien ci-dessus dans le navigateur.', erFoot: 'Votre code de présence est sur votre téléphone : ni carte ni papier', erBrand: 'Plateforme des attestations', lkT: 'Déjà inscrit à une autre activité ? Cherchez-le', lkPh: 'Nom, e-mail ou téléphone...', lkNone: 'Personne avec ce nom, e-mail ou téléphone', pcCard: 'Enregistrer la carte en image', pcLEmail: 'E-mail', pcLNum: 'N° de participant', pcLCerts: 'Attestations', pcCards: n => 'Imprimer les cartes affichées (' + n + ')', pcCardD: 'Scannez ce code à l’entrée et à la sortie : présence enregistrée sans formulaire', allRun: (i, n) => 'Assemblage ' + i + ' / ' + n + '...', allNone: 'Aucune attestation émise', zipRun: 'Préparation du ZIP sur Drive...', raAsk: n => 'Annuler ' + n + ' attestation(s) valides ? La vérification les affiche annulées, et elles se rétablissent une par une. Écrivez le motif :', raDone: (n, f) => n + ' attestation(s) annulée(s)' + (f ? ', ' + f + ' échec(s)' : ''), daSure: 'Supprimer cette activité ? Elle reste 30 jours dans la corbeille.', daValid: 'Elle a des attestations valides : annulez-les d’abord, ou archivez-la', daDone: 'Activité mise à la corbeille', cpDone: 'Copie de l’activité créée', testTo: 'Envoyer un message de test ? Écrivez l’adresse qui le reçoit :', testSent: 'Message de test envoyé', mailBusy: 'Quota d’e-mails presque épuisé : gardé pour les participants', qT: 'Questions supplémentaires', qD: 'Posées dans le formulaire après les questions de base. Une nouvelle question y est ajoutée tout de suite.', qAdd: 'Ajouter une question', qTitle: 'Texte de la question',
+    erScan: 'Inscrivez-vous', erSub: 'Depuis votre téléphone, en une minute, sans papier', erTip: 'Votre téléphone ne lit pas le code ? Tapez le lien ci-dessus dans le navigateur.', erFoot: 'Votre code de présence est sur votre téléphone : ni carte ni papier', erBrand: 'Plateforme des attestations', lkT: 'Déjà inscrit à une autre activité ? Cherchez-le', lkPh: 'Nom, e-mail ou téléphone...', lkNone: 'Personne avec ce nom, e-mail ou téléphone', pcCard: 'Enregistrer la carte en image', pcLEmail: 'E-mail', pcLNum: 'N° de participant', pcLCerts: 'Attestations', pcCards: n => 'Imprimer les cartes affichées (' + n + ')', pcCardD: 'Scannez ce code à l’entrée et à la sortie : présence enregistrée sans formulaire', allRun: (i, n) => 'Assemblage ' + i + ' / ' + n + '...', allNone: 'Aucune attestation émise', byType: 'Par type :', noMail: 'Sans e-mail', zipRun: 'Préparation du ZIP sur Drive...', raAsk: n => 'Annuler ' + n + ' attestation(s) valides ? La vérification les affiche annulées, et elles se rétablissent une par une. Écrivez le motif :', raDone: (n, f) => n + ' attestation(s) annulée(s)' + (f ? ', ' + f + ' échec(s)' : ''), daSure: 'Supprimer cette activité ? Elle reste 30 jours dans la corbeille.', daValid: 'Elle a des attestations valides : annulez-les d’abord, ou archivez-la', daDone: 'Activité mise à la corbeille', cpDone: 'Copie de l’activité créée', testTo: 'Envoyer un message de test ? Écrivez l’adresse qui le reçoit :', testSent: 'Message de test envoyé', mailBusy: 'Quota d’e-mails presque épuisé : gardé pour les participants', qT: 'Questions supplémentaires', qD: 'Posées dans le formulaire après les questions de base. Une nouvelle question y est ajoutée tout de suite.', qAdd: 'Ajouter une question', qTitle: 'Texte de la question',
     qType: 'Type', qOpts: 'Choix (un par ligne)', qReq: 'Réponse obligatoire', qOther: 'Choix « Autre » où le participant écrit sa réponse', qLimits: 'Places par choix (facultatif)', qLimitsD: 'Dans l’ordre des choix, ligne vide = sans limite. Un choix plein affiche « complet » et n’est plus accepté.',
     qWhen: 'Quand poser la question', qAlways: 'Toujours', qWhenIs: (q, o) => `Seulement si la réponse à « ${q} » est : ${o}`, erPick: q => `Un lien et une affiche par choix de « ${q} » (par partenaire)`,
     erPickD: 'Qui ouvre ce lien trouve ce choix déjà coché, et peut le changer.', qHelp: 'Aide (facultatif)', qTr: 'Traduction pour les participants d’une autre langue', qTrD: 'Affichée entre parenthèses à côté de la question. Corrigez-la si besoin.', qTrSug: 'Nouvelle suggestion de Google', qTrBusy: 'Traduction suggérée en cours...', qTrFail: 'Suggestion impossible : écrivez-la vous-même.', qLn: {ar: 'Arabe', fr: 'Français', en: 'Anglais'}, qAdded: 'Question ajoutée au formulaire', qBad: 'Écrivez la question, et ses choix si c’est un choix',
@@ -584,9 +607,9 @@ const T = {
     setLang: 'Langue par défaut des activités', setTickets: 'Nombre de cartes par défaut', setCiv: 'M./Mme devant le nom (attestation et message)', setAttach: 'Joindre le fichier au message',
     setTexts: 'Textes', setTextsD: 'Chaque langue d’activité a ses textes. Dans le message : {name} {title} {serial} {link} {verify} {code} {org} {participant} {portal}.',
     txNames: {civ_m: 'Titre (hommes)', civ_f: 'Titre (femmes)', form_desc: 'Description du formulaire', wa: 'Avant le lien WhatsApp', t_hint: 'Indication au bas de la carte', mail_subject: 'Objet du message', mail_body: 'Texte du message'},
-    setSave: 'Enregistrer les réglages', setSaved: 'Réglages enregistrés', setNoTypes: 'Au moins un type d’attestation', opNames: {edit: 'Participant modifié', 'edit:add': 'Participant ajouté', 'edit:delete': 'Participant supprimé', regcancel: 'A annulé son inscription', setsession: 'Séance changée', link: 'Nouveau lien de scan', actsave: 'Activité enregistrée', mkform: 'Formulaire créé', actstate: 'Activité archivée ou rétablie', team: 'Équipe de l’activité', addtype: 'Attestation supplémentaire', revoke: 'Attestation annulée ou rétablie', formopen: 'Formulaire fermé ou rouvert', 'approve:ask': 'Approbation demandée', 'approve:ok': 'Attestations approuvées', 'approve:off': 'Approbation retirée', designsave: 'Modèle enregistré', mailqueue: 'Envoi des attestations', importrows: 'Import Excel', restore: 'Restauration (corbeille)', resend: 'Message renvoyé', staffsave: 'Compte d’organisateur'}, stCheck: 'À vérifier', stCheckNone: 'Rien à vérifier', stRevoked: 'Attestations annulées', stLogD: 'Les opérations faites sur ce tableau de bord (celles de l’ordinateur y restent).', stLogNone: 'Aucune opération', trT: 'Corbeille', trD: 'Ce qui a été supprimé ici ou sur l’ordinateur ces 30 derniers jours. Le restaurer le remet tel quel ; l’ordinateur le reprend à sa prochaine synchronisation.',
+    setSave: 'Enregistrer les réglages', setSaved: 'Réglages enregistrés', setNoTypes: 'Au moins un type d’attestation', opNames: {regsave: 'Réglages de l’inscription', edit: 'Participant modifié', 'edit:add': 'Participant ajouté', 'edit:delete': 'Participant supprimé', regcancel: 'A annulé son inscription', setsession: 'Séance changée', link: 'Nouveau lien de scan', actsave: 'Activité enregistrée', mkform: 'Formulaire créé', actstate: 'Activité archivée ou rétablie', team: 'Équipe de l’activité', addtype: 'Attestation supplémentaire', revoke: 'Attestation annulée ou rétablie', formopen: 'Formulaire fermé ou rouvert', 'approve:ask': 'Approbation demandée', 'approve:ok': 'Attestations approuvées', 'approve:off': 'Approbation retirée', designsave: 'Modèle enregistré', mailqueue: 'Envoi des attestations', importrows: 'Import Excel', restore: 'Restauration (corbeille)', resend: 'Message renvoyé', staffsave: 'Compte d’organisateur'}, stCheck: 'À vérifier', stCheckNone: 'Rien à vérifier', stRevoked: 'Attestations annulées', stLogD: 'Les opérations faites sur ce tableau de bord (celles de l’ordinateur y restent).', stLogNone: 'Aucune opération', trT: 'Corbeille', trD: 'Ce qui a été supprimé ici ou sur l’ordinateur ces 30 derniers jours. Le restaurer le remet tel quel ; l’ordinateur le reprend à sa prochaine synchronisation.',
     trNone: 'La corbeille est vide', trBack: 'Restaurer', trDone: 'Restauré', trAct: x => 'Activité · ' + x.n + ' participant(s)', trPerson: x => 'Participant de « ' + x.title + ' »', imD: 'Fichier Excel ou CSV, une ligne par personne. Un fichier exporté corrige les personnes par leur numéro ; toute autre ligne ajoute un participant présent. Indiquez le contenu de chaque colonne, puis importez.',
-    imTpl: 'Télécharger le modèle', imBad: 'Fichier illisible', imEmpty: 'Fichier vide ou sans ligne de titres', imSkip: '— non importée —', imGo: n => 'Importer ' + n + ' ligne(s)',
+    imTpl: 'Télécharger le modèle', imFamily: 'Nom de famille en premier ?', imFirst: 'Prénom', imLast: 'Nom', imBad: 'Fichier illisible', imEmpty: 'Fichier vide ou sans ligne de titres', imSkip: '— non importée —', imGo: n => 'Importer ' + n + ' ligne(s)',
     imNoName: 'Choisissez au moins une colonne pour le nom', imNoT: n => `Lignes non importées (${n})`,
     imNoD: 'Le reste du fichier est importé. Corrigez ces lignes dans votre fichier puis importez-le de nouveau : les personnes déjà inscrites ne sont pas ajoutées deux fois.',
     imLine: 'Ligne', imWhy: 'Raison', imNo: {noname: 'Sans nom', email: 'Adresse e-mail mal écrite : ', type: 'Type d’attestation inconnu : ', dup: 'Déjà inscrit à cette activité avec ce type d’attestation',
@@ -594,7 +617,7 @@ const T = {
     imDone: s => s.added + ' ajouté(s), ' + s.updated + ' corrigé(s)' + (s.issued ? ', ' + s.issued + ' inchangé(s) (attestation déjà émise)' : '') + (s.skipped ? ', ' + s.skipped + ' sans nom ignoré(s)' : ''),
     imFields: {id: 'Identifiant (fichier exporté)', ticket: 'N° de carte', first_ar: 'Prénom en arabe', last_ar: 'Nom en arabe', full_ar: 'Nom complet en arabe',
       first_lat: 'Prénom en latin', last_lat: 'Nom en latin', full_lat: 'Nom complet en latin', gender: 'Genre', email: 'E-mail', phone: 'Téléphone',
-      cert_type: 'Type d’attestation', mention: 'Mention / résultat', present: 'Présent (oui/non)', attended: 'Séances suivies'}, prPopup: 'Autorisez la page à ouvrir une fenêtre, puis réessayez', prNoForm: 'Créez d’abord le formulaire : le code de chaque carte l’ouvre', prList: 'Imprimer cette liste telle qu’affichée',
+      cert_type: 'Type d’attestation', mention: 'Mention ou qualité (sous le nom)', present: 'Présent (oui/non)', attended: 'Séances suivies'}, prPopup: 'Autorisez la page à ouvrir une fenêtre, puis réessayez', prNoForm: 'Créez d’abord le formulaire : le code de chaque carte l’ouvre', prList: 'Imprimer cette liste telle qu’affichée',
     smT: 'Rapport final', smInfo: 'L’activité', smNums: 'Les chiffres', smByType: 'Attestations par type', smBySess: 'Présence par séance', smKind: 'Type d’activité',
     smOrg: 'Organisateur', smDates: 'Dates', smHours: 'Durée', smPlace: 'Lieu', smReg: 'Inscrits', smPresent: 'Présents éligibles', smIssued: 'Attestations émises',
     smRevoked: 'Attestations annulées', smMailed: 'Envoyées par e-mail', smReview: 'Inscriptions à vérifier', smCount: 'Nombre', smMade: d => 'Établi le ' + d,
@@ -604,7 +627,6 @@ const T = {
     issueT: 'Émettre et publier les attestations', thType: 'Type', thPresent: 'Présents', thTodo: 'Sans attestation', beforeT: 'Avant l’émission',
     chkProblems: n => `${n} inscriptions à revoir (nom incomplet, e-mail invalide, carte en double)`, chkOk: 'Inscriptions revues : ni nom incomplet, ni e-mail invalide, ni carte en double',
     chkPresent: n => `${n} présents ont droit à l’attestation`,
-   
     issueNote: 'Chaque présent reçoit un numéro définitif. L’émission se fait depuis cette page (ci-dessus), sans l’ordinateur : l’attestation est publiée sur Drive et inscrite au registre de vérification.',
     refreshT: 'Mettre à jour toutes les attestations après une erreur de modèle', mailT: 'Envoi par e-mail', mSentN: 'Envoyés', mQueued: 'En file',
     mTodo: 'Pas encore envoyés', mFailed: 'Échecs',
@@ -668,7 +690,15 @@ const T = {
     shutFull: n => `The maximum number is reached (${n}). To take more: raise it in “Edit activity”, then reopen.`, shutDate: d => `Registration closed on its date: ${d}.`,
     shutLater: (d, n, r) => 'Registration closes by itself' + (d ? ' on ' + d : '') + (d && n ? ' or' : '') + (n ? ` at ${n} people (${r} now)` : '') + '.',
     stillShut: 'Change saved. Registration is still closed: reopen it in the “Registration” step.',
-    newHint: 'The activity is created here directly, with its Google form in its language and its Drive folder; registrations arrive by themselves.',
+    rgT: 'Registration settings', rgWhere: 'Where do participants register?', rgModes: {both: ['Both', 'The Google link and the site’s link; every registration in one list.'],
+      site: ['The site only', 'The platform’s registration page: each participant gets an attendance code on their phone.'], google: ['The Google form only', 'The site’s page open to everyone is closed.']},
+    rgBoxT: 'Basic fields', rgBoxD: 'The name stays required in one language at least. A field that is not asked is not shown to participants; answers already given are kept.',
+    rgBoxes: {name_ar: 'Name in Arabic', name_lat: 'Name in Latin letters', gender: 'Gender', phone: 'Phone', email: 'Email', ticket: 'Card number'}, rgRules: {req: 'Required', opt: 'Optional', hide: 'Not asked'},
+    rgAsk: 'Extra questions asked here', rgSave: 'Save the registration settings', rgSaved: 'Registration settings saved', rgLive: 'Settings saved, but the Google form could not be updated',
+    rgOwnT: 'Forms for some people only', rgOwnD: 'A link given only to those you choose (organizers, supervisors, speakers...), beside the form open to everyone. Their registrations join the same list, with the certificate type you set.',
+    rgOwnNew: 'New form for some people', rgOwnEdit: 'Edit this form', rgName: 'Name of the form', rgNamePh: 'E.g. organizing team', rgType: 'Certificate type of those who use it', rgTypeSame: 'The activity’s own type',
+    rgOn: 'Takes registrations', rgOff: 'Stopped', rgDel: 'Delete', rgDrop: 'Delete this form? Its link stops for good; those who used it stay in the list.', rgSite: 'Registration on the site’s page only: its link and poster are below.',
+    newHint: 'The activity is created here directly, with its form in its language; registrations arrive by themselves.',
     askEdit: 'Save', askNew: 'Create the activity and its form', making: 'Creating the form… up to half a minute', saved: 'Change saved',
     madeAct: 'Activity and form created', madeForm: 'Form created', formFail: 'The activity is saved, but its form could not be created or updated: try again from the Registration step',
     badOrg: 'Organization not found', badVal: 'Invalid value (language or certificate type)',
@@ -677,7 +707,7 @@ const T = {
     bD: 'The person is added as present to each activity you pick; each certificate gets that activity’s number and design, then one email carries them all, and their links and one combined file appear here. Already registered with the same email: no duplicate.',
     firstAr: 'First name in Arabic', lastAr: 'Last name in Arabic', firstLat: 'First name (Latin)', lastLat: 'Last name (Latin)', gender: 'Gender',
     male: 'Male', female: 'Female', certType: 'Certificate type', bEmail: 'Email (receives the message)', email: 'Email', phone: 'Phone',
-    mention: 'Grade / result', bActs: 'Activities', noDesign: 'no design for this type',
+    mention: 'Grade or title (under the name)', bActs: 'Activities', noDesign: 'no design for this type',
     starNote: '* Printed by the chosen activities’ design: fill it in so every copy comes out complete and identical.',
     bSave: 'Request the certificates and email', pickOne: 'Pick at least one activity', lack: 'Fill in what the design prints: ', nameAr: 'name in Arabic',
     nameLat: 'name in Latin script', noname: 'Enter at least the name', badEmail: 'Invalid email',
@@ -692,7 +722,6 @@ const T = {
     scanCodeT: 'Or with the scanning code',
     scanCodeD: page => `The assistant opens ${page} and types this code, no link or QR code needed. It changes with every new link and stops when the activity is archived.`,
     copyCode: 'Copy the code', codeCopied: 'Code copied', issue: 'Issue certificates',
-   
     emailSure: 'Email the certificate to everyone who has not received it yet? The messages join the sending queue and leave within minutes.', sync: 'Fetch registrations now', editAct: 'Edit activity', noTicket: 'No ticket',
     hereIn: s => 'Present in session ' + s, here: 'Present', away: 'Not confirmed', sessions: 'Sessions: ',
     certOf: x => 'Certificate: ' + x, revoked: 'Revoked', code: 'Verification code', download: 'Download', mSent: 'Email sent', mErr: 'Email failed', mBack: 'Email came back',
@@ -742,12 +771,11 @@ const T = {
     nextStep: 'Next step: ', allDone: 'Every step is done', nReg: 'registered',
     nHere: 'present', nCert: 'certificates', copyLink: 'Copy link', noDate: 'No date', platVerify: 'Anyone checks a certificate by its number or QR code.',
     platMe: 'Participants find all their certificates.', platPrivacy: 'What the platform keeps and how it is used.', nPrivacy: 'Privacy',
-    allOrgs: 'All organizers', more: 'More', close: 'Close', dupAct: 'Duplicate (with designs)', archAct: 'Archive the activity', dzFields: {name: 'Full name (activity language)', name_ar: 'Name in Arabic', name_lat: 'Name in Latin letters', serial: 'Certificate number', qr: 'Verification QR', mention: 'Grade / result', title: 'Activity title', dates: 'Dates', hours: 'Duration / hours', place: 'Place', org: 'Organizer', issue_date: 'Issue date', cert_type: 'Certificate type'}, dzLoading: 'Loading the design...', dzFail: 'Failed', dzNone: 'No design for this type yet: upload its file (PDF from Canva, or a PNG/JPG image).',
+    allOrgs: 'All organizers', more: 'More', close: 'Close', dupAct: 'Duplicate (with designs)', archAct: 'Archive the activity', dzFields: {name: 'Full name (activity language)', name_ar: 'Name in Arabic', name_lat: 'Name in Latin letters', serial: 'Certificate number', qr: 'Verification QR', mention: 'Grade or title (under the name)', title: 'Activity title', dates: 'Dates', hours: 'Duration / hours', place: 'Place', org: 'Organizer', issue_date: 'Issue date', cert_type: 'Certificate type'}, dzLoading: 'Loading the design...', dzFail: 'Failed', dzNone: 'No design for this type yet: upload its file (PDF from Canva, or a PNG/JPG image).',
     dzUpload: 'Upload the design', dzReplace: 'Change the file', dzPreparing: 'Preparing the file...', dzBig: 'File too large even reduced', dzUploaded: 'Design uploaded',
     dzSaved: 'Design saved', dzLeave: 'Unsaved changes will be lost. Continue?', pzB: 'Presets', pzT: 'Layout presets', pzD: 'Save where the fields go (fonts, sizes, colours, QR code...) under a name, and apply it to a new background in any activity. Pictures keep only their place.', pzSave: 'Save this layout as a preset', pzName: 'Preset name', pzApply: 'Apply', pzDel: 'Delete', pzNone: 'No presets yet', pzSaved: 'Preset saved', pzApplied: 'Preset applied: check the places, then save', pzSure: n => 'Delete the preset “' + n + '”?', pzSame: n => 'A preset “' + n + '” exists. Replace it?', pzMany: 'Preset limit reached (40): delete one first', pzEmpty: 'Place at least one field before saving a preset', pzRole: 'Only its author or an administrator can delete it', dzHow: 'Drag each field into place; tap it for its size and font. Nothing is saved until “Save”.',
-    dzAdd: 'Add a field', dzText: 'Text', dzImage: 'Image', dzPick: 'Pick a field to edit', dzSize: 'Size', dzWidth: 'Width', dzLines: 'Lines', dzAlign: 'Alignment',
-    dzCenter: 'Centre', dzRight: 'Right', dzLeft: 'Left', dzFont: 'Font', dzDefault: 'Default', dzColor: 'Colour', dzBold: 'Bold', dzDigits: 'Digits', dzDate: 'Date format',
-    dzLong: 'Long (7 November 2026)', dzImgPc: 'A PNG or JPG picture (logo, signature, stamp). Sized by its width; its height follows the picture.', dzPicBad: 'The picture could not be read', dzSampleName: 'Participant name', wbT: 'Issue from this page', wbD: 'Certificates are drawn in your browser with the same design, uploaded to Drive and added to verification. Keep the page open.',
+    dzColor: 'Colour',
+    dzPicBad: 'The picture could not be read', dzSampleName: 'Participant name', wbT: 'Issue from this page', wbD: 'Certificates are drawn in your browser with the same design, uploaded to Drive and added to verification. Keep the page open.',
     wbGo: n => 'Issue ' + n + ' certificate(s) now', wbNone: 'No certificates waiting (present people with a ready design)', wbNoDesign: x => 'No ready design for “' + x + '”: ',
     wbRun: (i, n) => 'Issuing ' + i + ' of ' + n + '... keep the page open', wbDone: (n, f) => n + ' certificate(s) issued' + (f ? ', ' + f + ' failed' : ''), wbSure: n => 'Issue ' + n + ' certificate(s) now? Each gets a permanent number.',
     wbLeave: 'Issuing in progress: closing the page stops it; it resumes with the same numbers.', mqOk: n => n ? n + ' message(s) queued: sent within minutes' : 'No messages waiting', wbRules: 'Run the updated platform on the computer once (it publishes the printing rules), then reload.', dzReady: n => n ? n + (n > 1 ? ' designs ready' : ' design ready') : 'No design ready', formOn: 'The form accepts registrations', formOff: 'Form closed: no more registrations', formStop: 'Close and sync',
@@ -790,7 +818,7 @@ const T = {
     qEmail: 'Invalid email', dupT: 'Duplicate card', regAt: 'Registered', seenAt: 'Attendance confirmed', dExport: 'Export to Excel', dImport: 'Import from Excel',
     dSign: 'Attendance sheet (PDF)', dLister: 'List builder', dSummary: 'Final report (PDF)', erT: 'Online registration (no cards)', erD: 'A registration page with the form’s questions. Each participant gets an attendance code and a number on their phone, scanned at the end. It closes with the form.',
     erPoster: 'Print the registration poster (A4)', erClosed: 'Registration is closed (form stopped).', erHow: ['Scan the code with your phone', 'Fill in the registration', 'Keep your attendance code: it is scanned at the end'],
-    erScan: 'Register', erSub: 'From your phone, in a minute, no paper', erTip: 'Your phone does not read the code? Type the link above in the browser.', erFoot: 'Your attendance code is on your phone: no card, no paper', erBrand: 'Certificates platform', lkT: 'Registered in another activity? Find them', lkPh: 'Name, email or phone...', lkNone: 'Nobody with this name, email or phone', pcCard: 'Save the card as a picture', pcLEmail: 'Email', pcLNum: 'Participant no.', pcLCerts: 'Certificates', pcCards: n => 'Print the cards shown (' + n + ')', pcCardD: 'Scan this code on the way in and out: attendance recorded without a form', allRun: (i, n) => 'Gathering ' + i + ' of ' + n + '...', allNone: 'No certificates issued yet', zipRun: 'Preparing the ZIP on Drive...', raAsk: n => 'Revoke ' + n + ' valid certificate(s)? Verification shows them revoked, and they are restored one by one. Type the reason:', raDone: (n, f) => n + ' certificate(s) revoked' + (f ? ', ' + f + ' failed' : ''), daSure: 'Delete this activity? It stays 30 days in the trash.', daValid: 'It has valid certificates: revoke them first, or archive it', daDone: 'Activity moved to the trash', cpDone: 'Copy of the activity made', testTo: 'Send a test message? Type the address that gets it:', testSent: 'Test message sent', mailBusy: 'The daily email quota is nearly used: kept for the participants', qT: 'Extra questions', qD: 'Asked on the form after the basic ones. A new question is added to the form at once.', qAdd: 'Add a question', qTitle: 'Question text',
+    erScan: 'Register', erSub: 'From your phone, in a minute, no paper', erTip: 'Your phone does not read the code? Type the link above in the browser.', erFoot: 'Your attendance code is on your phone: no card, no paper', erBrand: 'Certificates platform', lkT: 'Registered in another activity? Find them', lkPh: 'Name, email or phone...', lkNone: 'Nobody with this name, email or phone', pcCard: 'Save the card as a picture', pcLEmail: 'Email', pcLNum: 'Participant no.', pcLCerts: 'Certificates', pcCards: n => 'Print the cards shown (' + n + ')', pcCardD: 'Scan this code on the way in and out: attendance recorded without a form', allRun: (i, n) => 'Gathering ' + i + ' of ' + n + '...', allNone: 'No certificates issued yet', byType: 'By type:', noMail: 'No email', zipRun: 'Preparing the ZIP on Drive...', raAsk: n => 'Revoke ' + n + ' valid certificate(s)? Verification shows them revoked, and they are restored one by one. Type the reason:', raDone: (n, f) => n + ' certificate(s) revoked' + (f ? ', ' + f + ' failed' : ''), daSure: 'Delete this activity? It stays 30 days in the trash.', daValid: 'It has valid certificates: revoke them first, or archive it', daDone: 'Activity moved to the trash', cpDone: 'Copy of the activity made', testTo: 'Send a test message? Type the address that gets it:', testSent: 'Test message sent', mailBusy: 'The daily email quota is nearly used: kept for the participants', qT: 'Extra questions', qD: 'Asked on the form after the basic ones. A new question is added to the form at once.', qAdd: 'Add a question', qTitle: 'Question text',
     qType: 'Type', qOpts: 'Choices (one per line)', qReq: 'Answer required', qOther: '“Other” choice where the participant writes an answer', qLimits: 'Seats per choice (optional)', qLimitsD: 'In the order of the choices, empty line = no limit. A full choice shows “full” and is no longer taken.',
     qWhen: 'When the question is asked', qAlways: 'Always', qWhenIs: (q, o) => `Only if the answer to “${q}” is: ${o}`, erPick: q => `A link and a poster per choice of “${q}” (per partner)`,
     erPickD: 'Whoever opens this link finds this choice already ticked, and can change it.', qHelp: 'Help (optional)', qTr: 'Translation for participants in another language', qTrD: 'Shown in brackets beside the question. Correct it if needed.', qTrSug: 'New suggestion from Google', qTrBusy: 'Getting the suggested translation...', qTrFail: 'No suggestion: write it yourself.', qLn: {ar: 'Arabic', fr: 'French', en: 'English'}, qAdded: 'Question added to the form', qBad: 'Write the question, and its choices if it is a choice',
@@ -803,9 +831,9 @@ const T = {
     setLang: 'Default activity language', setTickets: 'Default number of cards', setCiv: 'Mr./Ms. before the name (certificate and message)', setAttach: 'Attach the file to the message',
     setTexts: 'Wording', setTextsD: 'Each activity language has its own. In the message: {name} {title} {serial} {link} {verify} {code} {org} {participant} {portal}.',
     txNames: {civ_m: 'Title (men)', civ_f: 'Title (women)', form_desc: 'Form description', wa: 'Before the WhatsApp link', t_hint: 'Hint at the foot of the card', mail_subject: 'Message subject', mail_body: 'Message text'},
-    setSave: 'Save the settings', setSaved: 'Settings saved', setNoTypes: 'At least one certificate type', opNames: {edit: 'Participant changed', 'edit:add': 'Participant added', 'edit:delete': 'Participant deleted', regcancel: 'Cancelled their own registration', setsession: 'Session changed', link: 'New scanning link', actsave: 'Activity saved', mkform: 'Form made', actstate: 'Activity archived or restored', team: 'Activity team', addtype: 'Extra certificate type', revoke: 'Certificate revoked or restored', formopen: 'Form closed or reopened', 'approve:ask': 'Approval requested', 'approve:ok': 'Certificates approved', 'approve:off': 'Approval withdrawn', designsave: 'Design saved', mailqueue: 'Certificates emailed', importrows: 'Excel import', restore: 'Restored from the trash', resend: 'Message resent', staffsave: 'Organizer account'}, stCheck: 'To check', stCheckNone: 'Nothing to check', stRevoked: 'Revoked certificates', stLogD: 'Operations made on this dashboard (the computer keeps its own).', stLogNone: 'No operations yet', trT: 'Trash', trD: 'What was deleted here or on the computer in the last 30 days. Restoring puts it back as it was; the computer takes it back at its next sync.',
+    setSave: 'Save the settings', setSaved: 'Settings saved', setNoTypes: 'At least one certificate type', opNames: {regsave: 'Registration settings', edit: 'Participant changed', 'edit:add': 'Participant added', 'edit:delete': 'Participant deleted', regcancel: 'Cancelled their own registration', setsession: 'Session changed', link: 'New scanning link', actsave: 'Activity saved', mkform: 'Form made', actstate: 'Activity archived or restored', team: 'Activity team', addtype: 'Extra certificate type', revoke: 'Certificate revoked or restored', formopen: 'Form closed or reopened', 'approve:ask': 'Approval requested', 'approve:ok': 'Certificates approved', 'approve:off': 'Approval withdrawn', designsave: 'Design saved', mailqueue: 'Certificates emailed', importrows: 'Excel import', restore: 'Restored from the trash', resend: 'Message resent', staffsave: 'Organizer account'}, stCheck: 'To check', stCheckNone: 'Nothing to check', stRevoked: 'Revoked certificates', stLogD: 'Operations made on this dashboard (the computer keeps its own).', stLogNone: 'No operations yet', trT: 'Trash', trD: 'What was deleted here or on the computer in the last 30 days. Restoring puts it back as it was; the computer takes it back at its next sync.',
     trNone: 'The trash is empty', trBack: 'Restore', trDone: 'Restored', trAct: x => 'Activity · ' + x.n + ' participant(s)', trPerson: x => 'Participant of “' + x.title + '”', imD: 'An Excel or CSV file, one row per person. An exported file corrects people by their number; any other row adds a present participant. Say what each column holds, then import.',
-    imTpl: 'Download the template', imBad: 'The file could not be read', imEmpty: 'The file is empty or has no header row', imSkip: '— not imported —', imGo: n => 'Import ' + n + ' row(s)',
+    imTpl: 'Download the template', imFamily: 'Family name first?', imFirst: 'First', imLast: 'Family', imBad: 'The file could not be read', imEmpty: 'The file is empty or has no header row', imSkip: '— not imported —', imGo: n => 'Import ' + n + ' row(s)',
     imNoName: 'Pick at least one column for the name', imNoT: n => `Rows not imported (${n})`,
     imNoD: 'The rest of the file is in. Correct these rows in your file, then import it again: people already on the list are not added twice.',
     imLine: 'Row', imWhy: 'Reason', imNo: {noname: 'No name', email: 'Email not written correctly: ', type: 'Unknown certificate type: ', dup: 'Already registered in this activity with this certificate type',
@@ -813,7 +841,7 @@ const T = {
     imDone: s => s.added + ' added, ' + s.updated + ' corrected' + (s.issued ? ', ' + s.issued + ' unchanged (certificate already issued)' : '') + (s.skipped ? ', ' + s.skipped + ' without a name skipped' : ''),
     imFields: {id: 'Number (exported file)', ticket: 'Card number', first_ar: 'First name in Arabic', last_ar: 'Last name in Arabic', full_ar: 'Full name in Arabic',
       first_lat: 'First name in Latin', last_lat: 'Last name in Latin', full_lat: 'Full name in Latin', gender: 'Gender', email: 'Email', phone: 'Phone',
-      cert_type: 'Certificate type', mention: 'Grade / result', present: 'Present (yes/no)', attended: 'Sessions attended'}, prPopup: 'Allow the page to open a new window, then try again', prNoForm: 'Make the form first: each card’s code opens it', prList: 'Print this list as shown',
+      cert_type: 'Certificate type', mention: 'Grade or title (under the name)', present: 'Present (yes/no)', attended: 'Sessions attended'}, prPopup: 'Allow the page to open a new window, then try again', prNoForm: 'Make the form first: each card’s code opens it', prList: 'Print this list as shown',
     smT: 'Final report', smInfo: 'The activity', smNums: 'The numbers', smByType: 'Certificates by type', smBySess: 'Attendance per session', smKind: 'Kind of activity',
     smOrg: 'Organizer', smDates: 'Dates', smHours: 'Duration', smPlace: 'Place', smReg: 'Registered', smPresent: 'Eligible attendees', smIssued: 'Certificates issued',
     smRevoked: 'Certificates revoked', smMailed: 'Emailed', smReview: 'Registrations to check', smCount: 'Count', smMade: d => 'Made on ' + d,
@@ -823,7 +851,6 @@ const T = {
     issueT: 'Issue and publish certificates', thType: 'Type', thPresent: 'Present', thTodo: 'Without certificate', beforeT: 'Before issuing',
     chkProblems: n => `${n} registrations to review (name missing, invalid email, duplicate card)`, chkOk: 'Registrations reviewed: no missing name, invalid email or duplicate card',
     chkPresent: n => `${n} present are entitled to a certificate`,
-   
     issueNote: 'Each present person gets a final number. Issuing is done from this page (above), without the computer: the certificate is uploaded to Drive and recorded for verification.',
     refreshT: 'Update every certificate after a design mistake', mailT: 'Emailing', mSentN: 'Sent', mQueued: 'Queued', mTodo: 'Not sent yet', mFailed: 'Failed',
     mailWhys: {'العنوان غير موجود': 'No such address', 'ما بعد @ في العنوان غير صحيح': 'Wrong part after @', 'صندوق المستلم ممتلئ': 'Mailbox full', 'رفضه خادم المستلم': 'Refused by the recipient’s server'},
@@ -930,7 +957,7 @@ let news = null, typing = false, busy = 0, asked = 0;
 ['input', 'change'].forEach(n => document.addEventListener(n, () => { typing = true; }, true));
 ['pointerdown', 'keydown', 'wheel'].forEach(n => document.addEventListener(n, e => {
   busy = Date.now();
-  if (n === 'pointerdown' && e.target.closest('.stage')) typing = true;  // moving a design's fields
+  if (n === 'pointerdown' && e.target.closest('.studio')) typing = true;  // moving a design's fields
 }, {capture: true, passive: true}));
 async function freshen(wait) {
   const free = () => !document.hidden && me && shown.size && !news && !document.querySelector('dialog[open]');
@@ -1287,7 +1314,7 @@ function showSingle(a, people) {  // its holder(s), its design, then the certifi
   };
   const act = (key, fn, cls) => { const b = btn(t(key), () => fn(b), cls); return b; };
   const holder = p => {
-    const mailed = Number(p.emailed) === 1, queued = p.mail && p.mail.status === 'pending', done = p.serial && p.link, can_ = okEmail(p.email || '');
+    const mailed = Number(p.emailed) === 1, queued = p.mail && p.mail.status === 'pending', done = p.serial && p.link, can_ = reaches(p.email);
     const state = p.revoked ? ['err', 'revoked'] : !done ? ['', 'sgDraft'] : mailed ? ['ok', 'sgSent'] : queued ? ['gold', 'sgQueued'] : ['gold', 'sgIssued'];
     return el('div', {className: 'bar', style: 'border-top:1px solid var(--line);padding:12px 0;gap:8px'},
       el('div', {style: 'flex:1;min-width:200px'}, el('b', {dir: 'auto', textContent: pname(p)}), ' ', el('span', {className: 'badge ' + state[0], textContent: t(state[1])}),
@@ -1354,7 +1381,7 @@ async function showList(then) {
   const q = el('input', {type: 'search', placeholder: t('fSearch'), ariaLabel: t('fSearch')});
   const fk = pick(opts('kind'), 'fKinds'), fo = pick(opts('org'), 'fOrgs');
   const cards = acts.map(a => {
-    const done = [/^https:/.test(a.form || ''), Number(a.present) > 0, Number(a.issued) > 0, Number(a.issued) > 0 && (a.unsent === undefined ? Number(a.emailed) >= Number(a.issued) : !a.unsent)];  // unsent: said by the Apps Script since 1.62
+    const done = [opened(a), Number(a.present) > 0, Number(a.issued) > 0, Number(a.issued) > 0 && (a.unsent === undefined ? Number(a.emailed) >= Number(a.issued) : !a.unsent)];  // unsent: said by the Apps Script since 1.62
     const now = done.indexOf(false);
     const card = el('a', {className: 'act rise', href: '#a' + a.id},
       el('div', {className: 'bar', style: 'gap:6px'}, el('span', {className: 'badge gold', dir: 'auto', textContent: a.kind || t('activity')}),
@@ -1402,6 +1429,7 @@ async function showList(then) {
 
 const hereTime = iso => iso ? new Date(Date.parse(iso) - new Date(iso).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : '';  // as a date field holds it
 // why nobody can register (the server's regShut): its number, its date, by hand, or ''
+const opened = a => !!(/^https:/.test(a.form || '') || a.site);  // people can register: Google's form, or the site alone
 const regShut = a => a.capacity && a.registered >= a.capacity ? 'full' : a.closes_at && Date.parse(a.closes_at) <= Date.now() ? 'date' : a.form_closed ? 'hand' : '';
 
 // new activity (a null), made here with its Google form, or its details changed (its form's title and text follow)
@@ -1426,6 +1454,7 @@ function activityForm(ch, a, done, close) {
     el('div', {className: 'grid2'}, f('tickets', t('fTickets'), {type: 'number', min: 0, max: 2000}), f('whatsapp', t('fWa'), {dir: 'ltr', type: 'url'})),
     ch.limits ? [el('div', {className: 'grid2'}, f('closes_at', t('fCloses'), {type: 'datetime-local', value: hereTime(v.closes_at)}), f('capacity', t('fCap'), {type: 'number', min: 1, max: 100000})),
       el('p', {className: 'hint', textContent: t('capHint')})] : null,
+    a ? null : s('mode', t('rgWhere'), Object.entries(t('rgModes')).map(([k, x]) => [k, x[0]])),
     a || !ch.templates.length ? null : s('template', t('fTpl'), [['', t('noTpl')], ...ch.templates.map(x => [x.id, x.name])]),
     el('p', {className: 'hint', textContent: t(a ? 'editHint' : 'newHint')}),
     el('div', {className: 'row'}, save, btn(t('back'), close, 'ghost')), err);
@@ -1545,8 +1574,10 @@ const gLink = (icon, label, url) => url && /^[\w:/.#?=-]+$/.test(url)  // the ac
 const pcDoc = (key, sub) => el('span', {className: 'doclink locked', title: t('onPcT')}, el('b', {}, t(key), pcTag()), sub ? el('small', {textContent: sub}) : null);
 const doc = (key, run) => el('a', {className: 'doclink', href: '#', role: 'button', onclick: e => { e.preventDefault(); run(); }}, el('b', {textContent: t(key)}));
 const okEmail = e => /^[!-?A-~]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(e);
+// an address to write to: those made up to fill the box (salma@example.com) never are (the server's FAKE)
+const reaches = e => okEmail(e || '') && !/@([\w-]+\.)*(example(\.(com|net|org|edu))?|test|invalid|localhost|local)$/i.test(e);
 const quality = p => [!(p.name_ar || p.name_lat || p.name) && t('qName'), p.email && !okEmail(p.email) && t('qEmail')].filter(Boolean);
-const contact = p => el('td', {className: 'muted c-wide', dataset: {l: t('contact')}, style: 'font-size:12px'}, p.email || p.phone ? el('span', {className: 'ltr'},  // an address breaks before its @ only
+const contact = p => el('td', {className: 'muted c-wide', dataset: {l: t('contact')}, style: 'font-size:12px'}, p.email && okEmail(p.email) && !reaches(p.email) ? el('span', {className: 'badge', title: p.email, textContent: t('noMail')}) : p.email || p.phone ? el('span', {className: 'ltr'},  // an address breaks before its @ only
   (p.email || '').split(/(?=@)/).map((x, i) => i ? [el('wbr'), x] : x), p.email && p.phone ? el('br') : null, p.phone || null) : null);
 const pname = p => p.name || p.name_ar || p.name_lat || '';
 const mailWhy = p => (p.mail.error || '').split(' — ')[0];  // the summary alone; the server's own words stay in the hint
@@ -1570,7 +1601,7 @@ async function showActivity(id, tab) {
   const persons = people.filter(p => !p.of), issued = people.filter(p => p.serial), live = issued.filter(p => !p.revoked), emailed = people.filter(p => Number(p.emailed) === 1);
   const waiting = people.filter(p => isPresent(p) && (!p.serial || !p.link) && !p.revoked);  // for their certificate, then for its message
   const back = p => p.mail && ['error', 'bounced'].includes(p.mail.status);  // their message did not arrive
-  const unsent = live.filter(p => p.link && okEmail(p.email || '') && Number(p.emailed) !== 1 && !(p.mail && ['pending', 'bounced'].includes(p.mail.status)));
+  const unsent = live.filter(p => p.link && reaches(p.email) && Number(p.emailed) !== 1 && !(p.mail && ['pending', 'bounced'].includes(p.mail.status)));
   const tickets = {};
   people.forEach(p => { if (p.ticket) tickets[p.ticket] = (tickets[p.ticket] || 0) + 1; });
   const problem = p => quality(p).length || tickets[p.ticket] > 1;
@@ -1617,7 +1648,7 @@ async function showActivity(id, tab) {
     org ? nextStep() : null);
   function nextStep() {  // what the activity asks for first, as on the computer
     const lost = live.filter(back).length;
-    const [k, tab, n] = !persons.length ? [a.form ? 'nsOpen' : 'nsForm', 'register'] : !people.some(isPresent) && !issued.length ? ['nsHere', 'people']
+    const [k, tab, n] = !persons.length ? [opened(a) ? 'nsOpen' : 'nsForm', 'register'] : !people.some(isPresent) && !issued.length ? ['nsHere', 'people']
       : waiting.length ? !held(a) ? ['nsIssue', 'issue', waiting.length] : a.approval ? ['nsHeld', 'issue'] : ['nsAsk', 'issue', waiting.length] : unsent.length ? ['nsMail', 'issue', unsent.length] : lost ? ['nsBack', 'people', lost] : [];
     const [what, button] = !k ? [] : n ? t(k)(n) : t(k), look = persons.filter(problem).length;
     return el('div', {className: 'nextstep' + (k ? '' : ' done')},
@@ -1627,13 +1658,13 @@ async function showActivity(id, tab) {
   }
   // the steps, as on the computer; a helper has the attendance only
   const ready = Object.keys(((a.choices || {}).needs || {})[a.id] || {}).length;  // the designs with their file and a name
-  const steps = (org ? [['register', 's1', /^https:/.test(a.form || ''), t(a.form ? 'formReady' : 'noForm')],
+  const steps = (org ? [['register', 's1', opened(a), t(opened(a) ? 'formReady' : 'noForm')],
     ['people', 's2', people.some(here), persons.length ? t('hereOf')(persons.filter(here).length, persons.length) : t('noPeople')],
     ['design', 's3', ready > 0, t('dzReady')(ready)],
     ['issue', 's4', issued.length > 0, issued.length ? t('issuedSent')(issued.length, emailed.length) : t('noIssued')]]
     : [['people', 's2', people.some(here), t('hereOf')(persons.filter(here).length, persons.length)]]);
   tab = {overview: 'people', requests: 'issue'}[tab] || tab;
-  if (!steps.some(x => x[0] === tab)) tab = org && !a.form ? 'register' : 'people';
+  if (!steps.some(x => x[0] === tab)) tab = org && !opened(a) ? 'register' : 'people';
   const nav = el('nav', {className: 'steptabs', ariaLabel: t('stepsL'), style: org ? '' : 'grid-template-columns:minmax(0,1fr)'},
     ...steps.map(([k, key, done, sub], i) => el('a', {href: '#a' + a.id + '/' + k, dataset: {t: k}, onclick: e => { e.preventDefault(); open(k); }},
       el('span', {className: 'n' + (done ? ' done' : '')}, done ? ic('check') : done === null ? ic('lock') : String(i + 1)),
@@ -1653,7 +1684,7 @@ async function showActivity(id, tab) {
       : !shut && (a.closes_at || a.capacity) ? el('p', {textContent: t('shutLater')(when(a.closes_at), a.capacity, a.registered)}) : null;
     return [el('div', {className: 'grid2'},
       el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('form'), t('formT')),
-        /^https:/.test(a.form || '') ? [el('div', {className: 'bar', style: 'margin-bottom:8px'},
+        opened(a) ? [el('div', {className: 'bar', style: 'margin-bottom:8px'},
           el('span', {className: 'badge ' + (shut ? 'err' : 'ok')}, ic(shut ? 'lock' : 'check'), t(shut ? 'formOff' : 'formOn')), el('span', {className: 'sp'}),
           el('button', {type: 'button', className: shut ? 'sec sm' : 'danger sm', onclick: async e => {
             const b = e.currentTarget;
@@ -1664,11 +1695,11 @@ async function showActivity(id, tab) {
             toast(r.status === 'full' ? t('shutFull')(a.capacity) : r.status === 'fail' ? t('formNoPerm') : t('saveFail'));
             b.disabled = false;
           }}, ic(shut ? 'sync' : 'lock'), t(shut ? 'formReopen' : 'formStop'))),
-          note, el('p', {className: 'muted', style: 'margin-top:0', textContent: t('formD')}), linkBox(a.form, a.title),
+          note, el('p', {className: 'muted', style: 'margin-top:0', textContent: t(a.site ? 'rgSite' : 'formD')}), a.site ? null : linkBox(a.form, a.title),
           el('div', {className: 'links'}, gLink('sheet', t('lSheet'), a.sheet_id && 'https://docs.google.com/spreadsheets/d/' + a.sheet_id),
             gLink('folder', t('lFolder'), a.folder_id && 'https://drive.google.com/drive/folders/' + a.folder_id),
-            gLink('chart', t('lResp'), a.form_id && 'https://docs.google.com/forms/d/' + a.form_id + '/edit#responses'))]
-          : [note, el('p', {textContent: t('noFormD')}), el('button', {type: 'button', onclick: async e => {
+            a.site ? null : gLink('chart', t('lResp'), a.form_id && 'https://docs.google.com/forms/d/' + a.form_id + '/edit#responses'))]
+          : [note, el('p', {textContent: t('noFormD')}), a.reg ? regSettings(a, reload) : el('button', {type: 'button', onclick: async e => {
             const b = e.currentTarget;
             b.disabled = true;
             toast(t('making'));
@@ -1679,7 +1710,8 @@ async function showActivity(id, tab) {
           }}, ic('plus'), t('makeForm'))]),
       el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('cert'), t('ticketsT')),
         el('p', {className: 'muted', style: 'margin-top:0'}, el('b', {style: 'color:var(--ink)', textContent: t('ticketsN')(a.tickets || 0)}), t('ticketsD')(Math.ceil((a.tickets || 0) / 14))),
-        el('div', {className: 'bar'}, el('button', {type: 'button', disabled: !a.tickets, title: a.form ? null : t('prNoForm'), onclick: () => printTickets(a)}, ic('print'), t('ticketsPdf')), el('button', {type: 'button', className: 'ghost', onclick: editAct}, t('ticketsChange'))))), org && a.reg_key ? regCard(a) : null, org ? questionsCard(a, reload) : null];
+        el('div', {className: 'bar'}, el('button', {type: 'button', disabled: !a.tickets, title: opened(a) ? null : t('prNoForm'), onclick: () => printTickets(a)}, ic('print'), t('ticketsPdf')), el('button', {type: 'button', className: 'ghost', onclick: editAct}, t('ticketsChange'))))), org && a.reg_key && !(a.reg && a.reg.mode === 'google') ? regCard(a) : null,
+      org && a.reg && opened(a) ? el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('form'), t('rgT')), regSettings(a, reload)) : null, org && a.reg && opened(a) ? ownForms(a, reload) : null, org ? questionsCard(a, reload) : null];
   }
 
   // 2. attendance and participants
@@ -1808,8 +1840,7 @@ async function showActivity(id, tab) {
     draw();
     const docs = el('details', {className: 'menu'}, el('summary', {className: 'btn sec'}, t('more') + ' ▾'),
       el('div', {className: 'items'}, btn(t('crewB'), () => crewSheet(a, reload), 'ghost'), btn(t('dSign'), () => printSign(a, people), 'ghost'), btn(t('prList'), () => printShown(a, shown, f.selectedOptions[0].textContent, org), 'ghost'),
-        btn(t('dSummary'), () => printSummary(a, people, isPresent), 'ghost'), btn(t('dExport'), () => exportXlsx(a, people).catch(() => toast(t('reqFail'))), 'ghost'),
-        btn(t('dImport'), () => { const close = sheet(importSheet(a, () => close(), reload)); }, 'ghost')));
+        btn(t('dSummary'), () => printSummary(a, people, isPresent), 'ghost'), btn(t('dExport'), () => exportXlsx(a, people).catch(() => toast(t('reqFail'))), 'ghost')));
     const cols = [t('hereCol'), ...(cards ? [t('ticket')] : []), t('name'), t('certType'), t('cert'), ...(org ? [t('contact'), ''] : [])];
     return el('div', {className: 'card'},
       el('div', {className: 'sec-h'}, el('h2', {}, ic('people'), t('tPeople'), ' ', count), el('span', {className: 'sp'}),
@@ -1822,7 +1853,8 @@ async function showActivity(id, tab) {
           toast(t(r.status === 'ok' ? 'sent' : r.status === 'exists' ? 'exists' : 'reqFail'));
           b.disabled = false;
         }}, ic('sync'), t('sync')) : null,
-        org ? el('button', {type: 'button', className: a.form ? 'sec' : '', onclick: () => { const close = sheet(personForm(a, null, () => { close(); reload(); }, () => close())); }}, ic('plus'), t('addPerson')) : null,
+        org ? el('button', {type: 'button', className: opened(a) ? 'sec' : '', onclick: () => { const close = sheet(personForm(a, null, () => { close(); reload(); }, () => close())); }}, ic('plus'), t('addPerson')) : null,
+        org ? el('button', {type: 'button', className: 'sec', onclick: () => { const close = sheet(importSheet(a, () => close(), reload)); }}, ic('sheet'), t('dImport')) : null,
         org ? docs : null),
       looks() ? null : el('p', {className: 'hint', style: 'margin:0 0 10px', textContent: t('syncNote')}),
       people.length ? [el('div', {className: 'tools'}, q, f, so),
@@ -1843,10 +1875,17 @@ async function showActivity(id, tab) {
     const failed = live.filter(p => back(p) && Number(p.emailed) !== 1);
     const queued = live.filter(p => p.mail && p.mail.status === 'pending').length;
     const todo = unsent.length;
-    const reach = live.filter(p => okEmail(p.email || '')).length;
+    const reach = live.filter(p => reaches(p.email)).length;
     const check = (ok, text) => el('div', {style: 'font-size:13px;margin-top:4px;display:flex;gap:6px;align-items:center'},
       el('span', {style: 'color:var(--' + (ok ? 'ok' : 'warn') + ')'}, ic(ok ? 'check' : 'alert')), el('span', {style: ok ? '' : 'font-weight:600', textContent: text}));
     const stat = (n, key) => el('div', {className: 'stat'}, el('b', {textContent: n}), el('span', {textContent: t(key)}));
+    const issuedTypes = [...new Set(live.map(p => p.type || a.cert_type))];  // the types issued here: each can be downloaded apart
+    const byType = run => issuedTypes.length > 1 ? el('div', {className: 'bytype'}, el('span', {className: 'muted', textContent: t('byType')}), ...issuedTypes.map(x => el('button', {type: 'button', className: 'ghost sm', dir: 'auto', textContent: x, onclick: () => run(x)}))) : null;
+    const zip = async type => {
+      toast(t('zipRun'));
+      const r = await call('certzip', {id: a.id, type}).catch(() => ({}));
+      if (r.status === 'ok') open(r.url, '_blank', 'noopener'); else toast(t(r.status === 'none' ? 'allNone' : 'reqFail'));
+    };
     const out = [];
     if (org && a.approve && (waiting.length || a.approval)) out.push(approvalBox(a, reload));
     if (org) out.push(webIssue(a, waiting, reload));
@@ -1906,14 +1945,10 @@ async function showActivity(id, tab) {
         el('p', {className: 'muted', textContent: t('mailNote')}))));
     out.push(el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('folder'), t('docsT')),
       el('div', {className: 'docgroups'},
-        el('div', {}, el('h3', {}, ic('print'), t('gPrint')), doc('docAll', () => allCertificates(a, people)), doc('docSign', () => printSign(a, people)), doc('docSummary', () => printSummary(a, people, isPresent))),
+        el('div', {}, el('h3', {}, ic('print'), t('gPrint')), doc('docAll', () => allCertificates(a, people)), byType(x => allCertificates(a, people, x)), doc('docSign', () => printSign(a, people)), doc('docSummary', () => printSummary(a, people, isPresent))),
         el('div', {}, el('h3', {}, ic('chat'), t('gChat')), doc('docReport', () => printRecipients(a, people)),
           doc('docUndelivered', () => printShown(a, live.filter(back), t('docUndelivered'), true))),
-        el('div', {}, el('h3', {}, ic('sheet'), t('gArchive')), doc('docXlsx', () => exportXlsx(a, people)), doc('docZip', async () => {
-          toast(t('zipRun'));
-          const r = await call('certzip', {id: a.id}).catch(() => ({}));
-          if (r.status === 'ok') open(r.url, '_blank', 'noopener'); else toast(t(r.status === 'none' ? 'allNone' : 'reqFail'));
-        }))),
+        el('div', {}, el('h3', {}, ic('sheet'), t('gArchive')), doc('docXlsx', () => exportXlsx(a, people)), doc('docZip', () => zip()), byType(x => zip(x)))),
       el('div', {className: 'links'}, gLink('folder', t('lFolder'), a.folder_id && 'https://drive.google.com/drive/folders/' + a.folder_id),
         gLink('sheet', t('lSheet'), a.sheet_id && 'https://docs.google.com/spreadsheets/d/' + a.sheet_id),
         el('a', {href: new URL('.', location.href).href, target: '_blank', rel: 'noopener'}, ic('verify'), t('lVerify')))));
@@ -2199,6 +2234,7 @@ async function certificatePdf(designBytes, layout, values) {
   return doc.save();
 }
 
+const gendered = (text, gender) => String(text || '').replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, m, f) => gender === 'f' ? f : m);  // «{حضر|حضرت}», as the app's core.gendered
 async function drawCertificate(ctx, layout, values, scale) {
   for (const [k, f] of Object.entries(layout)) {
     if (k === 'qr') { await drawQr(ctx, f, values.qr, scale); continue; }
@@ -2207,7 +2243,7 @@ async function drawCertificate(ctx, layout, values, scale) {
       if (f._img) ctx.drawImage(f._img, f.x * scale - w / 2, f.y * scale - h / 2, w, h);
       continue;
     }
-    const text = k === 'issue_date' && f.datefmt === 'long' ? values.issue_date_long : values[k] || f.text;
+    const text = gendered(k === 'issue_date' && f.datefmt === 'long' ? values.issue_date_long : values[k] || f.text, values.gender);
     await drawText(ctx, k, f, text, values.lang, scale);
   }
 }
@@ -2294,8 +2330,9 @@ body {margin: 0; font-family: plex, sans-serif; color: #1b2433; background: #fff
 function printTickets(a) {  // 14 cards per A4 sheet, each QR opens the form with its number filled in
   const P = printWords(a), c = docColor(a);
   if (!P) return toast(t('wbRules'));
-  if (!a.form) return toast(t('prNoForm'));
-  const url = s => a.ticket_q ? a.form + (a.form.includes('?') ? '&' : '?') + 'usp=pp_url&entry.' + parseInt(a.ticket_q, 16) + '=' + s : a.form;
+  if (!opened(a)) return toast(t('prNoForm'));
+  const page = a.reg && a.reg.mode !== 'google' && regLink(a);  // without a box for its number on Google's form, a card opens the site's page
+  const url = s => !a.ticket_q && page ? page + '&t=' + s : a.ticket_q ? a.form + (a.form.includes('?') ? '&' : '?') + 'usp=pp_url&entry.' + parseInt(a.ticket_q, 16) + '=' + s : a.form;
   printDoc('tickets-' + a.id, a.lang, `@page {size: A4; margin: 0}
 .pg {width: 210mm; height: 296.8mm; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(7, 1fr);}
 .tk {display: flex; border: 0 dashed #bfbfbf; border-width: 0 0 .4pt .4pt; overflow: hidden;}
@@ -2403,7 +2440,7 @@ const XL_COLS = [['id', 'المعرف (لا تغيّره)'], ['ticket', 'رقم 
   ['present', 'حاضر (نعم/لا)'], ['cert_type', 'نوع الشهادة'], ['mention', 'الميزة/النتيجة'], ['serial', 'رقم الشهادة'], ['verify_code', 'رمز التحقق'],
   ['link', 'رابط الشهادة'], ['verify_link', 'رابط التحقق'], ['emailed', 'أُرسل البريد'], ['mail_note', 'حالة البريد'], ['attended', 'الحصص المحضورة'],
   ['registered', 'وقت التسجيل'], ['seen_at', 'وقت تأكيد الحضور']];  // as the app's XL_COLS
-const TEMPLATE_COLS = ['ticket', 'first_ar', 'last_ar', 'first_lat', 'last_lat', 'gender', 'email', 'phone', 'cert_type', 'present'];
+const TEMPLATE_COLS = ['gender', 'cert_type', 'mention', 'present', 'phone', 'email'], TEMPLATE_LABELS = {gender: 'الجنس (ذكر/أنثى)', mention: 'الميزة أو الصفة تحت الاسم'};  // after the names; as the app's
 const IM_FIELDS = ['id', 'ticket', 'first_ar', 'last_ar', 'full_ar', 'first_lat', 'last_lat', 'full_lat', 'gender', 'email', 'phone', 'cert_type', 'mention', 'present', 'attended'];
 
 function saveXlsx(name, sheets) {  // [[sheet name, rows]] as a file the browser downloads; text stays text (never a formula)
@@ -2431,17 +2468,19 @@ async function exportXlsx(a, people) {
 
 async function templateXlsx(a) {  // the import's own columns (and the activity's questions), with a sheet saying what each takes
   await lib('xlsx');
-  const lab = Object.fromEntries(XL_COLS);
-  const ex = {ticket: 'T' + a.id + '-001 (أو فارغ لمن لا بطاقة له)', first_ar: 'سلمى', last_ar: 'العلوي', first_lat: 'Salma', last_lat: 'ALAOUI',
-    gender: 'f (أنثى) أو m (ذكر)', email: 'salma@example.com', phone: '0612345678', cert_type: 'أحد: ' + a.types.join('، '), present: 'نعم أو لا'};
-  saveXlsx('template-' + a.id + '.xlsx', [['المشاركون', [[...TEMPLATE_COLS.map(k => lab[k]), ...(a.questions || []).map(q => q.title)]]],
-    ['تعليمات', [['العمود', 'مثال وما يُكتب فيه'], ...TEMPLATE_COLS.map(k => [lab[k], ex[k]]), [],
-      ['سطر لكل شخص في ورقة «المشاركون». الاسم بالعربية أو باللاتينية إلزامي، وباقي الأعمدة اختيارية.']]]]);
+  const lab = Object.assign(Object.fromEntries(XL_COLS), TEMPLATE_LABELS), names = ['first_ar', 'last_ar', 'first_lat', 'last_lat'];
+  if (a.lang !== 'ar') names.push(...names.splice(0, 2));  // the activity's own language first: the only required columns
+  const cols = [...names, ...TEMPLATE_COLS], need = names.slice(0, 2);
+  const ex = {first_ar: 'سلمى', last_ar: 'العلوي', first_lat: 'Salma', last_lat: 'ALAOUI', gender: 'أنثى أو ذكر (دونه تصدر الشهادة بلا «السيد/السيدة»)', email: 'salma@gmail.com', phone: '0612345678',
+    cert_type: 'أحد: ' + a.types.join('، ') + ' (فارغ: نوع شهادة النشاط)', mention: 'Capitaine au long cours', present: 'نعم أو لا (فارغ: حاضر)'};
+  saveXlsx('template-' + a.id + '.xlsx', [['المشاركون', [[...cols.map(k => lab[k] + (need.includes(k) ? ' *' : '')), ...(a.questions || []).map(q => q.title)]]],
+    ['تعليمات', [['العمود', 'إلزامي؟', 'مثال وما يُكتب فيه'], ...cols.map(k => [lab[k], need.includes(k) ? 'إلزامي' : 'اختياري', ex[k]]), [],
+      ['سطر لكل شخص في ورقة «المشاركون»، ثم ارفع الملف من «استيراد من Excel».']]]]);
 }
 
 // what a column of any file is, from its title (and the script of its values, for names), as the app's guess_field
 const GUESS = [['email', ['mail', 'بريد', 'courriel']], ['phone', ['هاتف', 'tel', 'phone', 'gsm', 'واتساب', 'whatsapp', 'mobile']], ['ticket', ['بطاقة', 'ticket']],
-  ['gender', ['جنس', 'genre', 'sexe', 'gender', 'civilit']], ['mention', ['ميزة', 'نتيجة', 'mention', 'note', 'result']], ['cert_type', ['نوع الشهادة']],
+  ['gender', ['جنس', 'genre', 'sexe', 'gender', 'civilit']], ['mention', ['ميزة', 'نتيجة', 'mention', 'note', 'result', 'صفة', 'وظيفة', 'fonction', 'qualité', 'qualite']], ['cert_type', ['نوع الشهادة']],
   ['attended', ['حصص', 'séances', 'sessions']], ['present', ['حاضر', 'حضور', 'présen', 'presen']],
   ['full', ['الكامل', 'complet', 'full', 'الاسم والنسب', 'nom et prénom', 'nom & prénom']], ['first', ['الشخصي', 'prénom', 'prenom', 'first']],
   ['last', ['العائلي', 'النسب', 'nom', 'last', 'famille', 'surname']], ['full', ['الاسم', 'name']]];
@@ -2455,9 +2494,16 @@ function guessField(head, samples, taken) {
 }
 
 const CIVILITY = /^\s*(السيد\s*\(ة\)|السيدة|السيد|monsieur|madame|mme|mlle|mr\.?|m\.)\s+/i;
+// a full name in one cell -> [first, family] (the app's core.split_name): its first word, then the rest; or the other way round
+const NAME_PART = /^(?:el|al|ben|ibn|a[iï]t|ould|bou|abou|abd|عبد|ابن|بن|[اأآ]يت|ولد|[اأ]بو|بو)\s+\S/i;
+function splitName(full, familyFirst) {
+  const words = full.trim().split(/\s+/), n = NAME_PART.test(words.join(' ')) && words.length > 2 ? 2 : 1;
+  const one = words.slice(0, n).join(' '), rest = words.slice(n).join(' ');
+  return familyFirst ? [rest, one] : [one, rest];
+}
 const GENDER_WORDS = {m: 'm', f: 'f', 'ذكر': 'm', 'أنثى': 'f', h: 'm', homme: 'm', 'm.': 'm', male: 'm', femme: 'f', mme: 'f', female: 'f', 'السيد': 'm', 'السيدة': 'f',
   monsieur: 'm', mr: 'm', 'mr.': 'm', madame: 'f', mlle: 'f'};
-function importRow(map, r) {  // one row as the server takes it, or null when it is empty
+function importRow(map, r, familyFirst = []) {  // one row as the server takes it, or null when it is empty; familyFirst: its columns that start with the family name
   const v = {};
   map.forEach((k, i) => { if (k) v[k] = String(r[i] == null ? '' : r[i]).trim(); });
   if (!Object.values(v).some(Boolean)) return null;
@@ -2470,7 +2516,7 @@ function importRow(map, r) {  // one row as the server takes it, or null when it
       full = full.slice(c[0].length);
       if (!v.gender) v.gender = GENDER_WORDS[c[1].toLowerCase()] || '';
     }
-    if (full && !v['first_' + s] && !v['last_' + s]) [v['first_' + s], v['last_' + s]] = [full.split(/\s+/)[0], full.split(/\s+/).slice(1).join(' ')];
+    if (full && !v['first_' + s] && !v['last_' + s]) [v['first_' + s], v['last_' + s]] = splitName(full, familyFirst.includes('full_' + s));
   }
   const out = {};
   Object.entries(v).forEach(([k, x]) => {
@@ -2496,23 +2542,38 @@ function importSheet(a, close, reload) {
       const ws = wb.Sheets[wb.SheetNames[0]], first = ws['!ref'] ? XLSX.utils.decode_range(ws['!ref']).s.r + 1 : 1;
       rows = XLSX.utils.sheet_to_json(ws, {header: 1, defval: '', raw: false, blankrows: true}).map((r, i) => Object.assign(r.map(c => String(c).trim()), {line: first + i}));  // its line in the file
     } catch (e) { say.textContent = t('imBad'); return; }
-    while (rows.length && rows[0].filter(Boolean).length < 2) rows.shift();  // a title line above the headers
+    const wide = rows.some(r => r.filter(Boolean).length > 1);
+    while (rows.length && rows[0].filter(Boolean).length < (wide ? 2 : 1)) rows.shift();  // a title line above the headers
+    if (rows.length && !wide && !guessField(rows[0].find(Boolean), [], new Set())) rows.unshift(rows[0].map(x => x ? 'الاسم الكامل' : ''));  // names alone, without a title
     rows = rows.filter((r, i) => !i || r.some(Boolean)).slice(0, 3001);
     if (rows.length < 2) { say.textContent = t('imEmpty'); return; }
     const head = rows[0], qs = a.questions || [], F = t('imFields');
     const exact = {};
-    XL_COLS.forEach(([k, l]) => { if (IM_FIELDS.includes(k)) exact[l] = exact[k] = k; });
+    XL_COLS.forEach(([k, l]) => { if (IM_FIELDS.includes(k)) exact[l] = exact[k] = exact[TEMPLATE_LABELS[k] || l] = k; });
     qs.forEach(q => { exact[q.title] = 'x:' + q.key; });
-    const taken = new Set(), map = head.map(h => exact[h] && !taken.has(exact[h]) ? (taken.add(exact[h]), exact[h]) : null);
+    const taken = new Set(), map = head.map(h => h.replace(/ \*$/, '')).map(h => exact[h] && !taken.has(exact[h]) ? (taken.add(exact[h]), exact[h]) : null);
     head.forEach((h, i) => { if (map[i] === null) taken.add(map[i] = guessField(h, rows.slice(1, 6).map(r => r[i] || '').filter(Boolean), taken)); });
     const fields = [...IM_FIELDS.map(k => [k, F[k]]), ...qs.map(q => ['x:' + q.key, q.title])];
     const sels = head.map((h, i) => el('select', {ariaLabel: h || t('imCol')}, el('option', {value: '', textContent: t('imSkip')}),
       ...fields.map(([k, l]) => el('option', {value: k, selected: map[i] === k, textContent: l}))));
+    const names = head.map((h, i) => {  // one column for the whole name: which part comes first, with three of them as they will be split
+      const first = el('input', {type: 'checkbox'}), shown = el('ul', {className: 'muted'}), box = el('div', {className: 'fullname'}, el('label', {className: 'chk'}, first, ' ', t('imFamily')), shown);
+      const show = () => {
+        box.hidden = !sels[i].value.startsWith('full_');
+        shown.replaceChildren(...rows.slice(1).map(r => r[i]).filter(Boolean).slice(0, 3).map(x => {
+          const [a, b] = splitName(x.replace(CIVILITY, ''), first.checked);
+          return el('li', {}, t('imFirst') + ': ', el('b', {dir: 'auto', textContent: a || '—'}), ' · ' + t('imLast') + ': ', el('b', {dir: 'auto', textContent: b || '—'}));
+        }));
+      };
+      sels[i].addEventListener('change', show); first.onchange = show; show();
+      return {box, first};
+    });
     const go = el('button', {type: 'button', className: 'lg'}, ic('plus'), t('imGo')(rows.length - 1));
     go.onclick = async () => {
       const m = sels.map(s => s.value);
       if (!m.some(k => /^(id|(first|last|full)_(ar|lat))$/.test(k))) return toast(t('imNoName'));
-      const from = rows.slice(1).filter(r => importRow(m, r)), data = from.map(r => importRow(m, r)), sum = {added: 0, updated: 0, issued: 0, skipped: 0}, refused = [];
+      const family = m.filter((k, i) => k.startsWith('full_') && names[i].first.checked);
+      const from = rows.slice(1).filter(r => importRow(m, r)), data = from.map(r => importRow(m, r, family)), sum = {added: 0, updated: 0, issued: 0, skipped: 0}, refused = [];
       go.disabled = true;
       for (let i = 0; i < data.length; i += 400) {
         const r = await call('importrows', {id: a.id, rows: data.slice(i, i + 400)}).catch(() => ({}));
@@ -2538,11 +2599,11 @@ function importSheet(a, close, reload) {
     box.replaceChildren(el('div', {className: 'tablewrap'}, el('table', {},
       el('thead', {}, el('tr', {}, el('th', {textContent: t('imCol')}), el('th', {textContent: t('imEx')}), el('th', {textContent: t('imIs')}))),
       el('tbody', {}, ...head.map((h, i) => el('tr', {}, el('td', {dir: 'auto', textContent: h}),
-        el('td', {className: 'muted', dir: 'auto', textContent: rows.slice(1, 4).map(r => r[i]).filter(Boolean).join(' · ')}), el('td', {}, sels[i])))))),
+        el('td', {className: 'muted', dir: 'auto', textContent: rows.slice(1, 4).map(r => r[i]).filter(Boolean).join(' · ')}), el('td', {}, sels[i], names[i].box)))))),
       el('div', {className: 'bar', style: 'margin-top:12px'}, go));
   };
   return el('div', {}, el('h2', {className: 'ch'}, ic('sheet'), t('dImport')), el('p', {className: 'muted', textContent: t('imD')}),
-    el('div', {className: 'bar'}, file, btn(t('imTpl'), () => templateXlsx(a), 'ghost')), say, box,
+    el('div', {className: 'bar'}, btn(t('imTpl'), () => templateXlsx(a), 'sec'), file), say, box,
     el('div', {className: 'bar', style: 'margin-top:12px'}, btn(t('close'), close, 'ghost')));
 }
 
@@ -2584,12 +2645,79 @@ async function pngOf(file) {  // a picture as PNG bytes (at most 1500 px), and i
   return {data: c.toDataURL('image/png').split(',')[1], ar: c.height / c.width, img: c};
 }
 
+const regLink = (a, x) => new URL('reg.html?r=' + a.id + (x ? '.' + x.key : '') + '-' + (x || a).reg_key, location.href).href;  // x: one of its own forms
+
+function regAsks(a, form, card) {  // what a form asks: its basic boxes, and which of the activity's questions
+  const boxes = Object.entries(t('rgBoxes')).filter(([k]) => card || k !== 'ticket')
+    .map(([k, l]) => [k, l, select(Object.entries(t('rgRules')), (form.fields || {})[k] || 'req')]);
+  const qs = (a.questions || []).map(q => [q, el('input', {type: 'checkbox', checked: !(form.skip || []).includes(q.key)})]);
+  return {node: el('div', {}, el('div', {className: 'boxes'}, ...boxes.map(([, l, s]) => el('label', {}, l, s))),
+    qs.length ? [el('p', {style: 'margin:12px 0 0;font-weight:600', textContent: t('rgAsk')}), ...qs.map(([q, i]) => el('label', {className: 'pick'}, i, el('span', {dir: 'auto', textContent: q.title})))] : null),
+    read: () => ({fields: Object.fromEntries(boxes.map(([k, , s]) => [k, s.value])), skip: qs.filter(([, i]) => !i.checked).map(([q]) => q.key)})};
+}
+
+async function regSave(a, change) {  // its registration as chosen; true when saved
+  const reg = Object.assign({}, a.reg, change);
+  let r = await call('regsave', {id: a.id, reg}).catch(() => ({}));
+  if (r.status !== 'ok') { toast(t(r.status === 'nochoices' ? 'noChoices' : 'saveFail')); return false; }
+  if (reg.mode !== 'site' && !a.form) {  // Google's form is wanted and not there yet
+    toast(t('making'));
+    r = await call('mkform', {id: a.id}).catch(() => ({status: 'fail'}));
+    toast(['ok', 'exists'].includes(r.status) ? t('madeForm') : t('formFail') + (r.error ? ' — ' + r.error : ''));
+  } else toast(r.form === 'fail' ? t('rgLive') + (r.error ? ' — ' + r.error : '') : t('rgSaved'));
+  return true;
+}
+
+function regSettings(a, reload) {  // where people register, and what they are asked
+  const asks = regAsks(a, a.reg, true);
+  const modes = Object.entries(t('rgModes')).map(([k, [name, hint]]) => el('label', {}, el('input', {type: 'radio', name: 'rgmode', value: k, checked: a.reg.mode === k}), el('span', {}, el('b', {textContent: name}), el('small', {textContent: hint}))));
+  const f = el('form', {}, el('fieldset', {className: 'modes'}, el('legend', {textContent: t('rgWhere')}), ...modes),
+    el('details', {}, el('summary', {style: 'cursor:pointer;font-weight:600', textContent: t('rgBoxT')}), asks.node, el('p', {className: 'muted', style: 'margin:8px 0 0', textContent: t('rgBoxD')})),
+    el('div', {className: 'bar', style: 'margin-top:14px'}, el('button', {type: 'submit'}, ic(opened(a) ? 'check' : 'plus'), t(opened(a) ? 'rgSave' : 'makeForm'))));
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const b = f.querySelector('button');
+    b.disabled = true;
+    if (await regSave(a, Object.assign({mode: f.elements.rgmode.value}, asks.read()))) return reload();
+    b.disabled = false;
+  };
+  return f;
+}
+
+function ownForms(a, reload) {  // forms of their own for some people: a link each, its certificate type and what it asks
+  const links = a.reg.links, types = [...new Set([...a.types, ...((a.choices || {}).types || [])])];
+  const edit = x => {
+    const [nl, name] = field(t('rgName'), {value: x.name || '', maxLength: 80, dir: 'auto', placeholder: t('rgNamePh')}), asks = regAsks(a, x, false);
+    const type = select([['', t('rgTypeSame')], ...types.map(y => [y, y])], x.type || ''), on = el('input', {type: 'checkbox', checked: x.on !== false});
+    const save = el('button', {className: 'btn', type: 'submit', textContent: t('rgSave')});
+    const f = el('form', {className: 'form', noValidate: true}, el('h2', {textContent: t(x.key ? 'rgOwnEdit' : 'rgOwnNew')}), el('div', {className: 'grid2'}, nl, labelled(t('rgType'), type)),
+      asks.node, el('label', {className: 'pick'}, on, t('rgOn')), el('div', {className: 'row'}, save, btn(t('back'), () => close(), 'ghost')));
+    f.onsubmit = async e => {
+      e.preventDefault();
+      if (!name.value.trim()) return name.focus();
+      save.disabled = true;
+      const y = Object.assign({}, x, {name: name.value.trim(), type: type.value, on: on.checked}, asks.read());
+      if (await regSave(a, {links: x.key ? links.map(z => z === x ? y : z) : [...links, y]})) { close(); return reload(); }
+      save.disabled = false;
+    };
+    const close = sheet(f);
+  };
+  return el('div', {className: 'card'}, el('div', {className: 'bar'}, el('h2', {className: 'ch', style: 'margin:0'}, ic('people'), t('rgOwnT')), el('span', {className: 'sp'}), btn(t('rgOwnNew'), () => edit({}), 'sec')),
+    el('p', {className: 'muted', textContent: t('rgOwnD')}),
+    ...links.map(x => el('div', {className: 'ownform'}, el('div', {className: 'bar'}, el('b', {dir: 'auto', textContent: x.name}), x.type ? el('span', {className: 'badge gold', dir: 'auto', textContent: x.type}) : null,
+        x.on === false ? el('span', {className: 'badge err', textContent: t('rgOff')}) : null, el('span', {className: 'sp'}),
+        btn(t('edit'), () => edit(x), 'ghost'), btn(t('rgDel'), async () => {
+          if (await ask(t('rgDrop'), {ok: t('rgDel'), danger: true}) && await regSave(a, {links: links.filter(z => z !== x)})) reload();
+        }, 'ghost')),
+      linkBox(regLink(a, x), a.title + ' — ' + x.name), el('div', {className: 'bar', style: 'margin-top:8px'}, el('button', {type: 'button', className: 'sm', onclick: () => regPoster(a, regLink(a, x), x.name)}, ic('print'), t('erPoster'))))));
+}
+
 function regCard(a) {  // the platform's own registration page: its link, and one printed sheet with its code
-  const url = new URL('reg.html?r=' + a.id + '-' + a.reg_key, location.href).href;
+  const url = regLink(a);
   return el('div', {className: 'card'}, el('h2', {className: 'ch'}, ic('form'), t('erT')), el('p', {className: 'muted', style: 'margin-top:0', textContent: t('erD')}),
     regShut(a) ? el('p', {className: 'hint', textContent: t('erClosed')}) : null, linkBox(url, a.title),
     el('div', {className: 'bar', style: 'margin-top:10px'}, el('button', {type: 'button', onclick: () => regPoster(a, url)}, ic('print'), t('erPoster'))),
-    ...(a.questions || []).filter(q => ['choice', 'dropdown', 'checkbox'].includes(q.type) && (q.options || []).length).map(q =>
+    ...(a.questions || []).filter(q => ['choice', 'dropdown', 'checkbox'].includes(q.type) && (q.options || []).length && !((a.reg || {}).skip || []).includes(q.key)).map(q =>
       el('details', {style: 'margin-top:12px'}, el('summary', {style: 'cursor:pointer;font-weight:600', textContent: t('erPick')(q.title)}),
         el('p', {className: 'muted', style: 'margin:6px 0', textContent: t('erPickD')}),
         ...q.options.map((o, i) => { const u = url + '&p=' + q.key + '.' + (i + 1);
@@ -2705,8 +2833,8 @@ function questionsCard(a, reload) {  // the activity's extra questions, and one 
       : el('p', {className: 'hint', textContent: t('qNone')}));
 }
 
-async function allCertificates(a, people) {  // every valid certificate in one PDF (to print for a ceremony), put together here
-  const ps = people.filter(p => p.serial && !p.revoked && /^https:/.test(p.link || '')).sort(byNum('serial'));
+async function allCertificates(a, people, type) {  // every valid certificate (or those of one type) in one PDF (to print for a ceremony), put together here
+  const ps = people.filter(p => p.serial && !p.revoked && (!type || (p.type || a.cert_type) === type) && /^https:/.test(p.link || '')).sort(byNum('serial'));
   if (!ps.length) return toast(t('allNone'));
   await lib('pdflib');
   const out = await PDFLib.PDFDocument.create();
@@ -2718,7 +2846,7 @@ async function allCertificates(a, people) {  // every valid certificate in one P
     (await out.copyPages(src, src.getPageIndices())).forEach(pg => out.addPage(pg));
   }
   const url = URL.createObjectURL(new Blob([await out.save()], {type: 'application/pdf'}));
-  el('a', {href: url, download: 'certificates-' + a.id + '.pdf'}).click();
+  el('a', {href: url, download: 'certificates-' + a.id + (type ? '-' + type : '') + '.pdf'}).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
@@ -2823,12 +2951,21 @@ function presetsSheet(page, layout, questions, use) {  // the presets: apply one
   fill();
 }
 
+// one element of a certificate on its own, for the editor (studio.js): its picture, and its place from the element's centre
+// (as the app's core.layer_png)
+async function layerOf(k, f, values, scale) {
+  const w = k === 'qr' ? f.size : k.startsWith('img') ? f.w : (f.w || 400) + f.size;  // room around a text for letters that go over its box
+  const h = k === 'qr' ? f.size : k.startsWith('img') ? f.w * f.ar : f.size * 1.4 * (f.lines || 1) + f.size * 1.6;
+  scale = Math.min(scale, Math.sqrt(8e6 / (w * h)));
+  const node = el('canvas', {width: Math.ceil(w * scale), height: Math.ceil(h * scale)}), ctx = node.getContext('2d');
+  await drawCertificate(ctx, {[k]: Object.assign({}, f, {x: w / 2, y: h / 2})}, values, scale);
+  return ctx.getImageData(0, 0, node.width, node.height).data.some(v => v) ? {node, dx: -w / 2, dy: -h / 2, w, h} : null;
+}
+
 function designStudio(a, people, reload) {
   const box = el('div', {className: 'card'}, el('p', {className: 'muted', textContent: t('dzLoading')}));
-  let type = a.cert_type, layout = {}, page = null, pdfBytes = null, sel = null, dirty = false;
-  const fieldNames = () => Object.assign({}, t('dzFields'), ...(a.questions || []).map(q => ({['x:' + q.key]: q.title})));
-  const label = k => k.startsWith('txt') ? t('dzText') + ': ' + ((layout[k] || {}).text || '').slice(0, 18) : k.startsWith('img') ? t('dzImage') : fieldNames()[k] || k;
-  const defaults = k => k === 'qr' ? {size: 70} : {size: k.startsWith('name') ? 28 : 16, w: k.startsWith('name') ? 460 : 320, lines: 1, color: '#000000', font: '', bold: k.startsWith('name'), align: 'center'};
+  let type = a.cert_type, layout = {}, pdfBytes = null, dirty = false;
+  const names = Object.assign({}, t('dzFields'), ...(a.questions || []).map(q => ({['x:' + q.key]: q.title})));
   const sample = people.find(p => p.name_ar || p.name_lat) || {name_ar: t('dzSampleName'), name_lat: 'Sample Name', gender: 'm'};
 
   async function load() {
@@ -2837,7 +2974,6 @@ function designStudio(a, people, reload) {
     if (r.status !== 'ok') { box.replaceChildren(el('p', {className: 'err', textContent: t('dzFail') + (r.error ? ' — ' + r.error : '')})); return; }
     layout = r.layout || {};
     pdfBytes = r.file ? unb64(r.file) : null;
-    sel = Object.keys(layout)[0] || null;
     dirty = false;
     await draw();
   }
@@ -2856,12 +2992,13 @@ function designStudio(a, people, reload) {
   }
 
   async function save() {
-    const pics = Object.fromEntries(Object.entries(layout).filter(([, f]) => f._new).map(([k, f]) => [k, f._new]));
+    const pics = Object.fromEntries(Object.entries(layout).filter(([, f]) => f._new).map(([k, f]) => [k, f._new])), sent = JSON.stringify(layout);
     const r = await call('designsave', {id: a.id, type, layout, pics}).catch(() => ({}));
     if (r.status !== 'ok') return toast(t('dzFail'));
-    dirty = false;
     toast(t('dzSaved'));
-    load();  // the pictures as saved on Drive
+    if (sent !== JSON.stringify(layout)) return;  // changed meanwhile: still to be saved
+    dirty = false;
+    if (Object.keys(pics).length) load();  // the pictures as saved on Drive
   }
 
   async function draw() {
@@ -2873,89 +3010,26 @@ function designStudio(a, people, reload) {
       fileIn, btn(t(pdfBytes ? 'dzReplace' : 'dzUpload'), () => fileIn.click(), pdfBytes ? 'ghost' : ''));
     if (!pdfBytes) { box.replaceChildren(head, el('p', {className: 'muted', textContent: t('dzNone')})); return; }
     await lib('pdfjs');
-    const doc = await pdfjsLib.getDocument({data: pdfBytes.slice()}).promise, pg = await doc.getPage(1), vp = pg.getViewport({scale: 1});
-    page = [vp.width, vp.height];
-    const stage = el('div', {className: 'stage', style: 'position:relative;width:100%;touch-action:none;user-select:none;border:1px solid var(--line);border-radius:8px;overflow:hidden'});
-    const bg = el('canvas', {style: 'display:block;width:100%'}), fg = el('canvas', {style: 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'});
-    stage.append(bg, fg);
-    const props = el('div', {className: 'card flat', style: 'margin:0'});
-    const list = el('div', {className: 'bar', style: 'gap:6px;flex-wrap:wrap;margin:10px 0'});
-    const picIn = el('input', {type: 'file', accept: 'image/png,image/jpeg', hidden: true, onchange: async e => {
-      try {
-        const p = await pngOf(e.target.files[0]);
-        let i = 1;
-        while (layout['img' + i]) i++;
-        layout['img' + i] = {x: page[0] / 2, y: page[1] / 2, w: 120, ar: p.ar, file: '', _img: p.img, _new: p.data};
-        sel = 'img' + i; dirty = true; draw();
-      } catch (x) { toast(t('dzPicBad')); }
-    }});
-    const adds = select([['', '+ ' + t('dzAdd')], ...Object.entries(fieldNames()).filter(([k]) => !layout[k]), ['txt', t('dzText')], ['img', t('dzImage')]], '');
-    adds.onchange = () => {
-      let k = adds.value;
-      if (!k) return;
-      if (k === 'img') { adds.value = ''; return picIn.click(); }
-      if (k === 'txt') { let i = 1; while (layout['txt' + i]) i++; k = 'txt' + i; }
-      layout[k] = Object.assign({x: page[0] / 2, y: page[1] / 2}, defaults(k), k.startsWith('txt') ? {text: t('dzText')} : {});
-      sel = k; dirty = true; draw();
-    };
-    box.replaceChildren(head, el('p', {className: 'hint', style: 'margin:0 0 8px', textContent: t('dzHow')}), stage, list,
-      el('div', {className: 'bar'}, adds, picIn, btn(t('pzB'), () => presetsSheet(page, layout, (a.questions || []).map(q => q.key), lay => {
-        layout = lay; sel = Object.keys(layout)[0] || null; dirty = true; draw();
-      }), 'ghost'), el('span', {className: 'sp'}), el('button', {type: 'button', className: 'btn', onclick: save}, ic('check'), t('saveB'))), props);
-    const W = stage.clientWidth || 800, dpr = window.devicePixelRatio || 1, scale = W * dpr / page[0];
-    [bg, fg].forEach(c => { c.width = Math.round(page[0] * scale); c.height = Math.round(page[1] * scale); });
-    await pg.render({canvasContext: bg.getContext('2d'), viewport: pg.getViewport({scale})}).promise;
-    const paint = async () => {
-      const ctx = fg.getContext('2d');
-      ctx.clearRect(0, 0, fg.width, fg.height);
-      await drawCertificate(ctx, layout, certValues(a, sample, Object.fromEntries((a.questions || []).map(q => ['x:' + q.key, q.title]))), scale);
-      stage.querySelectorAll('.mk').forEach(m => m.remove());
-      Object.entries(layout).forEach(([k, f]) => {
-        const w = k === 'qr' ? f.size : k.startsWith('img') ? f.w : f.w || 400, h = k === 'qr' ? f.size : k.startsWith('img') ? f.w * f.ar : f.size * 1.4 * (f.lines || 1);
-        const m = el('div', {className: 'mk', title: label(k), style: `position:absolute;left:${(f.x - w / 2) / page[0] * 100}%;top:${(f.y - h / 2) / page[1] * 100}%;width:${w / page[0] * 100}%;height:${h / page[1] * 100}%;`
-          + `border:${k === sel ? '2px solid var(--gold)' : '1px dashed rgba(60,90,160,.7)'};border-radius:4px;cursor:move;background:${k === sel ? 'rgba(201,162,39,.08)' : 'transparent'}`});
-        m.onpointerdown = e => {
-          e.preventDefault(); sel = k; drawProps(); list.replaceChildren(...chips());
-          const r = stage.getBoundingClientRect(), ox = f.x, oy = f.y, sx = e.clientX, sy = e.clientY;
-          let moved = false;
-          const mv = ev => {  // a click only selects: a hand's tremble must not move the field
-            moved = moved || Math.hypot(ev.clientX - sx, ev.clientY - sy) > 5;
-            if (!moved) return;
-            f.x = Math.round((ox + (ev.clientX - sx) / r.width * page[0]) * 10) / 10;
-            f.y = Math.round((oy + (ev.clientY - sy) / r.height * page[1]) * 10) / 10;
-            m.style.left = (f.x - w / 2) / page[0] * 100 + '%'; m.style.top = (f.y - h / 2) / page[1] * 100 + '%';
-          };
-          const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (moved) { dirty = true; paint(); } else paint(); };
-          addEventListener('pointermove', mv); addEventListener('pointerup', up);
-        };
-        stage.append(m);
-      });
-    };
-    const chips = () => Object.keys(layout).map(k => el('button', {type: 'button', className: 'badge' + (k === sel ? ' gold' : ''), style: 'cursor:pointer;border:0',
-      onclick: () => { sel = k; drawProps(); list.replaceChildren(...chips()); paint(); }}, label(k)));
-    const drawProps = () => {
-      const f = layout[sel];
-      if (!f) { props.replaceChildren(el('p', {className: 'muted', textContent: t('dzPick')})); return; }
-      const num = (key, lbl, step) => { const [l, i] = field(lbl, {type: 'number', step: step || 1, value: f[key] ?? ''}); i.oninput = () => { f[key] = Number(i.value); dirty = true; paint(); }; return l; };
-      const sel2 = (key, lbl, opts) => { const s = select(opts, f[key] ?? ''); s.onchange = () => { f[key] = s.value; dirty = true; paint(); }; return labelled(lbl, s); };
-      const kids = [el('div', {className: 'bar'}, el('b', {textContent: label(sel)}), el('span', {className: 'sp'}),
-        btn(t('del'), () => { delete layout[sel]; sel = Object.keys(layout)[0] || null; dirty = true; draw(); }, 'ghost danger'))];
-      if (sel === 'qr') kids.push(el('div', {className: 'grid2'}, num('size', t('dzSize'))));
-      else if (!sel.startsWith('img')) {
-        if (sel.startsWith('txt')) { const [l, i] = field(t('dzText'), {value: f.text || ''}); i.oninput = () => { f.text = i.value; dirty = true; paint(); list.replaceChildren(...chips()); }; kids.push(l); }
-        kids.push(el('div', {className: 'grid2'}, num('size', t('dzSize')), num('w', t('dzWidth')), num('lines', t('dzLines')),
-          sel2('align', t('dzAlign'), [['center', t('dzCenter')], ['right', t('dzRight')], ['left', t('dzLeft')]])),
-          el('div', {className: 'grid2'}, sel2('font', t('dzFont'), [['', t('dzDefault')], ...FONT_FILES.map(x => [x, x.replace('.ttf', '')])]),
-            (() => { const c = el('input', {type: 'color', value: f.color || '#000000'}); c.oninput = () => { f.color = c.value; dirty = true; paint(); }; return labelled(t('dzColor'), c); })(),
-            (() => { const c = el('input', {type: 'checkbox', checked: !!f.bold}); c.onchange = () => { f.bold = c.checked; dirty = true; paint(); }; return el('label', {className: 'row', style: 'gap:8px'}, c, t('dzBold')); })(),
-            sel2('digits', t('dzDigits'), [['latin', '123'], ['arabic', '١٢٣']])));
-        if (sel === 'issue_date') kids.push(sel2('datefmt', t('dzDate'), [['short', '7/11/2026'], ['long', t('dzLong')]]));
-      } else kids.push(el('div', {className: 'grid2'}, num('w', t('dzWidth'))), el('p', {className: 'hint', textContent: t('dzImgPc')}));
-      props.replaceChildren(...kids);
-    };
-    list.replaceChildren(...chips());
-    drawProps();
-    await paint();
+    const doc = await pdfjsLib.getDocument({data: pdfBytes.slice()}).promise, pg = await doc.getPage(1), vp = pg.getViewport({scale: 1}), page = [vp.width, vp.height];
+    const scale = Math.min(4, 1800 / page[0]), background = el('canvas', {width: Math.round(page[0] * scale), height: Math.round(page[1] * scale)});
+    await pg.render({canvasContext: background.getContext('2d'), viewport: pg.getViewport({scale})}).promise;
+    const picIn = el('input', {type: 'file', accept: 'image/png,image/jpeg', hidden: true});
+    const addImage = () => new Promise(done => {
+      picIn.oncancel = () => done(null);
+      picIn.onchange = async () => {
+        const p = await pngOf(picIn.files[0]).catch(() => toast(t('dzPicBad')));
+        picIn.value = '';
+        done(p ? {ar: p.ar, file: '', _img: p.img, _new: p.data} : null);
+      };
+      picIn.click();
+    });
+    const root = el('div', {}), values = certValues(a, sample, Object.fromEntries((a.questions || []).map(q => ['x:' + q.key, q.title])));
+    head.append(btn(t('pzB'), () => presetsSheet(page, layout, (a.questions || []).map(q => q.key), lay => studio.set(lay)), 'ghost'),
+      el('button', {type: 'button', className: 'btn', onclick: save}, ic('check'), t('saveB')));
+    box.replaceChildren(head, el('p', {className: 'hint', style: 'margin:0 0 8px', textContent: t('dzHow')}), root, picIn);
+    const studio = Studio({root, lang: UI.lang, page, layout, names, background, addImage, fonts: FONT_FILES.map(f => [f, f.replace('.ttf', '')]),
+      draw: async (fields, z) => { const out = {}; for (const [k, f] of Object.entries(fields)) out[k] = await layerOf(k, f, values, z); return out; },
+      changed: l => { layout = l; dirty = true; }});
   }
   load();
   box.unsaved = () => dirty;
